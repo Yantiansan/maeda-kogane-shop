@@ -32,7 +32,8 @@ window.SHOP_BRANCHES = {
     code: "A",
     name: "黃金町本舖",
     coords: "(-3798, 3552)",
-    access: "搭乘斯鐵淺藍線於 LB12 黃金町車站下車，即可抵達。"
+    access: "搭乘斯鐵淺藍線於 LB12 黃金町車站下車，或使用傳送指令 /pwarp 黃金町 即可抵達。",
+    tpCommand: "/pwarp 黃金町"
   },
   B: {
     code: "B",
