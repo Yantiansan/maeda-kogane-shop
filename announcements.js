@@ -1,0 +1,134 @@
+// =========================================================================
+// 商店公告、門市地點與商品解說設定檔
+// 日後想新增、修改或刪除公告、門市或商品資訊，直接編輯此檔案即可！
+// （此檔案不會被一鍵同步程式覆蓋）
+// =========================================================================
+
+window.SHOP_ANNOUNCEMENTS = [
+  {
+    date: "2026-12-26",
+    tag: "最新公告",
+    text: "前田事務處 X Kogane、黃金之詩 銷售總覽網站正式上線，歡迎瀏覽商品與三間門市資訊。"
+  },
+  {
+    date: "2026-12-26",
+    tag: "門市特價",
+    text: "格魯卡聖誕村臨時舖限定優惠：「黃金町．乃瀧顏料」特價每個 0.80 VD，歡迎前往選購！"
+  },
+  {
+    date: "2026-12-25",
+    tag: "新品熱賣",
+    text: "前田事務處原創旗幟「愛上雷神」、「黃紫臭企鵝」於格魯卡聖誕村臨時舖熱賣中，每面 10.00 VD。"
+  },
+  {
+    date: "2026-11-05",
+    tag: "常駐供應",
+    text: "Kogane、黃金之詩 招牌熟成麵包與黃金町周邊於黃金町本舖（LB12 黃金町車站下車）穩定補貨中。"
+  }
+];
+
+window.SHOP_BRANCHES = {
+  A: {
+    code: "A",
+    name: "黃金町本舖",
+    coords: "(-3798, 3552)",
+    access: "搭乘斯鐵淺藍線於 LB12 黃金町車站下車，即可抵達。"
+  },
+  B: {
+    code: "B",
+    name: "Prime Maeda Sakamoto 小舖",
+    coords: "(-3939, 3700)",
+    access: "位於 Prime Maeda Sakamoto 1F，鄰近 VR 坂本車站（坂本前田站）旁；傳送指令 /res tp Maeda 即可抵達。",
+    tpCommand: "/res tp Maeda"
+  },
+  C: {
+    code: "C",
+    name: "格魯卡聖誕村臨時舖",
+    coords: "(-336, 840)",
+    access: "位於格魯卡聖誕村。"
+  }
+};
+
+window.STORE_PAGES = {
+  "黃金之詩": {
+    displayName: "Kogane、黃金之詩",
+    enLabel: "KOGANE · GOLDEN POEM",
+    subtitle: "黃金町烘焙熟成麵包、特調顏料與向陽植栽專屬商品頁"
+  },
+  "前田事務處": {
+    displayName: "前田事務處",
+    enLabel: "MAEDA OFFICE",
+    subtitle: "原創特色旗幟與實用儲物資材專屬商品頁"
+  }
+};
+
+window.PRODUCT_CATALOG = {
+  "黃金町浪漫.熟成パン": {
+    unitPrice: 1.0,
+    spec: "經典熟成麵包",
+    branches: ["A", "B"],
+    desc: "取自黃金町金色麥田與新月塔下收成的麥穗烘焙而成，香氣溫潤、價格親民，是黃金之詩最受歡迎的日常主食。",
+    image: { src: "images/roman_bread.jpg", caption: "黃金町金色麥田與新月塔實景" }
+  },
+  "黃金町時光.百花熟成": {
+    unitPrice: 35.0,
+    spec: "附魔：耐久 V",
+    branches: ["A"],
+    desc: "凝聚黃金町時光與百花韻味的頂級熟成麵包，附帶「耐久 V」附魔效果，為店內高單價旗艦典藏商品。",
+    image: { src: "images/hyakka_shop.jpg", caption: "黃金町時光.百花熟成 門市展示櫃位" }
+  },
+  "黃金町川流.熟成之詩": {
+    unitPrice: 20.0,
+    spec: "附魔：幸運 V",
+    branches: ["A"],
+    desc: "以黃金町川流為意象打造的特選熟成麵包，附帶「幸運 V」附魔效果，兼具收藏紀念價值與祝福寓意。",
+    image: { src: "images/kawaryu_shop.jpg", caption: "黃金町川流.熟成之詩 門市展示櫃位" }
+  },
+  "黃金町．乃瀧顏料": {
+    unitPrice: 1.5,
+    specialPrice: {
+      branch: "C",
+      price: 0.8,
+      label: "格魯卡聖誕村臨時舖 特價 0.80 VD / 個"
+    },
+    spec: "黃金色染料",
+    branches: ["A", "B", "C"],
+    desc: "呈現溫暖金黃色澤的黃金町特調顏料，適合用於建築裝飾、羊毛與旗幟染色。於格魯卡聖誕村臨時舖另享特惠價。",
+    image: { src: "images/notaki_dye.jpg", caption: "黃金町．乃瀧顏料 門市展示框" }
+  },
+  "Kogane、陽葵": {
+    unitPrice: 2.0,
+    spec: "向日葵",
+    branches: ["A"],
+    desc: "在黃金町木造街景前盛開的向陽花朵，象徵陽光與朝氣，為庭園與街角增添明亮氣息。",
+    image: { src: "images/kogane_himawari.jpg", caption: "Kogane、陽葵 黃金町實景" }
+  },
+  "黃紫臭企鵝": {
+    unitPrice: 10.0,
+    spec: "上紫下黃雙眼造型",
+    branches: ["C"],
+    desc: "前田事務處人氣特色旗幟，以上紫下黃的漸層配色搭配逗趣雙眼設計，辨識度極高。",
+    image: { src: "images/penguin_banner.jpg", caption: "黃紫臭企鵝 旗幟實景展示" }
+  },
+  "愛上雷神": {
+    unitPrice: 10.0,
+    spec: "左黃右紫雙色造型",
+    branches: ["C"],
+    desc: "前田事務處經典撞色旗幟，採左黃右紫的俐落對分設計，掛置於街道或建築外牆格外醒目。",
+    image: { src: "images/raijin_banner.jpg", caption: "愛上雷神 旗幟實景展示" }
+  },
+  "儲物箱": {
+    unitPrice: 2.0,
+    spec: "收納基礎建材",
+    branches: ["B"],
+    desc: "前田事務處常備實用資材，方便倉庫整理與日常物資收納，補貨充足隨買即用。",
+    image: { src: "images/chest.jpg", caption: "儲物箱 前田事務處販售櫃位" }
+  },
+  "杉木告示牌": {
+    unitPrice: 1.0,
+    spec: "標示裝飾建材",
+    branches: ["B"],
+    desc: "沉穩深木色質感的杉木告示牌，適用於商店標價、倉庫分類與建築細節點綴。",
+    image: { src: "images/spruce_sign.jpg", caption: "杉木告示牌 前田事務處販售櫃位" }
+  }
+};
