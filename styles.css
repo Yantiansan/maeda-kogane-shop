@@ -147,17 +147,6 @@ svg text {
   align-items: center;
 }
 
-.hero-brand-logo {
-  margin-bottom: 18px;
-}
-
-.hero-brand-logo img {
-  height: 76px;
-  width: auto;
-  display: block;
-  mix-blend-mode: multiply;
-}
-
 .hero-pills {
   display: flex;
   flex-wrap: wrap;
@@ -793,14 +782,6 @@ svg text {
   line-height: 1.2;
 }
 
-.store-page-logo {
-  height: 68px;
-  width: auto;
-  display: block;
-  margin-top: 4px;
-  mix-blend-mode: multiply;
-}
-
 .store-page-banner-sub {
   margin: 5px 0 0;
   font-size: 14px;
@@ -1384,27 +1365,6 @@ svg text {
   font-weight: 700;
   letter-spacing: 0.16em;
   color: var(--gold-bright);
-}
-
-.footer-brand-with-logo {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
-.footer-logo-badge {
-  background: var(--white);
-  padding: 8px 14px;
-  border-radius: 14px;
-  border: 2px solid var(--gold);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
-}
-
-.footer-logo-badge img {
-  height: 46px;
-  width: auto;
-  display: block;
 }
 
 .footer-brand h3 {

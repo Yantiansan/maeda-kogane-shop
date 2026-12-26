@@ -352,14 +352,10 @@
       productCount: 0,
     };
 
-    const bannerHeadingHtml = pageInfo.logo
-      ? `<img class="store-page-logo" src="${escapeHtml(pageInfo.logo)}" alt="${escapeHtml(pageInfo.displayName)}" />`
-      : `<h3 class="store-page-banner-title">${escapeHtml(pageInfo.displayName)}</h3>`;
-
     banner.innerHTML = `
       <div>
         <span class="section-kicker dark-kicker">${escapeHtml(pageInfo.enLabel)}</span>
-        ${bannerHeadingHtml}
+        <h3 class="store-page-banner-title">${escapeHtml(pageInfo.displayName)}</h3>
         <p class="store-page-banner-sub">${escapeHtml(pageInfo.subtitle)}</p>
       </div>
       <div class="store-page-banner-stat">

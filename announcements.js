@@ -58,8 +58,7 @@ window.STORE_PAGES = {
   },
   "前田事務處": {
     displayName: "前田事務處",
-    enLabel: "MAEDA OFFICE · SIMPLE & CHILL",
-    logo: "images/maeda_logo.png",
+    enLabel: "MAEDA OFFICE",
     subtitle: "原創特色旗幟與實用儲物資材專屬商品頁"
   }
 };
