@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>前田事務處｜財務報告・銷售部・Kogane、黃金之詩</title>
+  <title>前田事務處｜財務報告・銷售部・Kogane、黃金之詩・寺坂美術館</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=20261228003058" />
+  <link rel="stylesheet" href="styles.css?v=20261228013919" />
 </head>
 <body data-active-page="home">
-  <!-- 固定導覽列：子頁左側顯示回首頁按鈕，右側為放大版兩大部門圓形印章 -->
+  <!-- 固定導覽列：子頁左側顯示回首頁按鈕，右側為放大版三大部門圓形印章 -->
   <nav class="stamp-nav" aria-label="主導覽">
     <a href="#home" class="home-back-pill" id="navHomeBtn" data-page-link="home" hidden>
       <span aria-hidden="true">←</span>
@@ -49,11 +49,20 @@
         </svg>
         <span class="stamp-label">黃金之詩</span>
       </a>
+
+      <!-- 3. 寺坂美術館 -->
+      <a href="#museum" class="nav-stamp stamp-museum" data-page-link="museum">
+        <svg class="stamp-icon" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M7 16.5L20 8.5l13 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" />
+          <path d="M11.5 17.5v11.5M20 17.5v11.5M28.5 17.5v11.5M7.5 30h25" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+        </svg>
+        <span class="stamp-label stamp-label-sm">寺坂美術館</span>
+      </a>
     </div>
   </nav>
 
   <!-- =========================================================
-       頁面 0：首頁（前田事務處招牌主視覺 ＋ 前田事務處財報）
+       頁面 0：首頁（寺坂美術館招牌主視覺 ＋ 前田事務處財報）
        ========================================================= -->
   <div id="page-home" class="page-view active">
     <header class="museum-hero">
@@ -63,7 +72,7 @@
       </div>
 
       <div class="museum-hero-inner">
-        <!-- 第一個方格：前田事務處主招牌與兩大部門入口 -->
+        <!-- 第一個方格：前田事務處主招牌與三大部門入口 -->
         <div class="museum-signboard signboard-right">
           <div class="museum-kicker-row">
             <span class="museum-corp-tag" id="dateRangeBadge">財報區間：載入中…</span>
@@ -75,18 +84,19 @@
           </h1>
 
           <p class="museum-lead">
-            前田事務處官方入口網站，統整旗下銷售部與 Kogane、黃金之詩兩大部門。下方呈現集團最新財務報告，點擊按鈕或右上角圓章即可進入各部門專屬頁面。
+            前田事務處官方入口網站，統整旗下銷售部、Kogane、黃金之詩與寺坂美術館三大部門。下方呈現集團最新財務報告，點擊按鈕或右上角圓章即可進入各部門專屬頁面。
           </p>
 
-          <!-- 按順序：銷售部、黃金之詩 -->
+          <!-- 按順序：銷售部、黃金之詩、寺坂美術館 -->
           <div class="museum-actions">
             <a href="#sales" class="btn-museum-primary" data-page-link="sales">前田事務處 銷售部</a>
             <a href="#kogane" class="btn-museum-outline" data-page-link="kogane">Kogane、黃金之詩</a>
+            <a href="#museum" class="btn-museum-ghost" data-page-link="museum">寺坂美術館</a>
           </div>
         </div>
 
-        <!-- 兩大部門入口卡片（順序：銷售部 → 黃金之詩） -->
-        <div class="dept-strip" aria-label="前田事務處兩大部門">
+        <!-- 三大部門入口卡片（嚴格順序：銷售部 → 黃金之詩 → 寺坂美術館） -->
+        <div class="dept-strip" aria-label="前田事務處三大部門">
           <a href="#sales" class="dept-card dept-card-green" data-page-link="sales">
             <span class="dept-code">DEPT. 01</span>
             <strong>前田事務處 銷售部</strong>
@@ -98,6 +108,12 @@
             <strong>Kogane、黃金之詩</strong>
             <small id="heroKoganeMeta">黃金町本舖・小舖・臨時舖</small>
             <span class="dept-enter">進入部門頁面 →</span>
+          </a>
+          <a href="#museum" class="dept-card dept-card-white" data-page-link="museum">
+            <span class="dept-code">DEPT. 03</span>
+            <strong>寺坂美術館</strong>
+            <small>Terasaka Art Museum・XZ (-3781, 3631)</small>
+            <span class="dept-enter">進入美術館頁面 →</span>
           </a>
         </div>
       </div>
@@ -268,7 +284,105 @@
 
         <div class="subpage-bottom-nav">
           <a href="#home" class="subpage-return-btn return-kogane" data-page-link="home">← 回到前田事務處首頁</a>
-          <a href="#sales" class="subpage-next-btn next-kogane" data-page-link="sales">前往 前田事務處 銷售部 →</a>
+          <a href="#museum" class="subpage-next-btn next-kogane" data-page-link="museum">前往 寺坂美術館 →</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- =========================================================
+       頁面 3：寺坂美術館（獨立頁面，純白・低飽和極簡美術館色系）
+       ========================================================= -->
+  <div id="page-museum" class="page-view" hidden>
+    <section class="band band-museum subpage-band">
+      <div class="band-inner">
+        <div class="subpage-breadcrumb">
+          <a href="#home" class="breadcrumb-home breadcrumb-museum" data-page-link="home">← 回到首頁（前田事務處財報）</a>
+          <span class="breadcrumb-sep">/</span>
+          <span>寺坂美術館</span>
+        </div>
+
+        <div class="section-heading museum-page-head section-heading-row">
+          <div>
+            <span class="section-kicker museum-kicker">DEPARTMENT 03 · TERASAKA ART MUSEUM</span>
+            <h2>寺坂美術館</h2>
+            <p class="museum-page-en">Terasaka Art Museum</p>
+          </div>
+          <div class="museum-coords-badge">
+            <span class="museum-coords-label">館址座標</span>
+            <strong id="museumCoordsVal">XZ (-3781, 3631)</strong>
+          </div>
+        </div>
+
+        <!-- 美術館原始總覽畫面（建築介紹＋三層樓入口） -->
+        <div id="museumOverview">
+          <div class="museum-showcase-card">
+            <div class="museum-showcase-media" id="museumHeroZoom" title="點擊放大檢視美術館大廳">
+              <img src="images/terasaka_museum.jpg" alt="寺坂美術館純白螺旋穹頂與常設畫廊大廳" />
+              <span class="museum-zoom-hint">點擊放大欣賞空間實景</span>
+            </div>
+            <div class="museum-showcase-body">
+              <h3>光影與純白交織的螺旋展廳</h3>
+              <p>
+                寺坂美術館（Terasaka Art Museum）為前田事務處旗下之獨立藝文部門。展館以低飽和度純白與淺灰石材打造挑高螺旋穹頂，自然天光透過幾何天窗灑落各層迴廊，點擊下方樓層卡片即可進入各樓層展區欣賞館藏。
+              </p>
+            </div>
+          </div>
+
+          <div class="museum-info-grid">
+            <button type="button" class="museum-info-card museum-floor-trigger" data-museum-floor="1">
+              <span class="museum-card-label">MAEDA HALL · 1F · PHOTOGRAPHY &amp; CRAFT GALLERY</span>
+              <h4>前田廳 一樓｜攝影展區・手工展區</h4>
+              <p>前田廳一樓常設主展廳，匯集精選攝影作品與手作工藝創作，在純白柔和光線下近距離欣賞細節質感。</p>
+              <span class="museum-floor-cta" id="floor1TriggerCta">點擊瀏覽一樓館藏（4 件） →</span>
+            </button>
+            <button type="button" class="museum-info-card museum-floor-trigger" data-museum-floor="2">
+              <span class="museum-card-label">MAEDA HALL · 2F · ILLUSTRATION GALLERY</span>
+              <h4>前田廳 二樓｜繪圖展區</h4>
+              <p>沿著環形迴廊向上延伸的前田廳二樓展區，專注呈現各式繪圖創作與平面視覺作品。</p>
+              <span class="museum-floor-cta" id="floor2TriggerCta">點擊瀏覽二樓館藏（5 件） →</span>
+            </button>
+            <button type="button" class="museum-info-card museum-floor-trigger" data-museum-floor="3">
+              <span class="museum-card-label">MAEDA HALL · 3F · SPECIAL EXHIBITION</span>
+              <h4>前田廳 三樓｜特展區</h4>
+              <p>位於穹頂天光之下的前田廳三樓空間，作為期間限定主題特展與特別企劃專屬展場。</p>
+              <span class="museum-floor-cta" id="floor3TriggerCta">點擊查看三樓特展區 →</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 單一樓層展區詳情畫面（點擊一／二／三樓後展開） -->
+        <div id="museumFloorDetail" class="museum-floor-detail" hidden>
+          <div class="museum-floor-toolbar">
+            <button type="button" class="museum-back-overview-btn" id="museumBackOverviewBtn">
+              ← 返回美術館樓層總覽
+            </button>
+            <div class="museum-floor-switcher" role="tablist" aria-label="切換美術館樓層">
+              <button type="button" class="floor-switch-btn" data-museum-floor="1">前田廳 一樓</button>
+              <button type="button" class="floor-switch-btn" data-museum-floor="2">前田廳 二樓</button>
+              <button type="button" class="floor-switch-btn" data-museum-floor="3">前田廳 三樓</button>
+            </div>
+          </div>
+
+          <div class="museum-collection-head">
+            <div>
+              <span class="section-kicker museum-kicker" id="activeFloorKicker">MAEDA HALL 1F COLLECTION</span>
+              <h3 class="museum-collection-title" id="activeFloorTitle">前田廳 一樓｜攝影展區・手工展區</h3>
+            </div>
+            <span class="museum-collection-count" id="activeFloorCount">共 4 件館藏</span>
+          </div>
+
+          <div class="museum-art-grid" id="activeFloorGrid"></div>
+          <div class="museum-empty-floor" id="activeFloorEmpty" hidden>
+            <span class="museum-card-label">COMING SOON</span>
+            <h4>前田廳 三樓特展籌備中</h4>
+            <p>目前尚無展出中之特展作品，未來期間限定特展將於此空間公開呈現。</p>
+          </div>
+        </div>
+
+        <div class="subpage-bottom-nav">
+          <a href="#home" class="subpage-return-btn return-museum" data-page-link="home">← 回到前田事務處首頁</a>
+          <a href="#sales" class="subpage-next-btn next-museum" data-page-link="sales">前往 前田事務處 銷售部 →</a>
         </div>
       </div>
     </section>
@@ -281,17 +395,18 @@
         <div class="footer-brand">
           <span class="footer-eyebrow">MAEDA OFFICE OFFICIAL</span>
           <h3>前田事務處</h3>
-          <p class="footer-depts">銷售部 · Kogane、黃金之詩</p>
+          <p class="footer-depts">銷售部 · Kogane、黃金之詩 · 寺坂美術館</p>
         </div>
         <div class="footer-meta">
           <a href="#home" class="footer-link" data-page-link="home">首頁財報</a>
           <a href="#sales" class="footer-link" data-page-link="sales">銷售部</a>
           <a href="#kogane" class="footer-link" data-page-link="kogane">黃金之詩</a>
+          <a href="#museum" class="footer-link" data-page-link="museum">寺坂美術館</a>
         </div>
       </div>
       <div class="footer-bottom">
         <span>前田事務處 MAEDA OFFICE © 2026</span>
-        <span>Prime Maeda Sakamoto · 黃金町本舖 · 格魯卡聖誕村</span>
+        <span>Prime Maeda Sakamoto · 黃金町本舖 · 格魯卡聖誕村 · 寺坂美術館</span>
       </div>
     </div>
   </footer>
@@ -315,8 +430,8 @@
 
   <div class="tooltip" id="chartTooltip" role="tooltip" hidden></div>
 
-  <script src="sales_data.js?v=20261228003058"></script>
-  <script src="announcements.js?v=20261228003058"></script>
-  <script src="app.js?v=20261228003058"></script>
+  <script src="sales_data.js?v=20261228013919"></script>
+  <script src="announcements.js?v=20261228013919"></script>
+  <script src="app.js?v=20261228013919"></script>
 </body>
 </html>

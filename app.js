@@ -6,6 +6,8 @@
   const catalogMeta = window.PRODUCT_CATALOG || {};
   const salesBranches = window.SALES_BRANCHES || {};
   const koganeBranches = window.KOGANE_BRANCHES || {};
+  const museumInfo = window.MUSEUM_INFO || { coords: "(-3781, 3631)" };
+  const museumCollection = window.MUSEUM_COLLECTION || { floor1: [], floor2: [] };
 
   if (!data) {
     document.body.innerHTML =
@@ -20,7 +22,7 @@
   };
   const DEFAULT_STORE = { fill: "#26634D", cls: "green", displayName: "前田事務處", pageId: "sales" };
 
-  const VALID_PAGES = new Set(["home", "sales", "kogane"]);
+  const VALID_PAGES = new Set(["home", "sales", "kogane", "museum"]);
 
   function getStoreStyle(storeName) {
     return STORE_STYLE[storeName] || DEFAULT_STORE;
@@ -37,7 +39,7 @@
   let sortMode = "rev_desc";
 
   // =========================================================
-  // Multi-page Router (#home / #sales / #kogane)
+  // Multi-page Router (#home / #sales / #kogane / #museum)
   // =========================================================
   function navigateToPage(pageId, { updateHash = true, focusProduct = null } = {}) {
     const target = VALID_PAGES.has(pageId) ? pageId : "home";
@@ -55,7 +57,7 @@
       homeBtn.hidden = target === "home";
     }
 
-    // 右上角兩部門圓章標示目前所在分頁
+    // 右上角三部門圓章標示目前所在分頁
     document.querySelectorAll(".nav-stamp").forEach((el) => {
       el.classList.toggle("is-current", el.dataset.pageLink === target);
     });
@@ -65,6 +67,10 @@
       if (window.location.hash !== desiredHash) {
         history.pushState(null, "", desiredHash);
       }
+    }
+
+    if (target === "museum") {
+      showMuseumOverview({ scrollTop: false });
     }
 
     if (focusProduct) {
@@ -671,6 +677,13 @@
     if (!lbEl.hidden && e.key === "Escape") closeLightbox();
   });
 
+  const museumZoom = document.getElementById("museumHeroZoom");
+  if (museumZoom) {
+    museumZoom.addEventListener("click", () =>
+      openLightbox("寺坂美術館 · Terasaka Art Museum", "images/terasaka_museum.jpg", "純白螺旋穹頂與常設畫廊大廳實景")
+    );
+  }
+
   // Navigation link bindings
   document.querySelectorAll("[data-page-link]").forEach((el) => {
     el.addEventListener("click", (e) => {
@@ -708,6 +721,143 @@
     renderProductBarChart();
   });
 
+  const MUSEUM_FLOOR_META = {
+    1: {
+      key: "floor1",
+      kicker: "MAEDA HALL · 1F · PHOTOGRAPHY & CRAFT GALLERY",
+      title: "前田廳 一樓｜攝影展區・手工展區",
+    },
+    2: {
+      key: "floor2",
+      kicker: "MAEDA HALL · 2F · ILLUSTRATION GALLERY",
+      title: "前田廳 二樓｜繪圖展區",
+    },
+    3: {
+      key: "floor3",
+      kicker: "MAEDA HALL · 3F · SPECIAL EXHIBITION",
+      title: "前田廳 三樓｜特展區",
+    },
+  };
+
+  function showMuseumOverview({ scrollTop = true } = {}) {
+    const overview = document.getElementById("museumOverview");
+    const detail = document.getElementById("museumFloorDetail");
+    if (overview) overview.hidden = false;
+    if (detail) detail.hidden = true;
+    if (scrollTop) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }
+
+  function openMuseumFloor(floorNum) {
+    const meta = MUSEUM_FLOOR_META[floorNum];
+    if (!meta) return;
+
+    const overview = document.getElementById("museumOverview");
+    const detail = document.getElementById("museumFloorDetail");
+    const kickerEl = document.getElementById("activeFloorKicker");
+    const titleEl = document.getElementById("activeFloorTitle");
+    const countEl = document.getElementById("activeFloorCount");
+    const grid = document.getElementById("activeFloorGrid");
+    const emptyEl = document.getElementById("activeFloorEmpty");
+
+    const list = museumCollection[meta.key] || [];
+    if (overview) overview.hidden = true;
+    if (detail) detail.hidden = false;
+
+    if (kickerEl) kickerEl.textContent = meta.kicker;
+    if (titleEl) titleEl.textContent = meta.title;
+    if (countEl) {
+      countEl.textContent = list.length ? `共 ${list.length} 件館藏` : "籌備中";
+    }
+
+    document.querySelectorAll(".floor-switch-btn").forEach((btn) => {
+      btn.classList.toggle("active", Number(btn.dataset.museumFloor) === Number(floorNum));
+    });
+
+    if (!list.length) {
+      grid.innerHTML = "";
+      grid.hidden = true;
+      if (emptyEl) emptyEl.hidden = false;
+    } else {
+      grid.hidden = false;
+      if (emptyEl) emptyEl.hidden = true;
+
+      grid.innerHTML = list
+        .map((art, idx) => {
+          const displayTitle = art.title ? art.title : `${art.zone}作品`;
+          return `
+            <article class="museum-art-card" data-art-idx="${idx}">
+              <div class="museum-art-frame" data-open-art="true">
+                <img src="${escapeHtml(art.src)}" alt="${escapeHtml(displayTitle)}" loading="lazy" />
+              </div>
+              <div class="museum-art-placard">
+                <div class="museum-art-top">
+                  <span class="museum-art-zone">${escapeHtml(art.zone)}</span>
+                  <span class="museum-art-date">${escapeHtml(art.collectionDate)}</span>
+                </div>
+                ${art.title ? `<h4 class="museum-art-title">${escapeHtml(art.title)}</h4>` : ""}
+                <div class="museum-art-meta">
+                  <span class="museum-art-artist">作者：${escapeHtml(art.artist)}</span>
+                  ${
+                    art.createdDate
+                      ? `<span class="museum-art-created">${escapeHtml(art.createdDate)}</span>`
+                      : ""
+                  }
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      grid.querySelectorAll(".museum-art-card").forEach((card) => {
+        const idx = Number(card.dataset.artIdx);
+        const art = list[idx];
+        const frame = card.querySelector("[data-open-art]");
+        if (!art || !frame) return;
+        const modalTitle = art.title ? art.title : `${art.zone}・${art.artist}`;
+        const modalCap = [
+          `作者：${art.artist}`,
+          art.createdDate || "",
+          art.collectionDate || "",
+        ]
+          .filter(Boolean)
+          .join(" ｜ ");
+        frame.addEventListener("click", () => openLightbox(modalTitle, art.src, modalCap));
+      });
+    }
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function initMuseumInteractions() {
+    const coordsEl = document.getElementById("museumCoordsVal");
+    if (coordsEl && museumInfo.coords) {
+      coordsEl.textContent = `XZ ${museumInfo.coords}`;
+    }
+
+    const f1Count = (museumCollection.floor1 || []).length;
+    const f2Count = (museumCollection.floor2 || []).length;
+    const f3Count = (museumCollection.floor3 || []).length;
+
+    const cta1 = document.getElementById("floor1TriggerCta");
+    const cta2 = document.getElementById("floor2TriggerCta");
+    const cta3 = document.getElementById("floor3TriggerCta");
+    if (cta1) cta1.textContent = `點擊瀏覽一樓館藏（${f1Count} 件） →`;
+    if (cta2) cta2.textContent = `點擊瀏覽二樓館藏（${f2Count} 件） →`;
+    if (cta3) cta3.textContent = f3Count ? `點擊瀏覽三樓特展（${f3Count} 件） →` : "點擊查看三樓特展區 →";
+
+    document.querySelectorAll("[data-museum-floor]").forEach((btn) => {
+      btn.addEventListener("click", () => openMuseumFloor(Number(btn.dataset.museumFloor)));
+    });
+
+    const backBtn = document.getElementById("museumBackOverviewBtn");
+    if (backBtn) {
+      backBtn.addEventListener("click", () => showMuseumOverview({ scrollTop: true }));
+    }
+  }
+
   // Init
   renderHeaderMeta();
   renderAnnouncementTicker();
@@ -727,6 +877,7 @@
     ["A", "B", "C"],
     "kogane-branch-card"
   );
+  initMuseumInteractions();
   renderStoreChart();
   renderProductBarChart();
   syncFromHash();
