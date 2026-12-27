@@ -15,10 +15,12 @@
 
   // 兩大商業部門配色：前田事務處 銷售部 = 森林綠，Kogane、黃金之詩 = 暖金黃
   const STORE_STYLE = {
-    前田事務處: { fill: "#26634D", cls: "green", displayName: "前田事務處 銷售部", sectionId: "sales" },
-    黃金之詩: { fill: "#D99B26", cls: "gold", displayName: "Kogane、黃金之詩", sectionId: "kogane" },
+    前田事務處: { fill: "#26634D", cls: "green", displayName: "前田事務處 銷售部", pageId: "sales" },
+    黃金之詩: { fill: "#D99B26", cls: "gold", displayName: "Kogane、黃金之詩", pageId: "kogane" },
   };
-  const DEFAULT_STORE = { fill: "#26634D", cls: "green", displayName: "前田事務處", sectionId: "sales" };
+  const DEFAULT_STORE = { fill: "#26634D", cls: "green", displayName: "前田事務處", pageId: "sales" };
+
+  const VALID_PAGES = new Set(["home", "sales", "kogane", "museum"]);
 
   function getStoreStyle(storeName) {
     return STORE_STYLE[storeName] || DEFAULT_STORE;
@@ -33,6 +35,59 @@
 
   let activeFilter = "ALL";
   let sortMode = "rev_desc";
+
+  // =========================================================
+  // Multi-page Router (#home / #sales / #kogane / #museum)
+  // =========================================================
+  function navigateToPage(pageId, { updateHash = true, focusProduct = null } = {}) {
+    const target = VALID_PAGES.has(pageId) ? pageId : "home";
+    document.body.dataset.activePage = target;
+
+    document.querySelectorAll(".page-view").forEach((el) => {
+      const isMatch = el.id === `page-${target}`;
+      el.hidden = !isMatch;
+      el.classList.toggle("active", isMatch);
+    });
+
+    // 左上角「回到首頁」按鈕僅在子頁顯示
+    const homeBtn = document.getElementById("navHomeBtn");
+    if (homeBtn) {
+      homeBtn.hidden = target === "home";
+    }
+
+    // 右上角三部門圓章標示目前所在分頁
+    document.querySelectorAll(".nav-stamp").forEach((el) => {
+      el.classList.toggle("is-current", el.dataset.pageLink === target);
+    });
+
+    if (updateHash) {
+      const desiredHash = `#${target}`;
+      if (window.location.hash !== desiredHash) {
+        history.pushState(null, "", desiredHash);
+      }
+    }
+
+    if (focusProduct) {
+      requestAnimationFrame(() => {
+        const card = document.querySelector(`.product-card[data-product="${CSS.escape(focusProduct)}"]`);
+        if (card) {
+          card.scrollIntoView({ behavior: "smooth", block: "center" });
+          card.classList.remove("flash-focus");
+          void card.offsetWidth;
+          card.classList.add("flash-focus");
+          setTimeout(() => card.classList.remove("flash-focus"), 1500);
+        }
+      });
+    } else {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+  }
+
+  function syncFromHash() {
+    const raw = (window.location.hash || "#home").replace(/^#/, "");
+    const page = VALID_PAGES.has(raw) ? raw : "home";
+    navigateToPage(page, { updateHash: false });
+  }
 
   // Tooltip
   const tooltipEl = document.getElementById("chartTooltip");
@@ -115,7 +170,7 @@
   function renderHeaderMeta() {
     const start = data.dateRange?.start || "—";
     const end = data.dateRange?.end || "—";
-    document.getElementById("dateRangeBadge").textContent = `統計區間：${start} ～ ${end}`;
+    document.getElementById("dateRangeBadge").textContent = `財報區間：${start} ～ ${end}`;
     document.getElementById("updatedAtBadge").textContent = `更新：${data.updatedAt || "—"}`;
     document.getElementById("kpiTotalRev").textContent = `${fmtVD(data.totalRevenue)} VD`;
 
@@ -128,7 +183,6 @@
     document.getElementById("heroKoganeMeta").textContent = `黃金町本舖・小舖・臨時舖（${koganeStore.productCount} 項商品）`;
   }
 
-  // Single-row scrolling announcement ticker
   function renderAnnouncementTicker() {
     const track = document.getElementById("announcementTicker");
     if (!announcements.length) {
@@ -150,7 +204,6 @@
     track.innerHTML = singleLoop + singleLoop;
   }
 
-  // Shared product catalog card renderer (unit price + branch chips, no cumulative revenue)
   function renderDepartmentCatalog(containerId, storeKey, branchDict) {
     const grid = document.getElementById(containerId);
     const items = data.products
@@ -222,7 +275,6 @@
     });
   }
 
-  // Shared branch info cards renderer
   function renderDepartmentBranches(containerId, storeKey, branchDict, orderedIds, cardClass) {
     const grid = document.getElementById(containerId);
     const items = data.products.filter((p) => p.store === storeKey);
@@ -296,7 +348,7 @@
     });
   }
 
-  // Analytics Section: Department Pie Chart
+  // Home Finance Report: Department Pie Chart
   function renderStoreChart() {
     const container = document.getElementById("storeChart");
     const breakdown = document.getElementById("storeBreakdown");
@@ -389,7 +441,7 @@
           e,
           st.displayName,
           `累計銷售額：${fmtVD(s.revenue)} VD`,
-          `營收佔比 ${s.share.toFixed(1)}%（共 ${s.productCount} 項商品）`
+          `營收佔比 ${s.share.toFixed(1)}%（點擊進入部門頁面）`
         );
       });
       g.addEventListener("mousemove", moveTooltip);
@@ -397,6 +449,10 @@
         g._deactivateVisual();
         highlightCard(null);
         hideTooltip();
+      });
+      g.addEventListener("click", () => {
+        hideTooltip();
+        navigateToPage(st.pageId);
       });
 
       svg.appendChild(g);
@@ -408,7 +464,7 @@
       .map((s) => {
         const st = getStoreStyle(s.name);
         return `
-          <div class="store-row-card" data-key="${escapeHtml(s.name)}" data-target="${st.sectionId}">
+          <div class="store-row-card" data-key="${escapeHtml(s.name)}" data-target="${st.pageId}">
             <div class="store-row-top">
               <span class="store-pill ${st.cls}">${escapeHtml(st.displayName)}</span>
               <span class="store-row-val">${fmtVD(s.revenue)}<small>VD</small></span>
@@ -418,7 +474,7 @@
             </div>
             <div class="store-row-sub">
               <span>營收佔比 ${s.share.toFixed(1)}%</span>
-              <span>共 ${s.productCount} 項商品 → 查看部門</span>
+              <span>共 ${s.productCount} 項商品 → 進入部門頁</span>
             </div>
           </div>
         `;
@@ -427,7 +483,7 @@
 
     breakdown.querySelectorAll(".store-row-card").forEach((card) => {
       const key = card.dataset.key;
-      const targetId = card.dataset.target;
+      const pageId = card.dataset.target;
       const sliceEl = svg.querySelector(`.pie-slice[data-key="${CSS.escape(key)}"]`);
       card.addEventListener("mouseenter", () => {
         card.classList.add("highlighted");
@@ -437,24 +493,11 @@
         card.classList.remove("highlighted");
         if (sliceEl && sliceEl._deactivateVisual) sliceEl._deactivateVisual();
       });
-      card.addEventListener("click", () => {
-        const sec = document.getElementById(targetId);
-        if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
-      });
+      card.addEventListener("click", () => navigateToPage(pageId));
     });
   }
 
-  // Analytics Section: Product Bar Chart
-  function focusProductCard(productName) {
-    const card = document.querySelector(`.product-card[data-product="${CSS.escape(productName)}"]`);
-    if (!card) return;
-    card.scrollIntoView({ behavior: "smooth", block: "center" });
-    card.classList.remove("flash-focus");
-    void card.offsetWidth;
-    card.classList.add("flash-focus");
-    setTimeout(() => card.classList.remove("flash-focus"), 1500);
-  }
-
+  // Home Finance Report: Product Bar Chart
   function renderProductBarChart() {
     const container = document.getElementById("productChart");
     const legendEl = document.getElementById("barLegend");
@@ -547,6 +590,11 @@
 
       svg.appendChild(createSvgEl("circle", { cx: 14, cy: yCenter, r: 5, fill: st.fill }));
 
+      const goProduct = () => {
+        hideTooltip();
+        navigateToPage(st.pageId, { focusProduct: p.name });
+      };
+
       const nameLbl = createSvgEl("text", {
         x: 28,
         y: yCenter + 5,
@@ -556,7 +604,7 @@
         style: "cursor:pointer;",
       });
       nameLbl.textContent = p.name;
-      nameLbl.addEventListener("click", () => focusProductCard(p.name));
+      nameLbl.addEventListener("click", goProduct);
       svg.appendChild(nameLbl);
 
       const rect = createSvgEl("rect", {
@@ -572,15 +620,15 @@
 
       const subText =
         activeFilter === "ALL"
-          ? `${st.displayName}・佔總銷售額 ${p.share.toFixed(1)}%（點擊查看商品卡）`
-          : `${st.displayName}・佔部門銷售額 ${scopeShare}%（點擊查看商品卡）`;
+          ? `${st.displayName}・佔總銷售額 ${p.share.toFixed(1)}%（點擊前往該商品）`
+          : `${st.displayName}・佔部門銷售額 ${scopeShare}%（點擊前往該商品）`;
 
       rect.addEventListener("mouseenter", (e) =>
         showTooltip(e, p.name, `累計銷售額：${fmtVD(p.revenue)} VD`, subText)
       );
       rect.addEventListener("mousemove", moveTooltip);
       rect.addEventListener("mouseleave", hideTooltip);
-      rect.addEventListener("click", () => focusProductCard(p.name));
+      rect.addEventListener("click", goProduct);
       svg.appendChild(rect);
 
       const valLbl = createSvgEl("text", {
@@ -622,6 +670,24 @@
   document.addEventListener("keydown", (e) => {
     if (!lbEl.hidden && e.key === "Escape") closeLightbox();
   });
+
+  const museumZoom = document.getElementById("museumHeroZoom");
+  if (museumZoom) {
+    museumZoom.addEventListener("click", () =>
+      openLightbox("寺坂美術館 · Terasaka Art Museum", "images/terasaka_museum.jpg", "純白螺旋穹頂與常設畫廊大廳實景")
+    );
+  }
+
+  // Navigation link bindings
+  document.querySelectorAll("[data-page-link]").forEach((el) => {
+    el.addEventListener("click", (e) => {
+      e.preventDefault();
+      navigateToPage(el.dataset.pageLink);
+    });
+  });
+
+  window.addEventListener("hashchange", syncFromHash);
+  window.addEventListener("popstate", syncFromHash);
 
   // Bar Filter & Sort
   document.querySelectorAll(".seg-btn[data-filter]").forEach((btn) => {
@@ -670,4 +736,5 @@
   );
   renderStoreChart();
   renderProductBarChart();
+  syncFromHash();
 })();

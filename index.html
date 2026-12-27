@@ -3,37 +3,58 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>前田事務處｜銷售部・Kogane、黃金之詩・寺坂美術館</title>
+  <title>前田事務處｜財務報告・銷售部・Kogane、黃金之詩・寺坂美術館</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=20261227204815" />
+  <link rel="stylesheet" href="styles.css?v=20261227205631" />
 </head>
-<body>
-  <!-- 右上角三大部門圓形導覽印章：銷售部 / 黃金之詩 / 寺坂美術館 -->
-  <nav class="stamp-nav" aria-label="三大部門導覽">
+<body data-active-page="home">
+  <!-- 固定導覽列：子頁左側顯示回首頁按鈕，右側為放大版三大部門圓形印章 -->
+  <nav class="stamp-nav" aria-label="主導覽">
+    <a href="#home" class="home-back-pill" id="navHomeBtn" data-page-link="home" hidden>
+      <span aria-hidden="true">←</span>
+      <span>回到首頁</span>
+    </a>
+
     <div class="nav-stamps">
-      <a href="#sales" class="nav-stamp stamp-green">
+      <!-- 1. 銷售部 -->
+      <a href="#sales" class="nav-stamp stamp-green" data-page-link="sales">
         <svg class="stamp-icon" viewBox="0 0 40 40" aria-hidden="true">
-          <rect x="9" y="13" width="22" height="17" rx="3.5" fill="none" stroke="currentColor" stroke-width="2.6" />
-          <path d="M15 13v-2.5a5 5 0 0 1 10 0V13" fill="none" stroke="currentColor" stroke-width="2.6" />
+          <rect x="8" y="13" width="24" height="19" rx="4" fill="none" stroke="currentColor" stroke-width="2.5" />
+          <path d="M14.5 13v-2.5a5.5 5.5 0 0 1 11 0V13" fill="none" stroke="currentColor" stroke-width="2.5" />
+          <path d="M14 21h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
         </svg>
         <span class="stamp-label">銷售部</span>
       </a>
-      <a href="#kogane" class="nav-stamp stamp-gold">
+
+      <!-- 2. 黃金之詩（稻米 / 稻穗 Icon） -->
+      <a href="#kogane" class="nav-stamp stamp-gold" data-page-link="kogane">
         <svg class="stamp-icon" viewBox="0 0 40 40" aria-hidden="true">
-          <circle cx="20" cy="20" r="8" fill="none" stroke="currentColor" stroke-width="2.6" />
-          <path d="M20 7v4M20 29v4M7 20h4M29 20h4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+          <!-- 稻穗主莖 -->
+          <path d="M19 34 C19.5 25 20.5 16 23 7" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" />
+          <!-- 頂端稻粒 -->
+          <ellipse cx="23.5" cy="7.5" rx="2.1" ry="3.8" transform="rotate(14 23.5 7.5)" fill="currentColor" />
+          <!-- 左側稻粒 -->
+          <ellipse cx="17.2" cy="12.5" rx="2.1" ry="3.8" transform="rotate(-34 17.2 12.5)" fill="currentColor" />
+          <ellipse cx="16.2" cy="19" rx="2.2" ry="4" transform="rotate(-36 16.2 19)" fill="currentColor" />
+          <ellipse cx="15.5" cy="25.5" rx="2.2" ry="4" transform="rotate(-38 15.5 25.5)" fill="currentColor" />
+          <!-- 右側稻粒 -->
+          <ellipse cx="25.8" cy="14" rx="2.1" ry="3.8" transform="rotate(44 25.8 14)" fill="currentColor" />
+          <ellipse cx="24.8" cy="20.5" rx="2.2" ry="4" transform="rotate(42 24.8 20.5)" fill="currentColor" />
+          <ellipse cx="23.8" cy="27" rx="2.2" ry="4" transform="rotate(40 23.8 27)" fill="currentColor" />
         </svg>
         <span class="stamp-label">黃金之詩</span>
       </a>
-      <a href="#museum" class="nav-stamp stamp-museum">
+
+      <!-- 3. 寺坂美術館 -->
+      <a href="#museum" class="nav-stamp stamp-museum" data-page-link="museum">
         <svg class="stamp-icon" viewBox="0 0 40 40" aria-hidden="true">
-          <path d="M8 16L20 9l12 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" />
-          <path d="M12 17v11M20 17v11M28 17v11M8 29h24" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+          <path d="M7 16.5L20 8.5l13 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" />
+          <path d="M11.5 17.5v11.5M20 17.5v11.5M28.5 17.5v11.5M7.5 30h25" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
         </svg>
         <span class="stamp-label stamp-label-sm">寺坂美術館</span>
       </a>
@@ -41,214 +62,288 @@
   </nav>
 
   <!-- =========================================================
-       第一頁：寺坂美術館招牌主視覺（純白・低飽和極簡美術館色調）
+       頁面 0：首頁（寺坂美術館招牌主視覺 ＋ 前田事務處財報）
        ========================================================= -->
-  <header id="museum" class="museum-hero">
-    <div class="museum-backdrop">
-      <img src="images/terasaka_museum.jpg" alt="寺坂美術館螺旋穹頂與畫廊大廳實景" />
-      <div class="museum-scrim"></div>
-    </div>
-
-    <div class="museum-hero-inner">
-      <div class="museum-signboard">
-        <div class="museum-kicker-row">
-          <span class="museum-corp-tag">MAEDA OFFICE · 前田事務處</span>
-          <span class="museum-sub-tag" id="dateRangeBadge">統計區間：載入中…</span>
-        </div>
-
-        <h1 class="museum-title">
-          <span class="museum-title-main">寺坂美術館</span>
-          <span class="museum-title-en">TERASAKA MUSEUM OF ART</span>
-        </h1>
-
-        <p class="museum-lead">
-          前田事務處旗下藝文據點，以純白螺旋穹頂與靜謐光影展廳呈現精選畫作與空間美學。本網站同步整合集團三大事業部門之最新資訊與營收概況。
-        </p>
-
-        <div class="museum-actions">
-          <a href="#sales" class="btn-museum-primary">前田事務處 銷售部</a>
-          <a href="#kogane" class="btn-museum-outline">Kogane、黃金之詩</a>
-          <a href="#analytics" class="btn-museum-ghost">集團銷售額統計</a>
-        </div>
+  <div id="page-home" class="page-view active">
+    <header class="museum-hero">
+      <div class="museum-backdrop">
+        <img src="images/terasaka_museum.jpg" alt="寺坂美術館螺旋穹頂與畫廊大廳實景" />
+        <div class="museum-scrim"></div>
       </div>
 
-      <!-- 三大部門概覽卡片（低飽和霧白玻璃風） -->
-      <div class="dept-strip" aria-label="前田事務處三大部門">
-        <a href="#museum" class="dept-card dept-card-white">
-          <span class="dept-code">DEPT. 01</span>
-          <strong>寺坂美術館</strong>
-          <small>純白穹頂藝文展廳</small>
-        </a>
-        <a href="#sales" class="dept-card dept-card-green">
-          <span class="dept-code">DEPT. 02</span>
-          <strong>前田事務處 銷售部</strong>
-          <small id="heroSalesMeta">前田坂本・格魯卡聖誕村</small>
-        </a>
-        <a href="#kogane" class="dept-card dept-card-gold">
-          <span class="dept-code">DEPT. 03</span>
-          <strong>Kogane、黃金之詩</strong>
-          <small id="heroKoganeMeta">黃金町本舖・小舖・臨時舖</small>
-        </a>
-      </div>
-    </div>
-
-    <!-- 第一頁底部：單排無限滾動公告列 -->
-    <div id="announcements" class="ticker-bar" aria-label="官方滾動公告">
-      <div class="ticker-label">公告</div>
-      <div class="ticker-viewport">
-        <div class="ticker-track" id="announcementTicker"></div>
-      </div>
-    </div>
-  </header>
-
-  <!-- 過渡分隔線：純白美術館 -> 森林綠銷售部 -->
-  <div class="wave-divider wave-to-sales" aria-hidden="true">
-    <svg viewBox="0 0 1440 68" preserveAspectRatio="none">
-      <path d="M0,34 C260,72 520,0 780,34 C1040,68 1260,8 1440,32 L1440,68 L0,68 Z" />
-    </svg>
-  </div>
-
-  <!-- =========================================================
-       第二區：前田事務處 銷售部（森林綠 / 鼠尾草淡綠色系）
-       ========================================================= -->
-  <section id="sales" class="band band-sales">
-    <div class="band-inner">
-      <div class="section-heading sales-head section-heading-row">
-        <div>
-          <span class="section-kicker sales-kicker">DEPARTMENT 01 · MAEDA SALES DIVISION</span>
-          <h2>前田事務處 銷售部</h2>
-          <p>直營原創旗幟與實用儲物資材｜獨立門市據點與單品售價一覽</p>
-        </div>
-        <div class="dept-stat-pill pill-sales">
-          <span>販售品項</span>
-          <strong id="salesCountBadge">4 項</strong>
-        </div>
-      </div>
-
-      <!-- 銷售部商品圖鑑 -->
-      <div class="catalog-grid" id="salesCatalog"></div>
-
-      <!-- 銷售部獨立門市資訊（前田坂本 / 格魯卡聖誕村） -->
-      <div class="branch-section sales-branch-section">
-        <div class="branch-section-head">
-          <div>
-            <span class="section-kicker sales-kicker">SALES LOCATIONS</span>
-            <h3 class="branch-section-title">銷售部門市據點</h3>
+      <div class="museum-hero-inner">
+        <!-- 第一個方格：寺坂美術館招牌與三大部門入口 -->
+        <div class="museum-signboard">
+          <div class="museum-kicker-row">
+            <span class="museum-corp-tag">MAEDA OFFICE · 前田事務處</span>
+            <span class="museum-sub-tag" id="dateRangeBadge">財報區間：載入中…</span>
           </div>
-          <span class="branch-section-hint">前田坂本・格魯卡聖誕村 獨立供應</span>
-        </div>
-        <div class="branch-grid branch-grid-two" id="salesBranchGrid"></div>
-      </div>
-    </div>
-  </section>
 
-  <!-- 過渡分隔線：森林綠銷售部 -> 黃棕黃金之詩 -->
-  <div class="wave-divider wave-to-kogane" aria-hidden="true">
-    <svg viewBox="0 0 1440 68" preserveAspectRatio="none">
-      <path d="M0,32 C240,0 480,70 720,32 C960,-4 1200,70 1440,30 L1440,68 L0,68 Z" />
-    </svg>
-  </div>
+          <h1 class="museum-title">
+            <span class="museum-title-main">寺坂美術館</span>
+            <span class="museum-title-en">Terasaka Art Museum</span>
+          </h1>
 
-  <!-- =========================================================
-       第三區：Kogane、黃金之詩（經典暖黃 × 咖啡棕色系）
-       ========================================================= -->
-  <section id="kogane" class="band band-kogane">
-    <div class="band-inner">
-      <div class="section-heading kogane-head section-heading-row">
-        <div>
-          <span class="section-kicker kogane-kicker">DEPARTMENT 02 · KOGANE GOLDEN POEM</span>
-          <h2>Kogane、黃金之詩</h2>
-          <p>黃金町熟成麵包、附魔典藏、特調顏料與向陽植栽｜三間販售據點照舊供應</p>
-        </div>
-        <div class="dept-stat-pill pill-kogane">
-          <span>販售品項</span>
-          <strong id="koganeCountBadge">5 項</strong>
-        </div>
-      </div>
-
-      <!-- 黃金之詩商品圖鑑 -->
-      <div class="catalog-grid" id="koganeCatalog"></div>
-
-      <!-- 黃金之詩販售據點（照舊保留三間店） -->
-      <div class="branch-section kogane-branch-section">
-        <div class="branch-section-head">
-          <div>
-            <span class="section-kicker kogane-kicker">KOGANE LOCATIONS</span>
-            <h3 class="branch-section-title">黃金之詩 店家資訊</h3>
-          </div>
-          <span class="branch-section-hint">黃金町本舖・Prime Maeda Sakamoto 小舖・格魯卡聖誕村臨時舖</span>
-        </div>
-        <div class="branch-grid branch-grid-three" id="koganeBranchGrid"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 過渡分隔線：黃金之詩 -> 深森綠集團營收統計 -->
-  <div class="wave-divider wave-to-analytics" aria-hidden="true">
-    <svg viewBox="0 0 1440 68" preserveAspectRatio="none">
-      <path d="M0,38 C260,0 520,74 780,32 C1040,-6 1260,72 1440,30 L1440,68 L0,68 Z" />
-    </svg>
-  </div>
-
-  <!-- =========================================================
-       第四區：前田事務處 集團營收統計（圓餅圖＋商品長條圖）
-       ========================================================= -->
-  <section id="analytics" class="band band-analytics">
-    <div class="band-inner">
-      <div class="section-heading light section-heading-row">
-        <div>
-          <span class="section-kicker analytics-kicker">CORPORATE PERFORMANCE · REVENUE ANALYTICS</span>
-          <h2>集團銷售額統計</h2>
-          <p>前田事務處銷售部與 Kogane、黃金之詩 累計營收（VD）與各商品表現</p>
-        </div>
-        <div class="analytics-total-badge">
-          <span>集團累計總銷售額</span>
-          <strong id="kpiTotalRev">0.00 VD</strong>
-          <small id="updatedAtBadge">更新：—</small>
-        </div>
-      </div>
-
-      <!-- 兩部門銷售額圓餅圖 -->
-      <div class="company-grid">
-        <div class="analytics-card pie-card">
-          <div class="card-tag">DEPARTMENT SHARE · PIE CHART</div>
-          <div class="pie-stage" id="storeChart"></div>
-        </div>
-
-        <div class="company-info-col">
-          <h3 class="editorial-subhead">兩大商業部門營收佔比</h3>
-          <p class="editorial-copy">
-            彙整<strong>前田事務處 銷售部</strong>與<strong>Kogane、黃金之詩</strong>之累計銷售額（VD）與佔比。滑鼠移至圓餅扇形或卡片即可連動檢視，點擊卡片可快速前往該部門商品頁。
+          <p class="museum-lead">
+            前田事務處旗下藝文地標與企業入口。以下為前田事務處最新財務報告，點擊上方圓章或下方部門入口即可進入各部門專屬頁面。
           </p>
-          <div class="store-breakdown" id="storeBreakdown"></div>
+
+          <!-- 按順序：銷售部、黃金之詩、寺坂美術館 -->
+          <div class="museum-actions">
+            <a href="#sales" class="btn-museum-primary" data-page-link="sales">前田事務處 銷售部</a>
+            <a href="#kogane" class="btn-museum-outline" data-page-link="kogane">Kogane、黃金之詩</a>
+            <a href="#museum" class="btn-museum-ghost" data-page-link="museum">寺坂美術館</a>
+          </div>
+        </div>
+
+        <!-- 三大部門入口卡片（嚴格順序：銷售部 → 黃金之詩 → 寺坂美術館） -->
+        <div class="dept-strip" aria-label="前田事務處三大部門">
+          <a href="#sales" class="dept-card dept-card-green" data-page-link="sales">
+            <span class="dept-code">DEPT. 01</span>
+            <strong>前田事務處 銷售部</strong>
+            <small id="heroSalesMeta">前田坂本・格魯卡聖誕村</small>
+            <span class="dept-enter">進入部門頁面 →</span>
+          </a>
+          <a href="#kogane" class="dept-card dept-card-gold" data-page-link="kogane">
+            <span class="dept-code">DEPT. 02</span>
+            <strong>Kogane、黃金之詩</strong>
+            <small id="heroKoganeMeta">黃金町本舖・小舖・臨時舖</small>
+            <span class="dept-enter">進入部門頁面 →</span>
+          </a>
+          <a href="#museum" class="dept-card dept-card-white" data-page-link="museum">
+            <span class="dept-code">DEPT. 03</span>
+            <strong>寺坂美術館</strong>
+            <small>Terasaka Art Museum・純白穹頂展廳</small>
+            <span class="dept-enter">進入美術館頁面 →</span>
+          </a>
         </div>
       </div>
 
-      <!-- 全品項銷售額長條圖 -->
-      <div class="analytics-card bar-card-wrap">
-        <div class="bar-card-top">
-          <div>
-            <h3 class="bar-card-title">各商品累計銷售額長條圖</h3>
-            <div class="bar-legend-row" id="barLegend">
-              <span class="legend-item"><span class="dot dot-green"></span>前田事務處 銷售部</span>
-              <span class="legend-item"><span class="dot dot-gold"></span>Kogane、黃金之詩</span>
-            </div>
-          </div>
-          <div class="controls">
-            <div class="segmented" role="tablist" aria-label="篩選部門">
-              <button class="seg-btn active" data-filter="ALL" role="tab" aria-selected="true">全部</button>
-              <button class="seg-btn" data-filter="前田事務處" role="tab" aria-selected="false">銷售部</button>
-              <button class="seg-btn" data-filter="黃金之詩" role="tab" aria-selected="false">黃金之詩</button>
-            </div>
-            <button class="sort-btn" id="sortToggleBtn" type="button">排序：銷售額高 → 低</button>
-          </div>
+      <!-- 首頁底部單排無限滾動公告列 -->
+      <div id="announcements" class="ticker-bar" aria-label="官方滾動公告">
+        <div class="ticker-label">公告</div>
+        <div class="ticker-viewport">
+          <div class="ticker-track" id="announcementTicker"></div>
         </div>
-        <div class="chart-stage" id="productChart"></div>
       </div>
+    </header>
+
+    <!-- 過渡分隔線：首頁主視覺 -> 前田事務處財報 -->
+    <div class="wave-divider wave-to-analytics" aria-hidden="true">
+      <svg viewBox="0 0 1440 68" preserveAspectRatio="none">
+        <path d="M0,36 C260,0 520,74 780,32 C1040,-6 1260,72 1440,30 L1440,68 L0,68 Z" />
+      </svg>
     </div>
-  </section>
 
-  <!-- 正式集團頁尾 -->
+    <!-- 前田事務處 集團財報區塊 -->
+    <section id="finance-report" class="band band-analytics">
+      <div class="band-inner">
+        <div class="section-heading light section-heading-row">
+          <div>
+            <span class="section-kicker analytics-kicker">MAEDA OFFICE · FINANCIAL REPORT</span>
+            <h2>前田事務處 財務報告</h2>
+            <p>集團兩大商業部門累計銷售額（VD）圓餅圖與各商品營收表現</p>
+          </div>
+          <div class="analytics-total-badge">
+            <span>集團累計總銷售額</span>
+            <strong id="kpiTotalRev">0.00 VD</strong>
+            <small id="updatedAtBadge">更新：—</small>
+          </div>
+        </div>
+
+        <!-- 兩部門銷售額圓餅圖 -->
+        <div class="company-grid">
+          <div class="analytics-card pie-card">
+            <div class="card-tag">DEPARTMENT SHARE · PIE CHART</div>
+            <div class="pie-stage" id="storeChart"></div>
+          </div>
+
+          <div class="company-info-col">
+            <h3 class="editorial-subhead">部門營收佔比結構</h3>
+            <p class="editorial-copy">
+              呈現<strong>前田事務處 銷售部</strong>與<strong>Kogane、黃金之詩</strong>各自的累計銷售額（VD）與佔比。點擊下方部門卡片可直接進入該部門專屬商品頁。
+            </p>
+            <div class="store-breakdown" id="storeBreakdown"></div>
+          </div>
+        </div>
+
+        <!-- 全品項銷售額長條圖 -->
+        <div class="analytics-card bar-card-wrap">
+          <div class="bar-card-top">
+            <div>
+              <h3 class="bar-card-title">各商品累計銷售額長條圖</h3>
+              <div class="bar-legend-row" id="barLegend">
+                <span class="legend-item"><span class="dot dot-green"></span>前田事務處 銷售部</span>
+                <span class="legend-item"><span class="dot dot-gold"></span>Kogane、黃金之詩</span>
+              </div>
+            </div>
+            <div class="controls">
+              <div class="segmented" role="tablist" aria-label="篩選部門">
+                <button class="seg-btn active" data-filter="ALL" role="tab" aria-selected="true">全部</button>
+                <button class="seg-btn" data-filter="前田事務處" role="tab" aria-selected="false">銷售部</button>
+                <button class="seg-btn" data-filter="黃金之詩" role="tab" aria-selected="false">黃金之詩</button>
+              </div>
+              <button class="sort-btn" id="sortToggleBtn" type="button">排序：銷售額高 → 低</button>
+            </div>
+          </div>
+          <div class="chart-stage" id="productChart"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- =========================================================
+       頁面 1：前田事務處 銷售部（獨立頁面，森林綠／淡綠色系）
+       ========================================================= -->
+  <div id="page-sales" class="page-view" hidden>
+    <section class="band band-sales subpage-band">
+      <div class="band-inner">
+        <div class="subpage-breadcrumb">
+          <a href="#home" class="breadcrumb-home" data-page-link="home">← 回到首頁（前田事務處財報）</a>
+          <span class="breadcrumb-sep">/</span>
+          <span>前田事務處 銷售部</span>
+        </div>
+
+        <div class="section-heading sales-head section-heading-row">
+          <div>
+            <span class="section-kicker sales-kicker">DEPARTMENT 01 · MAEDA SALES DIVISION</span>
+            <h2>前田事務處 銷售部</h2>
+            <p>直營原創旗幟與實用儲物資材｜獨立門市據點與單品售價一覽</p>
+          </div>
+          <div class="dept-stat-pill pill-sales">
+            <span>販售品項</span>
+            <strong id="salesCountBadge">4 項</strong>
+          </div>
+        </div>
+
+        <!-- 銷售部商品圖鑑 -->
+        <div class="catalog-grid" id="salesCatalog"></div>
+
+        <!-- 銷售部獨立門市資訊（前田坂本 / 格魯卡聖誕村） -->
+        <div class="branch-section sales-branch-section">
+          <div class="branch-section-head">
+            <div>
+              <span class="section-kicker sales-kicker">SALES LOCATIONS</span>
+              <h3 class="branch-section-title">銷售部門市據點</h3>
+            </div>
+            <span class="branch-section-hint">前田坂本・格魯卡聖誕村 獨立供應</span>
+          </div>
+          <div class="branch-grid branch-grid-two" id="salesBranchGrid"></div>
+        </div>
+
+        <div class="subpage-bottom-nav">
+          <a href="#home" class="subpage-return-btn return-sales" data-page-link="home">← 回到前田事務處首頁</a>
+          <a href="#kogane" class="subpage-next-btn" data-page-link="kogane">前往 Kogane、黃金之詩 →</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- =========================================================
+       頁面 2：Kogane、黃金之詩（獨立頁面，經典黃棕色系）
+       ========================================================= -->
+  <div id="page-kogane" class="page-view" hidden>
+    <section class="band band-kogane subpage-band">
+      <div class="band-inner">
+        <div class="subpage-breadcrumb">
+          <a href="#home" class="breadcrumb-home breadcrumb-kogane" data-page-link="home">← 回到首頁（前田事務處財報）</a>
+          <span class="breadcrumb-sep">/</span>
+          <span>Kogane、黃金之詩</span>
+        </div>
+
+        <div class="section-heading kogane-head section-heading-row">
+          <div>
+            <span class="section-kicker kogane-kicker">DEPARTMENT 02 · KOGANE GOLDEN POEM</span>
+            <h2>Kogane、黃金之詩</h2>
+            <p>黃金町熟成麵包、附魔典藏、特調顏料與向陽植栽｜三間販售據點照舊供應</p>
+          </div>
+          <div class="dept-stat-pill pill-kogane">
+            <span>販售品項</span>
+            <strong id="koganeCountBadge">5 項</strong>
+          </div>
+        </div>
+
+        <!-- 黃金之詩商品圖鑑 -->
+        <div class="catalog-grid" id="koganeCatalog"></div>
+
+        <!-- 黃金之詩販售據點（照舊保留三間店） -->
+        <div class="branch-section kogane-branch-section">
+          <div class="branch-section-head">
+            <div>
+              <span class="section-kicker kogane-kicker">KOGANE LOCATIONS</span>
+              <h3 class="branch-section-title">黃金之詩 店家資訊</h3>
+            </div>
+            <span class="branch-section-hint">黃金町本舖・Prime Maeda Sakamoto 小舖・格魯卡聖誕村臨時舖</span>
+          </div>
+          <div class="branch-grid branch-grid-three" id="koganeBranchGrid"></div>
+        </div>
+
+        <div class="subpage-bottom-nav">
+          <a href="#home" class="subpage-return-btn return-kogane" data-page-link="home">← 回到前田事務處首頁</a>
+          <a href="#museum" class="subpage-next-btn next-kogane" data-page-link="museum">前往 寺坂美術館 →</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- =========================================================
+       頁面 3：寺坂美術館（獨立頁面，純白・低飽和極簡美術館色系）
+       ========================================================= -->
+  <div id="page-museum" class="page-view" hidden>
+    <section class="band band-museum subpage-band">
+      <div class="band-inner">
+        <div class="subpage-breadcrumb">
+          <a href="#home" class="breadcrumb-home breadcrumb-museum" data-page-link="home">← 回到首頁（前田事務處財報）</a>
+          <span class="breadcrumb-sep">/</span>
+          <span>寺坂美術館</span>
+        </div>
+
+        <div class="section-heading museum-page-head">
+          <span class="section-kicker museum-kicker">DEPARTMENT 03 · TERASAKA ART MUSEUM</span>
+          <h2>寺坂美術館</h2>
+          <p class="museum-page-en">Terasaka Art Museum</p>
+        </div>
+
+        <div class="museum-showcase-card">
+          <div class="museum-showcase-media" id="museumHeroZoom" title="點擊放大檢視美術館大廳">
+            <img src="images/terasaka_museum.jpg" alt="寺坂美術館純白螺旋穹頂與常設畫廊大廳" />
+            <span class="museum-zoom-hint">點擊放大欣賞空間實景</span>
+          </div>
+          <div class="museum-showcase-body">
+            <h3>光影與純白交織的螺旋展廳</h3>
+            <p>
+              寺坂美術館（Terasaka Art Museum）為前田事務處旗下之獨立藝文部門。展館以低飽和度純白與淺灰石材打造挑高螺旋穹頂，自然天光透過幾何天窗灑落各層迴廊，讓每一幅館藏畫作都能在純粹安靜的場域中被細細凝視。
+            </p>
+          </div>
+        </div>
+
+        <div class="museum-info-grid">
+          <article class="museum-info-card">
+            <span class="museum-card-label">ARCHITECTURE</span>
+            <h4>螺旋天窗穹頂</h4>
+            <p>多層次環形白色階梯與透明採光穹頂結構，營造開闊柔和的現代美術館空間感。</p>
+          </article>
+          <article class="museum-info-card">
+            <span class="museum-card-label">COLLECTION</span>
+            <h4>常設畫作展區</h4>
+            <p>環繞式雙層展牆收錄多幅精選畫作，以留白視覺與柔和嵌燈突顯作品本身。</p>
+          </article>
+          <article class="museum-info-card">
+            <span class="museum-card-label">AFFILIATION</span>
+            <h4>隸屬前田事務處</h4>
+            <p>作為前田事務處三大部門之一，與銷售部及 Kogane、黃金之詩共同構築品牌文化版圖。</p>
+          </article>
+        </div>
+
+        <div class="subpage-bottom-nav">
+          <a href="#home" class="subpage-return-btn return-museum" data-page-link="home">← 回到前田事務處首頁</a>
+          <a href="#sales" class="subpage-next-btn next-museum" data-page-link="sales">前往 前田事務處 銷售部 →</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 正式集團共用頁尾 -->
   <footer id="footer" class="site-footer">
     <div class="band-inner">
       <div class="footer-bar">
@@ -258,21 +353,21 @@
           <p class="footer-depts">銷售部 · Kogane、黃金之詩 · 寺坂美術館</p>
         </div>
         <div class="footer-meta">
-          <a href="#museum" class="footer-link">寺坂美術館</a>
-          <a href="#sales" class="footer-link">銷售部</a>
-          <a href="#kogane" class="footer-link">黃金之詩</a>
-          <a href="#analytics" class="footer-link">營收統計</a>
+          <a href="#home" class="footer-link" data-page-link="home">首頁財報</a>
+          <a href="#sales" class="footer-link" data-page-link="sales">銷售部</a>
+          <a href="#kogane" class="footer-link" data-page-link="kogane">黃金之詩</a>
+          <a href="#museum" class="footer-link" data-page-link="museum">寺坂美術館</a>
         </div>
       </div>
       <div class="footer-bottom">
         <span>前田事務處 MAEDA OFFICE © 2026</span>
-        <span>黃金町本舖 · 前田坂本 · 格魯卡聖誕村 · 寺坂美術館</span>
+        <span>前田坂本 · 黃金町本舖 · 格魯卡聖誕村 · 寺坂美術館</span>
       </div>
     </div>
   </footer>
 
   <!-- 圖片放大檢視燈箱 -->
-  <div class="lightbox" id="imageLightbox" role="dialog" aria-modal="true" aria-label="商品實拍圖預覽" hidden>
+  <div class="lightbox" id="imageLightbox" role="dialog" aria-modal="true" aria-label="實拍圖預覽" hidden>
     <div class="lightbox-backdrop" data-close="true"></div>
     <div class="lightbox-panel">
       <button class="lightbox-close" id="lightboxClose" type="button" aria-label="關閉預覽">✕</button>
@@ -290,8 +385,8 @@
 
   <div class="tooltip" id="chartTooltip" role="tooltip" hidden></div>
 
-  <script src="sales_data.js?v=20261227204815"></script>
-  <script src="announcements.js?v=20261227204815"></script>
-  <script src="app.js?v=20261227204815"></script>
+  <script src="sales_data.js?v=20261227205631"></script>
+  <script src="announcements.js?v=20261227205631"></script>
+  <script src="app.js?v=20261227205631"></script>
 </body>
 </html>

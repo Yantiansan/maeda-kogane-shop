@@ -9,11 +9,11 @@
 
 :root {
   /* 美術館（純白・低飽和霧灰） */
-  --museum-bg: #f7f8f9;
+  --museum-bg: #f8f9fa;
   --museum-surface: #ffffff;
-  --museum-line: #dfe4e8;
+  --museum-line: #e2e6ea;
   --museum-ink: #2c3338;
-  --museum-muted: #667078;
+  --museum-muted: #69737b;
 
   /* 前田事務處 銷售部（森綠・鼠尾草淡綠） */
   --green-deep: #183d30;
@@ -36,7 +36,6 @@
   --white: #ffffff;
   --font-display: "GenYoMin2TW", "GenYoMin TW", "源樣明朝", "Noto Serif TC", "PMingLiU", Georgia, serif;
   --font-body: "FOT-Rodin ProN", "FOT-Rodin Pro", "FOT-RodinNTLG Pro", "Rodin Pro", "ロダン", "Zen Kaku Gothic New", "Noto Sans TC", "BIZ UDPGothic", "Yu Gothic", "Microsoft JhengHei", sans-serif;
-  --shadow-soft: 0 14px 36px rgba(24, 38, 32, 0.1);
 }
 
 * {
@@ -63,45 +62,87 @@ svg text {
   font-family: var(--font-body);
 }
 
+.page-view[hidden] {
+  display: none;
+}
+
 /* =========================================================
-   右上角三大部門圓形導覽印章（銷售部・黃金之詩・寺坂美術館）
+   固定導覽列：放大版三大部門圓章（銷售部・黃金之詩・寺坂美術館）
    ========================================================= */
 .stamp-nav {
   position: fixed;
   top: 18px;
-  right: 22px;
-  left: 22px;
+  right: 24px;
+  left: 24px;
   z-index: 1000;
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
+  align-items: flex-start;
   pointer-events: none;
+}
+
+.home-back-pill {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 2px solid #d7dfe4;
+  color: var(--museum-ink);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 8px 22px rgba(24, 34, 30, 0.16);
+  backdrop-filter: blur(8px);
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.home-back-pill[hidden] {
+  visibility: hidden;
+  display: inline-flex;
+  pointer-events: none;
+}
+
+.home-back-pill:hover {
+  transform: translateY(-2px);
+  background: var(--green-deep);
+  border-color: var(--green-deep);
+  color: var(--white);
 }
 
 .nav-stamps {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
+  margin-left: auto;
 }
 
 .nav-stamp {
   pointer-events: auto;
   text-decoration: none;
   border-radius: 50%;
-  border: 2.5px solid rgba(255, 255, 255, 0.94);
-  box-shadow: 0 8px 22px rgba(24, 34, 30, 0.22);
+  border: 3px solid rgba(255, 255, 255, 0.96);
+  box-shadow: 0 10px 26px rgba(24, 34, 30, 0.22);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-direction: column;
-  gap: 2px;
-  width: 80px;
-  height: 80px;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+  gap: 3px;
+  width: 96px;
+  height: 96px;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, outline 0.2s ease;
 }
 
 .nav-stamp:hover {
-  transform: translateY(-3px) scale(1.08);
-  box-shadow: 0 12px 26px rgba(24, 34, 30, 0.28);
+  transform: translateY(-4px) scale(1.07);
+  box-shadow: 0 14px 30px rgba(24, 34, 30, 0.28);
+}
+
+.nav-stamp.is-current {
+  transform: scale(1.05);
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.85), 0 14px 30px rgba(24, 34, 30, 0.28);
 }
 
 .stamp-green {
@@ -115,30 +156,30 @@ svg text {
 }
 
 .stamp-museum {
-  background: rgba(250, 251, 252, 0.95);
+  background: rgba(252, 253, 254, 0.96);
   color: var(--museum-ink);
   border-color: #d6dde2;
 }
 
 .stamp-icon {
-  width: 24px;
-  height: 24px;
+  width: 34px;
+  height: 34px;
 }
 
 .stamp-label {
-  font-size: 11px;
+  font-size: 12.5px;
   font-weight: 700;
   letter-spacing: 0.06em;
   line-height: 1.1;
 }
 
 .stamp-label-sm {
-  font-size: 10px;
+  font-size: 11.5px;
   letter-spacing: 0.02em;
 }
 
 /* =========================================================
-   第一頁：寺坂美術館招牌主視覺（純白・低飽和極簡調）
+   首頁主視覺：寺坂美術館大招牌（純白・低飽和霧灰）
    ========================================================= */
 .museum-hero {
   position: relative;
@@ -164,12 +205,11 @@ svg text {
   display: block;
 }
 
-/* 淡柔霧白漸層：完整透出建築穹頂與畫作，同時讓白色系看板清透高雅 */
 .museum-scrim {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(247, 249, 250, 0.12) 0%, rgba(247, 249, 250, 0.18) 45%, rgba(247, 249, 250, 0.86) 82%, rgba(247, 249, 250, 0.97) 100%);
+    linear-gradient(180deg, rgba(247, 249, 250, 0.1) 0%, rgba(247, 249, 250, 0.18) 46%, rgba(247, 249, 250, 0.86) 82%, rgba(247, 249, 250, 0.97) 100%);
 }
 
 .museum-hero-inner {
@@ -178,7 +218,7 @@ svg text {
   max-width: 1180px;
   width: 100%;
   margin: 0 auto;
-  padding: 130px 32px 38px;
+  padding: 142px 32px 38px;
   display: flex;
   flex-direction: column;
   gap: 24px;
@@ -186,7 +226,7 @@ svg text {
 
 .museum-signboard {
   max-width: 680px;
-  background: rgba(255, 255, 255, 0.86);
+  background: rgba(255, 255, 255, 0.88);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border: 1px solid rgba(255, 255, 255, 0.96);
@@ -240,9 +280,9 @@ svg text {
 
 .museum-title-en {
   font-family: var(--font-body);
-  font-size: 13px;
+  font-size: 14.5px;
   font-weight: 500;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.18em;
   color: var(--museum-muted);
 }
 
@@ -296,7 +336,7 @@ svg text {
 
 .btn-museum-ghost {
   background: #f2f4f6;
-  border: 1.5px solid #d5dce1;
+  border: 1.5px solid #cfd7dd;
   color: var(--museum-ink);
 }
 
@@ -315,10 +355,10 @@ svg text {
 
 .dept-card {
   text-decoration: none;
-  background: rgba(255, 255, 255, 0.88);
+  background: rgba(255, 255, 255, 0.9);
   backdrop-filter: blur(10px);
   border-radius: 16px;
-  padding: 16px 20px;
+  padding: 18px 20px;
   border: 1px solid #e1e6ea;
   border-left: 4px solid #adb7bf;
   box-shadow: 0 8px 24px rgba(32, 42, 48, 0.08);
@@ -330,11 +370,7 @@ svg text {
 
 .dept-card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 14px 28px rgba(32, 42, 48, 0.13);
-}
-
-.dept-card-white {
-  border-left-color: #9ba5ad;
+  box-shadow: 0 14px 28px rgba(32, 42, 48, 0.14);
 }
 
 .dept-card-green {
@@ -343,6 +379,10 @@ svg text {
 
 .dept-card-gold {
   border-left-color: var(--gold);
+}
+
+.dept-card-white {
+  border-left-color: #9ba5ad;
 }
 
 .dept-code {
@@ -363,14 +403,29 @@ svg text {
   color: var(--museum-muted);
 }
 
+.dept-enter {
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--green-main);
+}
+
+.dept-card-gold .dept-enter {
+  color: var(--brown);
+}
+
+.dept-card-white .dept-enter {
+  color: var(--museum-muted);
+}
+
 /* =========================================================
-   首頁底部單排無限滾動公告列（美術館低飽和灰白風格）
+   首頁底部單排無限滾動公告列
    ========================================================= */
 .ticker-bar {
   position: relative;
   z-index: 3;
   width: 100%;
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(255, 255, 255, 0.95);
   color: var(--museum-ink);
   border-top: 1px solid var(--museum-line);
   border-bottom: 1px solid var(--museum-line);
@@ -455,7 +510,7 @@ svg text {
 }
 
 /* =========================================================
-   Wave Dividers
+   Wave Divider (首頁主視覺 -> 前田事務處財報)
    ========================================================= */
 .wave-divider {
   line-height: 0;
@@ -469,24 +524,8 @@ svg text {
   height: 48px;
 }
 
-.wave-to-sales {
-  background: #ffffff;
-}
-
-.wave-to-sales path {
-  fill: var(--green-bg);
-}
-
-.wave-to-kogane {
-  background: var(--green-bg-end);
-}
-
-.wave-to-kogane path {
-  fill: var(--cream);
-}
-
 .wave-to-analytics {
-  background: var(--cream-end);
+  background: #ffffff;
 }
 
 .wave-to-analytics path {
@@ -494,16 +533,53 @@ svg text {
 }
 
 /* =========================================================
-   Shared Band & Section Typography
+   Shared Band & Subpage Layout
    ========================================================= */
 .band {
-  padding: 124px 32px 88px;
+  padding: 110px 32px 88px;
   position: relative;
+}
+
+.subpage-band {
+  min-height: calc(100vh - 150px);
+  padding-top: 132px;
 }
 
 .band-inner {
   max-width: 1180px;
   margin: 0 auto;
+}
+
+.subpage-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 22px;
+  font-size: 13.5px;
+  color: var(--green-mid);
+  font-weight: 500;
+}
+
+.breadcrumb-home {
+  color: var(--green-main);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.breadcrumb-home:hover {
+  text-decoration: underline;
+}
+
+.breadcrumb-kogane {
+  color: var(--brown);
+}
+
+.breadcrumb-museum {
+  color: var(--museum-ink);
+}
+
+.breadcrumb-sep {
+  opacity: 0.45;
 }
 
 .section-heading {
@@ -555,8 +631,69 @@ svg text {
   font-size: 20px;
 }
 
+/* Subpage Bottom Nav */
+.subpage-bottom-nav {
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.subpage-return-btn,
+.subpage-next-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 24px;
+  border-radius: 999px;
+  font-size: 14.5px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease;
+}
+
+.return-sales {
+  background: var(--green-main);
+  color: var(--white);
+}
+
+.return-sales:hover {
+  background: var(--green-deep);
+}
+
+.return-kogane {
+  background: var(--brown);
+  color: var(--white);
+}
+
+.return-kogane:hover {
+  background: var(--espresso);
+}
+
+.return-museum {
+  background: var(--museum-ink);
+  color: var(--white);
+}
+
+.return-museum:hover {
+  background: #14181b;
+}
+
+.subpage-next-btn {
+  background: var(--white);
+  border: 1.5px solid rgba(0, 0, 0, 0.18);
+  color: inherit;
+}
+
+.subpage-next-btn:hover {
+  transform: translateX(3px);
+}
+
 /* =========================================================
-   第二區：前田事務處 銷售部（森林綠 / 淡綠系）
+   頁面 1：前田事務處 銷售部（森林綠 / 淡綠系）
    ========================================================= */
 .band-sales {
   background: linear-gradient(180deg, var(--green-bg) 0%, var(--green-bg-end) 100%);
@@ -582,7 +719,7 @@ svg text {
 }
 
 /* =========================================================
-   第三區：Kogane、黃金之詩（黃棕色系）
+   頁面 2：Kogane、黃金之詩（黃棕色系）
    ========================================================= */
 .band-kogane {
   background: linear-gradient(180deg, var(--cream) 0%, var(--cream-end) 100%);
@@ -608,7 +745,126 @@ svg text {
 }
 
 /* =========================================================
-   Catalog Cards (共用於銷售部綠系 & 黃金之詩黃棕系)
+   頁面 3：寺坂美術館獨立頁（低飽和純白與極淺銀灰）
+   ========================================================= */
+.band-museum {
+  background: linear-gradient(180deg, #ffffff 0%, #f4f6f8 100%);
+  color: var(--museum-ink);
+}
+
+.museum-kicker {
+  color: var(--museum-muted);
+}
+
+.museum-page-head h2 {
+  color: var(--museum-ink);
+}
+
+.museum-page-en {
+  margin: 8px 0 0;
+  font-size: 15px;
+  letter-spacing: 0.16em;
+  color: var(--museum-muted);
+}
+
+.museum-showcase-card {
+  background: var(--white);
+  border: 1px solid var(--museum-line);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 16px 40px rgba(34, 42, 48, 0.07);
+}
+
+.museum-showcase-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #e9edf0;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.museum-showcase-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.museum-showcase-media:hover img {
+  transform: scale(1.03);
+}
+
+.museum-zoom-hint {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--museum-ink);
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+}
+
+.museum-showcase-body {
+  padding: 28px 34px 32px;
+}
+
+.museum-showcase-body h3 {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: 26px;
+  color: var(--museum-ink);
+}
+
+.museum-showcase-body p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.8;
+  color: #535d65;
+}
+
+.museum-info-grid {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.museum-info-card {
+  background: var(--white);
+  border: 1px solid var(--museum-line);
+  border-radius: 18px;
+  padding: 22px 24px;
+}
+
+.museum-card-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #8b959d;
+  margin-bottom: 6px;
+}
+
+.museum-info-card h4 {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  color: var(--museum-ink);
+}
+
+.museum-info-card p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--museum-muted);
+}
+
+/* =========================================================
+   Catalog Cards & Branch Info Cards
    ========================================================= */
 .catalog-grid {
   display: grid;
@@ -827,9 +1083,6 @@ svg text {
   padding: 5px 10px;
 }
 
-/* =========================================================
-   Department Branch Information Cards (門市據點卡)
-   ========================================================= */
 .branch-section {
   margin-top: 48px;
   padding: 28px 30px;
@@ -837,13 +1090,13 @@ svg text {
 }
 
 .sales-branch-section {
-  background: rgba(255, 255, 255, 0.86);
+  background: rgba(255, 255, 255, 0.88);
   border: 2px solid #b7d7c6;
   box-shadow: 0 10px 28px rgba(24, 61, 48, 0.07);
 }
 
 .kogane-branch-section {
-  background: rgba(255, 253, 248, 0.9);
+  background: rgba(255, 253, 248, 0.92);
   border: 2px solid #e4c583;
   box-shadow: 0 10px 28px rgba(51, 31, 18, 0.08);
 }
@@ -1015,7 +1268,7 @@ svg text {
 }
 
 /* =========================================================
-   第四區：集團營收統計（深森綠背景，呼應前田事務處母公司）
+   首頁下半部：前田事務處 集團財報區塊（深森綠）
    ========================================================= */
 .band-analytics {
   background:
@@ -1023,6 +1276,7 @@ svg text {
     radial-gradient(circle at 12% 88%, rgba(217, 155, 38, 0.14), transparent 44%),
     var(--green-deep);
   color: var(--white);
+  padding-top: 96px;
 }
 
 .analytics-kicker {
@@ -1229,7 +1483,6 @@ svg text {
   color: rgba(255, 255, 255, 0.88);
 }
 
-/* Bar Chart Card inside Analytics */
 .bar-card-wrap {
   padding: 28px 30px;
 }
@@ -1338,7 +1591,7 @@ svg text {
 }
 
 /* =========================================================
-   正式集團頁尾
+   正式集團共用頁尾
    ========================================================= */
 .site-footer {
   background: #102920;
@@ -1521,7 +1774,8 @@ svg text {
    ========================================================= */
 @media (max-width: 1020px) {
   .catalog-grid,
-  .branch-grid-three {
+  .branch-grid-three,
+  .museum-info-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -1533,24 +1787,25 @@ svg text {
     grid-template-columns: 1fr;
   }
   .nav-stamp {
-    width: 64px;
-    height: 64px;
+    width: 78px;
+    height: 78px;
   }
   .stamp-icon {
-    width: 20px;
-    height: 20px;
+    width: 28px;
+    height: 28px;
   }
   .stamp-label {
-    font-size: 10px;
+    font-size: 11px;
   }
   .stamp-label-sm {
-    font-size: 9px;
+    font-size: 10px;
   }
 }
 
 @media (max-width: 660px) {
   .catalog-grid,
-  .branch-grid-three {
+  .branch-grid-three,
+  .museum-info-grid {
     grid-template-columns: 1fr;
   }
   .stamp-nav {
@@ -1562,17 +1817,26 @@ svg text {
     gap: 8px;
   }
   .nav-stamp {
-    width: 58px;
-    height: 58px;
+    width: 68px;
+    height: 68px;
+  }
+  .stamp-icon {
+    width: 24px;
+    height: 24px;
+  }
+  .home-back-pill {
+    padding: 8px 14px;
+    font-size: 12.5px;
   }
   .museum-hero-inner {
-    padding: 96px 18px 28px;
+    padding: 106px 18px 28px;
   }
   .museum-signboard {
     padding: 24px 20px;
   }
-  .band {
-    padding: 84px 18px 60px;
+  .band,
+  .subpage-band {
+    padding: 104px 18px 60px;
   }
   .branch-section,
   .analytics-card,
