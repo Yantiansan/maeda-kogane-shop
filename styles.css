@@ -225,7 +225,7 @@ svg text {
 }
 
 .museum-signboard {
-  max-width: 680px;
+  max-width: 640px;
   background: rgba(255, 255, 255, 0.88);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -233,6 +233,11 @@ svg text {
   border-radius: 24px;
   padding: 34px 38px;
   box-shadow: 0 20px 50px rgba(32, 42, 48, 0.12);
+}
+
+/* 讓左側總部大樓完整露出，看板優雅落於右側天空留白處 */
+.signboard-right {
+  margin-left: auto;
 }
 
 .museum-kicker-row {
@@ -719,8 +724,86 @@ svg text {
 }
 
 /* =========================================================
-   頁面 2：Kogane、黃金之詩（黃棕色系）
+   頁面 2：Kogane、黃金之詩（黃棕色系＋全幅麥田主視覺招牌）
    ========================================================= */
+.kogane-hero {
+  position: relative;
+  min-height: 76vh;
+  display: flex;
+  align-items: flex-end;
+  background: var(--cream);
+  overflow: hidden;
+}
+
+.kogane-hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.kogane-hero-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  display: block;
+}
+
+.kogane-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(253, 246, 227, 0.08) 0%,
+    rgba(253, 246, 227, 0.22) 52%,
+    rgba(253, 246, 227, 0.92) 88%,
+    var(--cream) 100%
+  );
+}
+
+.kogane-hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1180px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 136px 32px 40px;
+}
+
+.kogane-signboard {
+  max-width: 660px;
+  background: rgba(255, 252, 243, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 2px solid rgba(217, 155, 38, 0.45);
+  border-radius: 24px;
+  padding: 28px 34px;
+  box-shadow: 0 18px 44px rgba(51, 31, 18, 0.14);
+}
+
+.kogane-hero-crumb {
+  margin-bottom: 12px;
+}
+
+.kogane-hero-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5vw, 56px);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--espresso);
+}
+
+.kogane-hero-desc {
+  margin: 10px 0 18px;
+  font-size: 15px;
+  color: #5d4029;
+}
+
+.kogane-body-band {
+  padding-top: 36px;
+}
+
 .band-kogane {
   background: linear-gradient(180deg, var(--cream) 0%, var(--cream-end) 100%);
   color: var(--espresso);
