@@ -8,7 +8,7 @@ window.SHOP_ANNOUNCEMENTS = [
   {
     date: "2026-12-27",
     tag: "官方公告",
-    text: "前田事務處官方網站正式改版上線，整合「銷售部」、「Kogane、黃金之詩」與「寺坂美術館」三大部門資訊。"
+    text: "前田事務處官方網站正式改版上線，整合「銷售部」與「Kogane、黃金之詩」兩大部門資訊。"
   },
   {
     date: "2026-12-26",
@@ -140,92 +140,4 @@ window.PRODUCT_CATALOG = {
     desc: "沉穩深木色質感的杉木告示牌，適用於商店標價、倉庫分類與建築細節點綴。",
     image: { src: "images/spruce_sign.jpg", caption: "杉木告示牌 Prime Maeda Sakamoto 販售櫃位" }
   }
-};
-
-// =========================================================================
-// 寺坂美術館（Terasaka Art Museum）館方座標與前田廳館藏清冊
-// =========================================================================
-window.MUSEUM_INFO = {
-  name: "寺坂美術館",
-  enName: "Terasaka Art Museum",
-  coords: "(-3781, 3631)"
-};
-
-window.MUSEUM_COLLECTION = {
-  floor1: [
-    {
-      title: "",
-      zone: "攝影展區",
-      artist: "wujimjin",
-      createdDate: "2026.10.10 攝影",
-      collectionDate: "2026.12.27 館藏",
-      src: "images/museum/f1_photo_1.jpg"
-    },
-    {
-      title: "",
-      zone: "攝影展區",
-      artist: "wujimjin",
-      createdDate: "2026.9.18 攝影",
-      collectionDate: "2026.12.27 館藏",
-      src: "images/museum/f1_photo_2.jpg"
-    },
-    {
-      title: "",
-      zone: "攝影展區",
-      artist: "wujimjin",
-      createdDate: "2026.9.18 攝影",
-      collectionDate: "2026.12.27 館藏",
-      src: "images/museum/f1_photo_3.jpg"
-    },
-    {
-      title: "紅衣大炮",
-      zone: "手工展區",
-      artist: "officer_allen",
-      createdDate: "",
-      collectionDate: "2026.12.27 館藏",
-      src: "images/museum/f1_cannon.jpg"
-    }
-  ],
-  floor2: [
-    {
-      title: "老近衛軍",
-      zone: "繪圖展區",
-      artist: "Robert•Landrito",
-      createdDate: "2026.12.27 繪製",
-      collectionDate: "2026.12.27 館藏",
-      src: "images/museum/f2_old_guard.jpg"
-    },
-    {
-      title: "快掃",
-      zone: "繪圖展區",
-      artist: "wujimjin",
-      createdDate: "",
-      collectionDate: "2026.12.27 館藏",
-      src: "images/museum/f2_qr.jpg"
-    },
-    {
-      title: "台灣",
-      zone: "繪圖展區",
-      artist: "wujimjin",
-      createdDate: "",
-      collectionDate: "2026.12.27 館藏",
-      src: "images/museum/f2_taiwan.jpg"
-    },
-    {
-      title: "",
-      zone: "繪圖展區",
-      artist: "officer_allen",
-      createdDate: "",
-      collectionDate: "2026.12.27 館藏",
-      src: "images/museum/f2_allen_1.jpg"
-    },
-    {
-      title: "",
-      zone: "繪圖展區",
-      artist: "officer_allen",
-      createdDate: "",
-      collectionDate: "2026.12.27 館藏",
-      src: "images/museum/f2_allen_2.jpg"
-    }
-  ]
 };
