@@ -921,6 +921,117 @@ svg text {
   border: 1px solid var(--museum-line);
   border-radius: 18px;
   padding: 22px 24px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+}
+
+.museum-floor-trigger {
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.museum-floor-trigger:hover {
+  transform: translateY(-4px);
+  border-color: #9ba7b0;
+  box-shadow: 0 14px 30px rgba(34, 42, 48, 0.1);
+}
+
+.museum-floor-cta {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid #eef1f3;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--museum-ink);
+}
+
+.museum-floor-detail[hidden],
+.museum-empty-floor[hidden] {
+  display: none;
+}
+
+.museum-floor-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--museum-line);
+}
+
+.museum-back-overview-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1.5px solid var(--museum-ink);
+  background: var(--museum-ink);
+  color: var(--white);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.16s ease, transform 0.16s ease;
+}
+
+.museum-back-overview-btn:hover {
+  background: #151a1e;
+  transform: translateX(-2px);
+}
+
+.museum-floor-switcher {
+  display: inline-flex;
+  background: #eef1f4;
+  border: 1px solid var(--museum-line);
+  border-radius: 999px;
+  padding: 3px;
+  gap: 2px;
+}
+
+.floor-switch-btn {
+  border: none;
+  background: transparent;
+  color: var(--museum-muted);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 7px 15px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.floor-switch-btn:hover {
+  color: var(--museum-ink);
+}
+
+.floor-switch-btn.active {
+  background: var(--white);
+  color: var(--museum-ink);
+  box-shadow: 0 2px 8px rgba(34, 42, 48, 0.1);
+}
+
+.museum-empty-floor {
+  background: var(--white);
+  border: 1px dashed #cdd5dc;
+  border-radius: 20px;
+  padding: 56px 28px;
+  text-align: center;
+}
+
+.museum-empty-floor h4 {
+  margin: 4px 0 8px;
+  font-family: var(--font-display);
+  font-size: 24px;
+  color: var(--museum-ink);
+}
+
+.museum-empty-floor p {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--museum-muted);
 }
 
 .museum-card-label {

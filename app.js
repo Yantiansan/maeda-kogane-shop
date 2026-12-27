@@ -69,6 +69,10 @@
       }
     }
 
+    if (target === "museum") {
+      showMuseumOverview({ scrollTop: false });
+    }
+
     if (focusProduct) {
       requestAnimationFrame(() => {
         const card = document.querySelector(`.product-card[data-product="${CSS.escape(focusProduct)}"]`);
@@ -717,27 +721,71 @@
     renderProductBarChart();
   });
 
-  function renderMuseumCollections() {
-    const coordsEl = document.getElementById("museumCoordsVal");
-    if (coordsEl && museumInfo.coords) {
-      coordsEl.textContent = `XZ ${museumInfo.coords}`;
+  const MUSEUM_FLOOR_META = {
+    1: {
+      key: "floor1",
+      kicker: "MAEDA HALL · 1F · PHOTOGRAPHY & CRAFT GALLERY",
+      title: "前田廳 一樓｜攝影展區・手工展區",
+    },
+    2: {
+      key: "floor2",
+      kicker: "MAEDA HALL · 2F · ILLUSTRATION GALLERY",
+      title: "前田廳 二樓｜繪圖展區",
+    },
+    3: {
+      key: "floor3",
+      kicker: "MAEDA HALL · 3F · SPECIAL EXHIBITION",
+      title: "前田廳 三樓｜特展區",
+    },
+  };
+
+  function showMuseumOverview({ scrollTop = true } = {}) {
+    const overview = document.getElementById("museumOverview");
+    const detail = document.getElementById("museumFloorDetail");
+    if (overview) overview.hidden = false;
+    if (detail) detail.hidden = true;
+    if (scrollTop) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }
+
+  function openMuseumFloor(floorNum) {
+    const meta = MUSEUM_FLOOR_META[floorNum];
+    if (!meta) return;
+
+    const overview = document.getElementById("museumOverview");
+    const detail = document.getElementById("museumFloorDetail");
+    const kickerEl = document.getElementById("activeFloorKicker");
+    const titleEl = document.getElementById("activeFloorTitle");
+    const countEl = document.getElementById("activeFloorCount");
+    const grid = document.getElementById("activeFloorGrid");
+    const emptyEl = document.getElementById("activeFloorEmpty");
+
+    const list = museumCollection[meta.key] || [];
+    if (overview) overview.hidden = true;
+    if (detail) detail.hidden = false;
+
+    if (kickerEl) kickerEl.textContent = meta.kicker;
+    if (titleEl) titleEl.textContent = meta.title;
+    if (countEl) {
+      countEl.textContent = list.length ? `共 ${list.length} 件館藏` : "籌備中";
     }
 
-    function fillFloor(gridId, countId, list) {
-      const grid = document.getElementById(gridId);
-      const countEl = document.getElementById(countId);
-      if (!grid) return;
-      if (countEl) countEl.textContent = `共 ${list.length} 件館藏`;
+    document.querySelectorAll(".floor-switch-btn").forEach((btn) => {
+      btn.classList.toggle("active", Number(btn.dataset.museumFloor) === Number(floorNum));
+    });
+
+    if (!list.length) {
+      grid.innerHTML = "";
+      grid.hidden = true;
+      if (emptyEl) emptyEl.hidden = false;
+    } else {
+      grid.hidden = false;
+      if (emptyEl) emptyEl.hidden = true;
 
       grid.innerHTML = list
         .map((art, idx) => {
           const displayTitle = art.title ? art.title : `${art.zone}作品`;
-          const captionParts = [
-            `作者：${art.artist}`,
-            art.createdDate || "",
-            art.collectionDate || "",
-          ].filter(Boolean);
-
           return `
             <article class="museum-art-card" data-art-idx="${idx}">
               <div class="museum-art-frame" data-open-art="true">
@@ -780,8 +828,34 @@
       });
     }
 
-    fillFloor("museumFloor1Grid", "floor1Count", museumCollection.floor1 || []);
-    fillFloor("museumFloor2Grid", "floor2Count", museumCollection.floor2 || []);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function initMuseumInteractions() {
+    const coordsEl = document.getElementById("museumCoordsVal");
+    if (coordsEl && museumInfo.coords) {
+      coordsEl.textContent = `XZ ${museumInfo.coords}`;
+    }
+
+    const f1Count = (museumCollection.floor1 || []).length;
+    const f2Count = (museumCollection.floor2 || []).length;
+    const f3Count = (museumCollection.floor3 || []).length;
+
+    const cta1 = document.getElementById("floor1TriggerCta");
+    const cta2 = document.getElementById("floor2TriggerCta");
+    const cta3 = document.getElementById("floor3TriggerCta");
+    if (cta1) cta1.textContent = `點擊瀏覽一樓館藏（${f1Count} 件） →`;
+    if (cta2) cta2.textContent = `點擊瀏覽二樓館藏（${f2Count} 件） →`;
+    if (cta3) cta3.textContent = f3Count ? `點擊瀏覽三樓特展（${f3Count} 件） →` : "點擊查看三樓特展區 →";
+
+    document.querySelectorAll("[data-museum-floor]").forEach((btn) => {
+      btn.addEventListener("click", () => openMuseumFloor(Number(btn.dataset.museumFloor)));
+    });
+
+    const backBtn = document.getElementById("museumBackOverviewBtn");
+    if (backBtn) {
+      backBtn.addEventListener("click", () => showMuseumOverview({ scrollTop: true }));
+    }
   }
 
   // Init
@@ -803,7 +877,7 @@
     ["A", "B", "C"],
     "kogane-branch-card"
   );
-  renderMuseumCollections();
+  initMuseumInteractions();
   renderStoreChart();
   renderProductBarChart();
   syncFromHash();
