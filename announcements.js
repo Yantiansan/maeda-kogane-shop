@@ -157,7 +157,7 @@ window.MUSEUM_COLLECTION = {
       title: "",
       zone: "攝影展區",
       artist: "wujimjin",
-      createdDate: "",
+      createdDate: "2026.10.10 攝影",
       collectionDate: "2026.12.27 館藏",
       src: "images/museum/f1_photo_1.jpg"
     },
@@ -165,7 +165,7 @@ window.MUSEUM_COLLECTION = {
       title: "",
       zone: "攝影展區",
       artist: "wujimjin",
-      createdDate: "",
+      createdDate: "2026.9.18 攝影",
       collectionDate: "2026.12.27 館藏",
       src: "images/museum/f1_photo_2.jpg"
     },
@@ -173,7 +173,7 @@ window.MUSEUM_COLLECTION = {
       title: "",
       zone: "攝影展區",
       artist: "wujimjin",
-      createdDate: "",
+      createdDate: "2026.9.18 攝影",
       collectionDate: "2026.12.27 館藏",
       src: "images/museum/f1_photo_3.jpg"
     },
