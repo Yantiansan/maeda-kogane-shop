@@ -179,7 +179,7 @@
 
     document.getElementById("salesCountBadge").textContent = `${salesStore.productCount} 項`;
     document.getElementById("koganeCountBadge").textContent = `${koganeStore.productCount} 項`;
-    document.getElementById("heroSalesMeta").textContent = `前田坂本・格魯卡聖誕村（${salesStore.productCount} 項商品）`;
+    document.getElementById("heroSalesMeta").textContent = `Prime Maeda Sakamoto・格魯卡聖誕村（${salesStore.productCount} 項商品）`;
     document.getElementById("heroKoganeMeta").textContent = `黃金町本舖・小舖・臨時舖（${koganeStore.productCount} 項商品）`;
   }
 

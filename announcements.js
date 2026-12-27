@@ -31,7 +31,7 @@ window.SHOP_ANNOUNCEMENTS = [
 window.SALES_BRANCHES = {
   MAEDA_SAKAMOTO: {
     id: "MAEDA_SAKAMOTO",
-    name: "前田坂本",
+    name: "Prime Maeda Sakamoto",
     coords: "(-3939, 3700)",
     access: "位於 Prime Maeda Sakamoto 1F，鄰近 VR 坂本車站（坂本前田站）旁；傳送指令 /res tp Maeda 即可抵達。",
     tpCommand: "/res tp Maeda"
@@ -131,13 +131,13 @@ window.PRODUCT_CATALOG = {
     spec: "收納基礎建材",
     branches: ["MAEDA_SAKAMOTO"],
     desc: "前田事務處銷售部常備實用資材，方便倉庫整理與日常物資收納，補貨充足隨買即用。",
-    image: { src: "images/chest.jpg", caption: "儲物箱 前田坂本販售櫃位" }
+    image: { src: "images/chest.jpg", caption: "儲物箱 Prime Maeda Sakamoto 販售櫃位" }
   },
   "杉木告示牌": {
     unitPrice: 1.0,
     spec: "標示裝飾建材",
     branches: ["MAEDA_SAKAMOTO"],
     desc: "沉穩深木色質感的杉木告示牌，適用於商店標價、倉庫分類與建築細節點綴。",
-    image: { src: "images/spruce_sign.jpg", caption: "杉木告示牌 前田坂本販售櫃位" }
+    image: { src: "images/spruce_sign.jpg", caption: "杉木告示牌 Prime Maeda Sakamoto 販售櫃位" }
   }
 };
