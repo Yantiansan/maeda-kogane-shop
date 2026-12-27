@@ -212,7 +212,7 @@ window.MUSEUM_COLLECTION = {
       src: "images/museum/f2_taiwan.jpg"
     },
     {
-      title: "",
+      title: "牢大我想你了",
       zone: "繪圖展區",
       artist: "officer_allen",
       createdDate: "",
@@ -220,7 +220,7 @@ window.MUSEUM_COLLECTION = {
       src: "images/museum/f2_allen_1.jpg"
     },
     {
-      title: "",
+      title: "小小但丁",
       zone: "繪圖展區",
       artist: "officer_allen",
       createdDate: "",
