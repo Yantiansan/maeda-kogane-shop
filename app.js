@@ -6,6 +6,8 @@
   const catalogMeta = window.PRODUCT_CATALOG || {};
   const salesBranches = window.SALES_BRANCHES || {};
   const koganeBranches = window.KOGANE_BRANCHES || {};
+  const museumInfo = window.MUSEUM_INFO || { coords: "(-3781, 3631)" };
+  const museumCollection = window.MUSEUM_COLLECTION || { floor1: [], floor2: [] };
 
   if (!data) {
     document.body.innerHTML =
@@ -715,6 +717,73 @@
     renderProductBarChart();
   });
 
+  function renderMuseumCollections() {
+    const coordsEl = document.getElementById("museumCoordsVal");
+    if (coordsEl && museumInfo.coords) {
+      coordsEl.textContent = `XZ ${museumInfo.coords}`;
+    }
+
+    function fillFloor(gridId, countId, list) {
+      const grid = document.getElementById(gridId);
+      const countEl = document.getElementById(countId);
+      if (!grid) return;
+      if (countEl) countEl.textContent = `共 ${list.length} 件館藏`;
+
+      grid.innerHTML = list
+        .map((art, idx) => {
+          const displayTitle = art.title ? art.title : `${art.zone}作品`;
+          const captionParts = [
+            `作者：${art.artist}`,
+            art.createdDate || "",
+            art.collectionDate || "",
+          ].filter(Boolean);
+
+          return `
+            <article class="museum-art-card" data-art-idx="${idx}">
+              <div class="museum-art-frame" data-open-art="true">
+                <img src="${escapeHtml(art.src)}" alt="${escapeHtml(displayTitle)}" loading="lazy" />
+              </div>
+              <div class="museum-art-placard">
+                <div class="museum-art-top">
+                  <span class="museum-art-zone">${escapeHtml(art.zone)}</span>
+                  <span class="museum-art-date">${escapeHtml(art.collectionDate)}</span>
+                </div>
+                ${art.title ? `<h4 class="museum-art-title">${escapeHtml(art.title)}</h4>` : ""}
+                <div class="museum-art-meta">
+                  <span class="museum-art-artist">作者：${escapeHtml(art.artist)}</span>
+                  ${
+                    art.createdDate
+                      ? `<span class="museum-art-created">${escapeHtml(art.createdDate)}</span>`
+                      : ""
+                  }
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      grid.querySelectorAll(".museum-art-card").forEach((card) => {
+        const idx = Number(card.dataset.artIdx);
+        const art = list[idx];
+        const frame = card.querySelector("[data-open-art]");
+        if (!art || !frame) return;
+        const modalTitle = art.title ? art.title : `${art.zone}・${art.artist}`;
+        const modalCap = [
+          `作者：${art.artist}`,
+          art.createdDate || "",
+          art.collectionDate || "",
+        ]
+          .filter(Boolean)
+          .join(" ｜ ");
+        frame.addEventListener("click", () => openLightbox(modalTitle, art.src, modalCap));
+      });
+    }
+
+    fillFloor("museumFloor1Grid", "floor1Count", museumCollection.floor1 || []);
+    fillFloor("museumFloor2Grid", "floor2Count", museumCollection.floor2 || []);
+  }
+
   // Init
   renderHeaderMeta();
   renderAnnouncementTicker();
@@ -734,6 +803,7 @@
     ["A", "B", "C"],
     "kogane-branch-card"
   );
+  renderMuseumCollections();
   renderStoreChart();
   renderProductBarChart();
   syncFromHash();

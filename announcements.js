@@ -141,3 +141,91 @@ window.PRODUCT_CATALOG = {
     image: { src: "images/spruce_sign.jpg", caption: "杉木告示牌 Prime Maeda Sakamoto 販售櫃位" }
   }
 };
+
+// =========================================================================
+// 寺坂美術館（Terasaka Art Museum）館方座標與前田廳館藏清冊
+// =========================================================================
+window.MUSEUM_INFO = {
+  name: "寺坂美術館",
+  enName: "Terasaka Art Museum",
+  coords: "(-3781, 3631)"
+};
+
+window.MUSEUM_COLLECTION = {
+  floor1: [
+    {
+      title: "",
+      zone: "攝影展區",
+      artist: "wujimjin",
+      createdDate: "",
+      collectionDate: "2026.12.27 館藏",
+      src: "images/museum/f1_photo_1.jpg"
+    },
+    {
+      title: "",
+      zone: "攝影展區",
+      artist: "wujimjin",
+      createdDate: "",
+      collectionDate: "2026.12.27 館藏",
+      src: "images/museum/f1_photo_2.jpg"
+    },
+    {
+      title: "",
+      zone: "攝影展區",
+      artist: "wujimjin",
+      createdDate: "",
+      collectionDate: "2026.12.27 館藏",
+      src: "images/museum/f1_photo_3.jpg"
+    },
+    {
+      title: "紅衣大炮",
+      zone: "手工展區",
+      artist: "officer_allen",
+      createdDate: "",
+      collectionDate: "2026.12.27 館藏",
+      src: "images/museum/f1_cannon.jpg"
+    }
+  ],
+  floor2: [
+    {
+      title: "老近衛",
+      zone: "繪圖展區",
+      artist: "TwiggyBear86044",
+      createdDate: "2026.12.27 繪製",
+      collectionDate: "2026.12.27 館藏",
+      src: "images/museum/f2_old_guard.jpg"
+    },
+    {
+      title: "快掃",
+      zone: "繪圖展區",
+      artist: "wujimjin",
+      createdDate: "",
+      collectionDate: "2026.12.27 館藏",
+      src: "images/museum/f2_qr.jpg"
+    },
+    {
+      title: "台灣",
+      zone: "繪圖展區",
+      artist: "wujimjin",
+      createdDate: "",
+      collectionDate: "2026.12.27 館藏",
+      src: "images/museum/f2_taiwan.jpg"
+    },
+    {
+      title: "",
+      zone: "繪圖展區",
+      artist: "officer_allen",
+      createdDate: "",
+      collectionDate: "2026.12.27 館藏",
+      src: "images/museum/f2_allen_1.jpg"
+    },
+    {
+      title: "",
+      zone: "繪圖展區",
+      artist: "officer_allen",
+      createdDate: "",
+      collectionDate: "2026.12.27 館藏",
+      src: "images/museum/f2_allen_2.jpg"
+    }
+  ]
+};
