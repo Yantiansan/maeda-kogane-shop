@@ -4,8 +4,8 @@
   const data = window.SALES_DATA;
   const announcements = window.SHOP_ANNOUNCEMENTS || [];
   const catalogMeta = window.PRODUCT_CATALOG || {};
-  const storePages = window.STORE_PAGES || {};
-  const shopBranches = window.SHOP_BRANCHES || {};
+  const salesBranches = window.SALES_BRANCHES || {};
+  const koganeBranches = window.KOGANE_BRANCHES || {};
 
   if (!data) {
     document.body.innerHTML =
@@ -13,12 +13,12 @@
     return;
   }
 
-  // 棕黃雙色系統：黃金之詩 = 暖金黃，前田事務處 = 濃郁棕色
+  // 兩大商業部門配色：前田事務處 銷售部 = 森林綠，Kogane、黃金之詩 = 暖金黃
   const STORE_STYLE = {
-    黃金之詩: { fill: "#D99B26", cls: "gold" },
-    前田事務處: { fill: "#633E22", cls: "brown" },
+    前田事務處: { fill: "#26634D", cls: "green", displayName: "前田事務處 銷售部", sectionId: "sales" },
+    黃金之詩: { fill: "#D99B26", cls: "gold", displayName: "Kogane、黃金之詩", sectionId: "kogane" },
   };
-  const DEFAULT_STORE = { fill: "#7A4E2B", cls: "brown" };
+  const DEFAULT_STORE = { fill: "#26634D", cls: "green", displayName: "前田事務處", sectionId: "sales" };
 
   function getStoreStyle(storeName) {
     return STORE_STYLE[storeName] || DEFAULT_STORE;
@@ -31,10 +31,8 @@
     });
   }
 
-  // State
   let activeFilter = "ALL";
   let sortMode = "rev_desc";
-  let activeStorePage = "黃金之詩";
 
   // Tooltip
   const tooltipEl = document.getElementById("chartTooltip");
@@ -114,37 +112,29 @@
     return Math.ceil(step * mag);
   }
 
-  // Hero KPIs
-  function renderHero() {
+  function renderHeaderMeta() {
     const start = data.dateRange?.start || "—";
     const end = data.dateRange?.end || "—";
     document.getElementById("dateRangeBadge").textContent = `統計區間：${start} ～ ${end}`;
-    document.getElementById("updatedAtBadge").textContent = `資料更新：${data.updatedAt || "—"}`;
+    document.getElementById("updatedAtBadge").textContent = `更新：${data.updatedAt || "—"}`;
+    document.getElementById("kpiTotalRev").textContent = `${fmtVD(data.totalRevenue)} VD`;
 
-    document.getElementById("kpiTotalRev").textContent = fmtVD(data.totalRevenue);
-    document.getElementById("kpiTotalProducts").textContent = `共 ${data.products.length} 項商品`;
+    const salesStore = data.stores.find((s) => s.name === "前田事務處") || { productCount: 4, revenue: 0 };
+    const koganeStore = data.stores.find((s) => s.name === "黃金之詩") || { productCount: 5, revenue: 0 };
 
-    const gold = data.stores.find((s) => s.name === "黃金之詩") || { revenue: 0, share: 0, productCount: 0 };
-    const brown = data.stores.find((s) => s.name === "前田事務處") || { revenue: 0, share: 0, productCount: 0 };
-
-    document.getElementById("kpiGoldRev").textContent = fmtVD(gold.revenue);
-    document.getElementById("kpiGoldMeta").textContent = `佔比 ${gold.share.toFixed(1)}%・${gold.productCount} 項商品`;
-
-    document.getElementById("kpiBrownRev").textContent = fmtVD(brown.revenue);
-    document.getElementById("kpiBrownMeta").textContent = `佔比 ${brown.share.toFixed(1)}%・${brown.productCount} 項商品`;
-
-    document.getElementById("tabCountGold").textContent = `${gold.productCount} 項`;
-    document.getElementById("tabCountBrown").textContent = `${brown.productCount} 項`;
+    document.getElementById("salesCountBadge").textContent = `${salesStore.productCount} 項`;
+    document.getElementById("koganeCountBadge").textContent = `${koganeStore.productCount} 項`;
+    document.getElementById("heroSalesMeta").textContent = `前田坂本・格魯卡聖誕村（${salesStore.productCount} 項商品）`;
+    document.getElementById("heroKoganeMeta").textContent = `黃金町本舖・小舖・臨時舖（${koganeStore.productCount} 項商品）`;
   }
 
-  // Single-row infinite scrolling announcement ticker
+  // Single-row scrolling announcement ticker
   function renderAnnouncementTicker() {
     const track = document.getElementById("announcementTicker");
     if (!announcements.length) {
       track.innerHTML = '<span class="ticker-item">目前沒有最新公告</span>';
       return;
     }
-
     const singleLoop = announcements
       .map(
         (item) => `
@@ -157,215 +147,14 @@
         `
       )
       .join("");
-
     track.innerHTML = singleLoop + singleLoop;
   }
 
-  // Section 1: Products (Bar Chart + Dedicated Per-Store Product Pages)
-  function getBarItems() {
-    let items = data.products.slice();
-    if (activeFilter !== "ALL") {
-      items = items.filter((p) => p.store === activeFilter);
-    }
-    if (sortMode === "rev_desc") {
-      items.sort((a, b) => b.revenue - a.revenue || a.name.localeCompare(b.name, "zh-Hant"));
-    } else {
-      const storeRank = { 黃金之詩: 0, 前田事務處: 1 };
-      items.sort(
-        (a, b) => (storeRank[a.store] ?? 9) - (storeRank[b.store] ?? 9) || b.revenue - a.revenue
-      );
-    }
-    return items;
-  }
-
-  function switchStorePage(storeName) {
-    activeStorePage = storeName;
-    document.querySelectorAll(".store-tab").forEach((tab) => {
-      const isActive = tab.dataset.storePage === storeName;
-      tab.classList.toggle("active", isActive);
-      tab.setAttribute("aria-selected", String(isActive));
-    });
-    renderStoreCatalogPage();
-  }
-
-  function focusCatalogCard(productName, storeName) {
-    if (storeName && storeName !== activeStorePage) {
-      switchStorePage(storeName);
-    }
-    const card = document.querySelector(`.product-card[data-product="${CSS.escape(productName)}"]`);
-    if (!card) return;
-    card.scrollIntoView({ behavior: "smooth", block: "center" });
-    card.classList.remove("flash-focus");
-    void card.offsetWidth;
-    card.classList.add("flash-focus");
-    setTimeout(() => card.classList.remove("flash-focus"), 1400);
-  }
-
-  function renderProductBarChart() {
-    const container = document.getElementById("productChart");
-    const legendEl = document.getElementById("barLegend");
-    container.innerHTML = "";
-
-    if (activeFilter === "ALL") {
-      legendEl.innerHTML =
-        '<span class="legend-item"><span class="dot dot-gold"></span>黃金之詩</span>' +
-        '<span class="legend-item"><span class="dot dot-brown"></span>前田事務處</span>';
-    } else {
-      const st = getStoreStyle(activeFilter);
-      legendEl.innerHTML = `<span class="legend-item"><span class="dot dot-${st.cls}"></span>${escapeHtml(activeFilter)}</span>`;
-    }
-
-    const items = getBarItems();
-    const scopeTotal = items.reduce((acc, p) => acc + p.revenue, 0) || 1;
-    const maxVal = niceMax(Math.max(...items.map((p) => p.revenue), 10));
-
-    const width = 960;
-    const rowH = 48;
-    const pad = { top: 14, right: 170, bottom: 38, left: 220 };
-    const plotW = width - pad.left - pad.right;
-    const plotH = items.length * rowH;
-    const height = pad.top + plotH + pad.bottom;
-
-    const svg = createSvgEl("svg", {
-      viewBox: `0 0 ${width} ${height}`,
-      class: "chart-svg",
-      role: "img",
-      "aria-label": "各商品銷售額橫向長條圖",
-    });
-
-    const ticks = 5;
-    for (let i = 0; i <= ticks; i++) {
-      const val = Math.round((maxVal / ticks) * i);
-      const x = pad.left + (val / maxVal) * plotW;
-
-      svg.appendChild(
-        createSvgEl("line", {
-          x1: x,
-          y1: pad.top,
-          x2: x,
-          y2: pad.top + plotH,
-          stroke: i === 0 ? "#C9963A" : "#EFE1C4",
-          "stroke-width": i === 0 ? 2 : 1,
-          "stroke-dasharray": i === 0 ? "none" : "4 4",
-        })
-      );
-
-      const lbl = createSvgEl("text", {
-        x,
-        y: pad.top + plotH + 24,
-        "text-anchor": "middle",
-        fill: "#6E4E35",
-        "font-size": 12.5,
-        "font-weight": 500,
-      });
-      lbl.textContent = `${val} VD`;
-      svg.appendChild(lbl);
-    }
-
-    const barH = 26;
-    items.forEach((p, idx) => {
-      const st = getStoreStyle(p.store);
-      const yCenter = pad.top + idx * rowH + rowH / 2;
-      const yBar = yCenter - barH / 2;
-      const barW = Math.max(8, (p.revenue / maxVal) * plotW);
-      const scopeShare = ((p.revenue / scopeTotal) * 100).toFixed(1);
-
-      svg.appendChild(
-        createSvgEl("rect", {
-          x: 0,
-          y: pad.top + idx * rowH + 2,
-          width: width,
-          height: rowH - 4,
-          rx: 10,
-          fill: idx % 2 === 1 ? "rgba(250, 232, 184, 0.36)" : "transparent",
-        })
-      );
-
-      svg.appendChild(createSvgEl("circle", { cx: 14, cy: yCenter, r: 5, fill: st.fill }));
-
-      const nameLbl = createSvgEl("text", {
-        x: 28,
-        y: yCenter + 5,
-        fill: "#331F12",
-        "font-size": 14,
-        "font-weight": 700,
-        style: "cursor:pointer;",
-      });
-      nameLbl.textContent = p.name;
-      nameLbl.addEventListener("click", () => focusCatalogCard(p.name, p.store));
-      svg.appendChild(nameLbl);
-
-      const rect = createSvgEl("rect", {
-        x: pad.left,
-        y: yBar,
-        width: barW,
-        height: barH,
-        rx: 13,
-        ry: 13,
-        fill: st.fill,
-        class: "bar-rect",
-      });
-
-      const subText =
-        activeFilter === "ALL"
-          ? `所屬公司：${p.store}・佔總銷售額 ${p.share.toFixed(1)}%（點擊跳至專頁商品）`
-          : `所屬公司：${p.store}・佔該公司銷售額 ${scopeShare}%（點擊跳至專頁商品）`;
-
-      rect.addEventListener("mouseenter", (e) =>
-        showTooltip(e, p.name, `累計銷售額：${fmtVD(p.revenue)} VD`, subText)
-      );
-      rect.addEventListener("mousemove", moveTooltip);
-      rect.addEventListener("mouseleave", hideTooltip);
-      rect.addEventListener("click", () => focusCatalogCard(p.name, p.store));
-      svg.appendChild(rect);
-
-      const valLbl = createSvgEl("text", {
-        x: pad.left + barW + 12,
-        y: yCenter + 5,
-        fill: "#331F12",
-        "font-size": 13.5,
-        "font-weight": 700,
-      });
-      valLbl.textContent = `${fmtVD(p.revenue)} VD（${activeFilter === "ALL" ? p.share.toFixed(1) : scopeShare}%）`;
-      svg.appendChild(valLbl);
-    });
-
-    container.appendChild(svg);
-  }
-
-  function renderStoreCatalogPage() {
-    const panel = document.getElementById("storePagePanel");
-    const banner = document.getElementById("storePageBanner");
-    const grid = document.getElementById("productCatalog");
-
-    const isBrown = activeStorePage === "前田事務處";
-    panel.classList.toggle("theme-brown", isBrown);
-
-    const pageInfo = storePages[activeStorePage] || {
-      displayName: activeStorePage,
-      enLabel: "STORE CATALOG",
-      subtitle: "販售商品實拍解說",
-    };
-    const storeSummary = data.stores.find((s) => s.name === activeStorePage) || {
-      revenue: 0,
-      share: 0,
-      productCount: 0,
-    };
-
-    banner.innerHTML = `
-      <div>
-        <span class="section-kicker dark-kicker">${escapeHtml(pageInfo.enLabel)}</span>
-        <h3 class="store-page-banner-title">${escapeHtml(pageInfo.displayName)}</h3>
-        <p class="store-page-banner-sub">${escapeHtml(pageInfo.subtitle)}</p>
-      </div>
-      <div class="store-page-banner-stat">
-        <span>販售品項</span>
-        <strong>${storeSummary.productCount} 項</strong>
-      </div>
-    `;
-
+  // Shared product catalog card renderer (unit price + branch chips, no cumulative revenue)
+  function renderDepartmentCatalog(containerId, storeKey, branchDict) {
+    const grid = document.getElementById(containerId);
     const items = data.products
-      .filter((p) => p.store === activeStorePage)
+      .filter((p) => p.store === storeKey)
       .sort((a, b) => b.revenue - a.revenue || a.name.localeCompare(b.name, "zh-Hant"));
 
     grid.innerHTML = items
@@ -374,14 +163,14 @@
         const img = meta.image || { src: "", caption: p.name };
         const unitPrice =
           typeof meta.unitPrice === "number" ? meta.unitPrice : p.qty ? p.revenue / p.qty : 0;
-        const branchCodes = meta.branches || [];
+        const branchIds = meta.branches || [];
         const special = meta.specialPrice || null;
 
-        const branchChipsHtml = branchCodes
-          .map((code) => {
-            const b = shopBranches[code];
-            const bName = b ? b.name : code;
-            const isPromo = special && special.branch === code;
+        const branchChipsHtml = branchIds
+          .map((bid) => {
+            const b = branchDict[bid];
+            const bName = b ? b.name : bid;
+            const isPromo = special && special.branch === bid;
             return `<span class="branch-chip ${isPromo ? "branch-promo" : ""}">${escapeHtml(bName)}${
               isPromo ? `（特價 ${fmtVD(special.price)} VD）` : ""
             }</span>`;
@@ -399,9 +188,7 @@
               }
             </div>
             <div class="product-body">
-              <div class="product-head">
-                <h4 class="product-card-title">${escapeHtml(p.name)}</h4>
-              </div>
+              <h4 class="product-card-title">${escapeHtml(p.name)}</h4>
               <p class="product-desc">${escapeHtml(meta.desc || "門市精選販售商品。")}</p>
               <div class="product-branches">
                 <span class="product-branches-label">販售地點</span>
@@ -424,47 +211,6 @@
       })
       .join("");
 
-    // 專頁底部購買門市指南（含座標）
-    let locFooter = panel.querySelector(".store-locations-footer");
-    if (!locFooter) {
-      locFooter = document.createElement("div");
-      locFooter.className = "store-locations-footer";
-      panel.appendChild(locFooter);
-    }
-
-    const branchMap = {};
-    items.forEach((p) => {
-      const meta = catalogMeta[p.name] || {};
-      const special = meta.specialPrice || null;
-      (meta.branches || []).forEach((code) => {
-        if (!branchMap[code]) branchMap[code] = [];
-        const suffix =
-          special && special.branch === code ? `（特價 ${fmtVD(special.price)} VD）` : "";
-        branchMap[code].push(p.name + suffix);
-      });
-    });
-
-    const orderedCodes = ["A", "B", "C"].filter((c) => branchMap[c] && branchMap[c].length);
-    locFooter.innerHTML = `
-      <h4 class="store-locations-title">購買門市指南（${escapeHtml(pageInfo.displayName)}）</h4>
-      <div class="store-locations-grid">
-        ${orderedCodes
-          .map((code) => {
-            const b = shopBranches[code] || { name: code, coords: "" };
-            return `
-              <div class="location-card">
-                <div class="location-card-top">
-                  <span class="location-card-name">${escapeHtml(b.name)}</span>
-                  ${b.coords ? `<span class="location-card-coords">${escapeHtml(b.coords)}</span>` : ""}
-                </div>
-                <div class="location-card-items">可購得：${branchMap[code].map(escapeHtml).join("、")}</div>
-              </div>
-            `;
-          })
-          .join("")}
-      </div>
-    `;
-
     grid.querySelectorAll(".product-card").forEach((card) => {
       const name = card.dataset.product;
       const meta = catalogMeta[name] || {};
@@ -476,195 +222,53 @@
     });
   }
 
-  // Section 2: Company Pie Chart
-  function renderStoreChart() {
-    const container = document.getElementById("storeChart");
-    const breakdown = document.getElementById("storeBreakdown");
-    container.innerHTML = "";
+  // Shared branch info cards renderer
+  function renderDepartmentBranches(containerId, storeKey, branchDict, orderedIds, cardClass) {
+    const grid = document.getElementById(containerId);
+    const items = data.products.filter((p) => p.store === storeKey);
 
-    const stores = data.stores;
-    const size = 320;
-    const radius = 134;
-    const cx = size / 2;
-    const cy = size / 2;
-
-    const svg = createSvgEl("svg", {
-      viewBox: `0 0 ${size} ${size}`,
-      class: "chart-svg pie-svg",
-      role: "img",
-      "aria-label": "各公司銷售額圓餅圖",
+    const byBranch = {};
+    orderedIds.forEach((id) => {
+      byBranch[id] = [];
     });
 
-    const total = stores.reduce((acc, s) => acc + s.revenue, 0) || 1;
-    let currentAngle = 0;
-
-    function highlightCard(key) {
-      breakdown.querySelectorAll(".store-row-card").forEach((card) => {
-        card.classList.toggle("highlighted", key !== null && card.dataset.key === key);
-      });
-    }
-
-    stores.forEach((s) => {
-      const st = getStoreStyle(s.name);
-      const pct = (s.revenue / total) * 100;
-      const angle = (s.revenue / total) * 360;
-      const startAngle = currentAngle;
-      const endAngle = currentAngle + angle;
-      const midAngle = startAngle + angle / 2;
-      currentAngle = endAngle;
-
-      const g = createSvgEl("g", { class: "pie-slice", "data-key": s.name });
-      g.appendChild(
-        createSvgEl("path", {
-          d: describePieSlice(cx, cy, radius, startAngle, endAngle),
-          fill: st.fill,
-          stroke: "#FFFDF8",
-          "stroke-width": 3.5,
-        })
-      );
-
-      if (pct >= 6) {
-        const lp = polarToCartesian(cx, cy, radius * 0.58, midAngle);
-        const nameTxt = createSvgEl("text", {
-          x: lp.x.toFixed(2),
-          y: (lp.y - 6).toFixed(2),
-          "text-anchor": "middle",
-          fill: "#FFFDF8",
-          "font-size": 14,
-          "font-weight": 700,
-          "pointer-events": "none",
-        });
-        nameTxt.textContent = s.name;
-        g.appendChild(nameTxt);
-
-        const pctTxt = createSvgEl("text", {
-          x: lp.x.toFixed(2),
-          y: (lp.y + 15).toFixed(2),
-          "text-anchor": "middle",
-          fill: "#FFFDF8",
-          "font-size": 17,
-          "font-weight": 700,
-          "pointer-events": "none",
-        });
-        pctTxt.textContent = `${pct.toFixed(1)}%`;
-        g.appendChild(pctTxt);
-      }
-
-      const offsetRad = ((midAngle - 90) * Math.PI) / 180;
-      const dx = Math.cos(offsetRad) * 8;
-      const dy = Math.sin(offsetRad) * 8;
-
-      g._activateVisual = () => {
-        if (stores.length > 1) {
-          g.setAttribute("transform", `translate(${dx.toFixed(2)}, ${dy.toFixed(2)})`);
-        }
-      };
-      g._deactivateVisual = () => g.removeAttribute("transform");
-
-      g.addEventListener("mouseenter", (e) => {
-        g._activateVisual();
-        highlightCard(s.name);
-        showTooltip(
-          e,
-          s.name,
-          `總銷售額：${fmtVD(s.revenue)} VD`,
-          `營收佔比 ${s.share.toFixed(1)}%（共 ${s.productCount} 項商品）`
-        );
-      });
-      g.addEventListener("mousemove", moveTooltip);
-      g.addEventListener("mouseleave", () => {
-        g._deactivateVisual();
-        highlightCard(null);
-        hideTooltip();
-      });
-
-      svg.appendChild(g);
-    });
-
-    container.appendChild(svg);
-
-    breakdown.innerHTML = stores
-      .map((s) => {
-        const st = getStoreStyle(s.name);
-        return `
-          <div class="store-row-card" data-key="${escapeHtml(s.name)}">
-            <div class="store-row-top">
-              <span class="store-pill ${st.cls}">${escapeHtml(s.name)}</span>
-              <span class="store-row-val">${fmtVD(s.revenue)}<small>VD</small></span>
-            </div>
-            <div class="progress-track">
-              <div class="progress-fill ${st.cls}" style="width:${s.share}%"></div>
-            </div>
-            <div class="store-row-sub">
-              <span>營收佔比 ${s.share.toFixed(1)}%</span>
-              <span>包含 ${s.productCount} 項商品</span>
-            </div>
-          </div>
-        `;
-      })
-      .join("");
-
-    breakdown.querySelectorAll(".store-row-card").forEach((card) => {
-      const key = card.dataset.key;
-      const sliceEl = svg.querySelector(`.pie-slice[data-key="${CSS.escape(key)}"]`);
-      card.addEventListener("mouseenter", () => {
-        card.classList.add("highlighted");
-        if (sliceEl && sliceEl._activateVisual) sliceEl._activateVisual();
-      });
-      card.addEventListener("mouseleave", () => {
-        card.classList.remove("highlighted");
-        if (sliceEl && sliceEl._deactivateVisual) sliceEl._deactivateVisual();
-      });
-      card.addEventListener("click", () => {
-        switchStorePage(key);
-        document.getElementById("catalogSection").scrollIntoView({ behavior: "smooth", block: "start" });
-      });
-    });
-  }
-
-  // Section 3: 資訊頁面（三家門市座標、交通方式與供應商品）
-  function renderInfoBranches() {
-    const grid = document.getElementById("infoBranchesGrid");
-    if (!grid) return;
-
-    const allProductsByBranch = { A: [], B: [], C: [] };
-    data.products.forEach((p) => {
+    items.forEach((p) => {
       const meta = catalogMeta[p.name] || {};
       const special = meta.specialPrice || null;
-      (meta.branches || []).forEach((code) => {
-        if (!allProductsByBranch[code]) allProductsByBranch[code] = [];
-        allProductsByBranch[code].push({
+      (meta.branches || []).forEach((bid) => {
+        if (!byBranch[bid]) byBranch[bid] = [];
+        byBranch[bid].push({
           name: p.name,
-          isPromo: Boolean(special && special.branch === code),
-          promoText: special && special.branch === code ? `特價 ${fmtVD(special.price)} VD` : "",
+          isPromo: Boolean(special && special.branch === bid),
+          promoText: special && special.branch === bid ? `特價 ${fmtVD(special.price)} VD` : "",
         });
       });
     });
 
-    grid.innerHTML = ["A", "B", "C"]
-      .filter((code) => shopBranches[code])
-      .map((code) => {
-        const b = shopBranches[code];
-        const prods = allProductsByBranch[code] || [];
+    grid.innerHTML = orderedIds
+      .filter((bid) => branchDict[bid])
+      .map((bid) => {
+        const b = branchDict[bid];
+        const prods = byBranch[bid] || [];
         return `
-          <article class="info-branch-card">
-            <div class="info-branch-top">
-              <h3 class="info-branch-name">${escapeHtml(b.name)}</h3>
-              <span class="info-coords-pill">XZ ${escapeHtml(b.coords)}</span>
+          <article class="branch-info-card ${cardClass}">
+            <div class="branch-info-top">
+              <h4 class="branch-info-name">${escapeHtml(b.name)}</h4>
+              <span class="branch-coords-pill">XZ ${escapeHtml(b.coords)}</span>
             </div>
-            <p class="info-access-text">${escapeHtml(b.access)}</p>
+            <p class="branch-access-text">${escapeHtml(b.access)}</p>
             ${
               b.tpCommand
                 ? `<button type="button" class="copy-tp-btn" data-copy-cmd="${escapeHtml(b.tpCommand)}">複製指令：${escapeHtml(b.tpCommand)}</button>`
                 : ""
             }
-            <div class="info-products-wrap">
-              <span class="info-products-label">門市供應商品（${prods.length} 項）</span>
-              <div class="info-product-tags">
+            <div class="branch-products-wrap">
+              <span class="branch-products-label">門市供應商品（${prods.length} 項）</span>
+              <div class="branch-product-tags">
                 ${prods
                   .map(
                     (it) =>
-                      `<span class="info-prod-tag ${it.isPromo ? "promo" : ""}">${escapeHtml(it.name)}${
+                      `<span class="branch-prod-tag ${it.isPromo ? "promo" : ""}">${escapeHtml(it.name)}${
                         it.promoText ? `・${escapeHtml(it.promoText)}` : ""
                       }</span>`
                   )
@@ -692,7 +296,308 @@
     });
   }
 
-  // Lightbox logic
+  // Analytics Section: Department Pie Chart
+  function renderStoreChart() {
+    const container = document.getElementById("storeChart");
+    const breakdown = document.getElementById("storeBreakdown");
+    container.innerHTML = "";
+
+    const stores = data.stores;
+    const size = 320;
+    const radius = 132;
+    const cx = size / 2;
+    const cy = size / 2;
+
+    const svg = createSvgEl("svg", {
+      viewBox: `0 0 ${size} ${size}`,
+      class: "chart-svg pie-svg",
+      role: "img",
+      "aria-label": "兩大部門銷售額圓餅圖",
+    });
+
+    const total = stores.reduce((acc, s) => acc + s.revenue, 0) || 1;
+    let currentAngle = 0;
+
+    function highlightCard(key) {
+      breakdown.querySelectorAll(".store-row-card").forEach((card) => {
+        card.classList.toggle("highlighted", key !== null && card.dataset.key === key);
+      });
+    }
+
+    stores.forEach((s) => {
+      const st = getStoreStyle(s.name);
+      const pct = (s.revenue / total) * 100;
+      const angle = (s.revenue / total) * 360;
+      const startAngle = currentAngle;
+      const endAngle = currentAngle + angle;
+      const midAngle = startAngle + angle / 2;
+      currentAngle = endAngle;
+
+      const g = createSvgEl("g", { class: "pie-slice", "data-key": s.name });
+      g.appendChild(
+        createSvgEl("path", {
+          d: describePieSlice(cx, cy, radius, startAngle, endAngle),
+          fill: st.fill,
+          stroke: "#FFFFFF",
+          "stroke-width": 3.5,
+        })
+      );
+
+      if (pct >= 6) {
+        const lp = polarToCartesian(cx, cy, radius * 0.58, midAngle);
+        const shortLabel = s.name === "前田事務處" ? "銷售部" : "黃金之詩";
+        const nameTxt = createSvgEl("text", {
+          x: lp.x.toFixed(2),
+          y: (lp.y - 6).toFixed(2),
+          "text-anchor": "middle",
+          fill: "#FFFFFF",
+          "font-size": 14,
+          "font-weight": 700,
+          "pointer-events": "none",
+        });
+        nameTxt.textContent = shortLabel;
+        g.appendChild(nameTxt);
+
+        const pctTxt = createSvgEl("text", {
+          x: lp.x.toFixed(2),
+          y: (lp.y + 15).toFixed(2),
+          "text-anchor": "middle",
+          fill: "#FFFFFF",
+          "font-size": 17,
+          "font-weight": 700,
+          "pointer-events": "none",
+        });
+        pctTxt.textContent = `${pct.toFixed(1)}%`;
+        g.appendChild(pctTxt);
+      }
+
+      const offsetRad = ((midAngle - 90) * Math.PI) / 180;
+      const dx = Math.cos(offsetRad) * 8;
+      const dy = Math.sin(offsetRad) * 8;
+
+      g._activateVisual = () => {
+        if (stores.length > 1) {
+          g.setAttribute("transform", `translate(${dx.toFixed(2)}, ${dy.toFixed(2)})`);
+        }
+      };
+      g._deactivateVisual = () => g.removeAttribute("transform");
+
+      g.addEventListener("mouseenter", (e) => {
+        g._activateVisual();
+        highlightCard(s.name);
+        showTooltip(
+          e,
+          st.displayName,
+          `累計銷售額：${fmtVD(s.revenue)} VD`,
+          `營收佔比 ${s.share.toFixed(1)}%（共 ${s.productCount} 項商品）`
+        );
+      });
+      g.addEventListener("mousemove", moveTooltip);
+      g.addEventListener("mouseleave", () => {
+        g._deactivateVisual();
+        highlightCard(null);
+        hideTooltip();
+      });
+
+      svg.appendChild(g);
+    });
+
+    container.appendChild(svg);
+
+    breakdown.innerHTML = stores
+      .map((s) => {
+        const st = getStoreStyle(s.name);
+        return `
+          <div class="store-row-card" data-key="${escapeHtml(s.name)}" data-target="${st.sectionId}">
+            <div class="store-row-top">
+              <span class="store-pill ${st.cls}">${escapeHtml(st.displayName)}</span>
+              <span class="store-row-val">${fmtVD(s.revenue)}<small>VD</small></span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill ${st.cls}" style="width:${s.share}%"></div>
+            </div>
+            <div class="store-row-sub">
+              <span>營收佔比 ${s.share.toFixed(1)}%</span>
+              <span>共 ${s.productCount} 項商品 → 查看部門</span>
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+
+    breakdown.querySelectorAll(".store-row-card").forEach((card) => {
+      const key = card.dataset.key;
+      const targetId = card.dataset.target;
+      const sliceEl = svg.querySelector(`.pie-slice[data-key="${CSS.escape(key)}"]`);
+      card.addEventListener("mouseenter", () => {
+        card.classList.add("highlighted");
+        if (sliceEl && sliceEl._activateVisual) sliceEl._activateVisual();
+      });
+      card.addEventListener("mouseleave", () => {
+        card.classList.remove("highlighted");
+        if (sliceEl && sliceEl._deactivateVisual) sliceEl._deactivateVisual();
+      });
+      card.addEventListener("click", () => {
+        const sec = document.getElementById(targetId);
+        if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+  }
+
+  // Analytics Section: Product Bar Chart
+  function focusProductCard(productName) {
+    const card = document.querySelector(`.product-card[data-product="${CSS.escape(productName)}"]`);
+    if (!card) return;
+    card.scrollIntoView({ behavior: "smooth", block: "center" });
+    card.classList.remove("flash-focus");
+    void card.offsetWidth;
+    card.classList.add("flash-focus");
+    setTimeout(() => card.classList.remove("flash-focus"), 1500);
+  }
+
+  function renderProductBarChart() {
+    const container = document.getElementById("productChart");
+    const legendEl = document.getElementById("barLegend");
+    container.innerHTML = "";
+
+    if (activeFilter === "ALL") {
+      legendEl.innerHTML =
+        '<span class="legend-item"><span class="dot dot-green"></span>前田事務處 銷售部</span>' +
+        '<span class="legend-item"><span class="dot dot-gold"></span>Kogane、黃金之詩</span>';
+    } else {
+      const st = getStoreStyle(activeFilter);
+      legendEl.innerHTML = `<span class="legend-item"><span class="dot dot-${st.cls}"></span>${escapeHtml(st.displayName)}</span>`;
+    }
+
+    let items = data.products.slice();
+    if (activeFilter !== "ALL") {
+      items = items.filter((p) => p.store === activeFilter);
+    }
+    if (sortMode === "rev_desc") {
+      items.sort((a, b) => b.revenue - a.revenue || a.name.localeCompare(b.name, "zh-Hant"));
+    } else {
+      const rank = { 前田事務處: 0, 黃金之詩: 1 };
+      items.sort((a, b) => (rank[a.store] ?? 9) - (rank[b.store] ?? 9) || b.revenue - a.revenue);
+    }
+
+    const scopeTotal = items.reduce((acc, p) => acc + p.revenue, 0) || 1;
+    const maxVal = niceMax(Math.max(...items.map((p) => p.revenue), 10));
+
+    const width = 960;
+    const rowH = 46;
+    const pad = { top: 14, right: 170, bottom: 38, left: 220 };
+    const plotW = width - pad.left - pad.right;
+    const plotH = items.length * rowH;
+    const height = pad.top + plotH + pad.bottom;
+
+    const svg = createSvgEl("svg", {
+      viewBox: `0 0 ${width} ${height}`,
+      class: "chart-svg",
+      role: "img",
+      "aria-label": "各商品銷售額橫向長條圖",
+    });
+
+    const ticks = 5;
+    for (let i = 0; i <= ticks; i++) {
+      const val = Math.round((maxVal / ticks) * i);
+      const x = pad.left + (val / maxVal) * plotW;
+
+      svg.appendChild(
+        createSvgEl("line", {
+          x1: x,
+          y1: pad.top,
+          x2: x,
+          y2: pad.top + plotH,
+          stroke: i === 0 ? "#8dbba5" : "#e3efe8",
+          "stroke-width": i === 0 ? 2 : 1,
+          "stroke-dasharray": i === 0 ? "none" : "4 4",
+        })
+      );
+
+      const lbl = createSvgEl("text", {
+        x,
+        y: pad.top + plotH + 24,
+        "text-anchor": "middle",
+        fill: "#4a6b5c",
+        "font-size": 12.5,
+        "font-weight": 500,
+      });
+      lbl.textContent = `${val} VD`;
+      svg.appendChild(lbl);
+    }
+
+    const barH = 24;
+    items.forEach((p, idx) => {
+      const st = getStoreStyle(p.store);
+      const yCenter = pad.top + idx * rowH + rowH / 2;
+      const yBar = yCenter - barH / 2;
+      const barW = Math.max(8, (p.revenue / maxVal) * plotW);
+      const scopeShare = ((p.revenue / scopeTotal) * 100).toFixed(1);
+
+      svg.appendChild(
+        createSvgEl("rect", {
+          x: 0,
+          y: pad.top + idx * rowH + 2,
+          width: width,
+          height: rowH - 4,
+          rx: 10,
+          fill: idx % 2 === 1 ? "rgba(232, 244, 238, 0.55)" : "transparent",
+        })
+      );
+
+      svg.appendChild(createSvgEl("circle", { cx: 14, cy: yCenter, r: 5, fill: st.fill }));
+
+      const nameLbl = createSvgEl("text", {
+        x: 28,
+        y: yCenter + 5,
+        fill: "#183D30",
+        "font-size": 14,
+        "font-weight": 700,
+        style: "cursor:pointer;",
+      });
+      nameLbl.textContent = p.name;
+      nameLbl.addEventListener("click", () => focusProductCard(p.name));
+      svg.appendChild(nameLbl);
+
+      const rect = createSvgEl("rect", {
+        x: pad.left,
+        y: yBar,
+        width: barW,
+        height: barH,
+        rx: 12,
+        ry: 12,
+        fill: st.fill,
+        class: "bar-rect",
+      });
+
+      const subText =
+        activeFilter === "ALL"
+          ? `${st.displayName}・佔總銷售額 ${p.share.toFixed(1)}%（點擊查看商品卡）`
+          : `${st.displayName}・佔部門銷售額 ${scopeShare}%（點擊查看商品卡）`;
+
+      rect.addEventListener("mouseenter", (e) =>
+        showTooltip(e, p.name, `累計銷售額：${fmtVD(p.revenue)} VD`, subText)
+      );
+      rect.addEventListener("mousemove", moveTooltip);
+      rect.addEventListener("mouseleave", hideTooltip);
+      rect.addEventListener("click", () => focusProductCard(p.name));
+      svg.appendChild(rect);
+
+      const valLbl = createSvgEl("text", {
+        x: pad.left + barW + 12,
+        y: yCenter + 5,
+        fill: "#183D30",
+        "font-size": 13.5,
+        "font-weight": 700,
+      });
+      valLbl.textContent = `${fmtVD(p.revenue)} VD（${activeFilter === "ALL" ? p.share.toFixed(1) : scopeShare}%）`;
+      svg.appendChild(valLbl);
+    });
+
+    container.appendChild(svg);
+  }
+
+  // Lightbox
   const lbEl = document.getElementById("imageLightbox");
   const lbImgEl = document.getElementById("lightboxImg");
   const lbTitleEl = document.getElementById("lightboxTitle");
@@ -718,7 +623,7 @@
     if (!lbEl.hidden && e.key === "Escape") closeLightbox();
   });
 
-  // Bar Chart Filter & Sort bindings
+  // Bar Filter & Sort
   document.querySelectorAll(".seg-btn[data-filter]").forEach((btn) => {
     btn.addEventListener("click", () => {
       document.querySelectorAll(".seg-btn[data-filter]").forEach((b) => {
@@ -729,9 +634,6 @@
       btn.setAttribute("aria-selected", "true");
       activeFilter = btn.dataset.filter;
       renderProductBarChart();
-      if (activeFilter !== "ALL") {
-        switchStorePage(activeFilter);
-      }
     });
   });
 
@@ -739,7 +641,7 @@
   sortBtn.addEventListener("click", () => {
     if (sortMode === "rev_desc") {
       sortMode = "by_store";
-      sortBtn.textContent = "排序：依公司分組";
+      sortBtn.textContent = "排序：依部門分組";
     } else {
       sortMode = "rev_desc";
       sortBtn.textContent = "排序：銷售額高 → 低";
@@ -747,15 +649,25 @@
     renderProductBarChart();
   });
 
-  // Dedicated Store Page Tabs
-  document.querySelectorAll(".store-tab").forEach((tab) => {
-    tab.addEventListener("click", () => switchStorePage(tab.dataset.storePage));
-  });
-
-  renderHero();
+  // Init
+  renderHeaderMeta();
   renderAnnouncementTicker();
-  renderProductBarChart();
-  renderStoreCatalogPage();
+  renderDepartmentCatalog("salesCatalog", "前田事務處", salesBranches);
+  renderDepartmentBranches(
+    "salesBranchGrid",
+    "前田事務處",
+    salesBranches,
+    ["MAEDA_SAKAMOTO", "GRUKA_VILLAGE"],
+    "sales-branch-card"
+  );
+  renderDepartmentCatalog("koganeCatalog", "黃金之詩", koganeBranches);
+  renderDepartmentBranches(
+    "koganeBranchGrid",
+    "黃金之詩",
+    koganeBranches,
+    ["A", "B", "C"],
+    "kogane-branch-card"
+  );
   renderStoreChart();
-  renderInfoBranches();
+  renderProductBarChart();
 })();

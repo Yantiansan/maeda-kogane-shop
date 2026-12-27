@@ -3,93 +3,97 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>前田事務處 X Kogane、黃金之詩｜銷售額統計</title>
+  <title>前田事務處｜銷售部・Kogane、黃金之詩・寺坂美術館</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=20261226171632" />
+  <link rel="stylesheet" href="styles.css?v=20261227204815" />
 </head>
 <body>
-  <!-- 精簡右上角圓形印章導覽列：商品 / 公司 / 資訊 -->
-  <nav class="stamp-nav" aria-label="主導覽">
+  <!-- 右上角三大部門圓形導覽印章：銷售部 / 黃金之詩 / 寺坂美術館 -->
+  <nav class="stamp-nav" aria-label="三大部門導覽">
     <div class="nav-stamps">
-      <a href="#products" class="nav-stamp stamp-gold">
+      <a href="#sales" class="nav-stamp stamp-green">
         <svg class="stamp-icon" viewBox="0 0 40 40" aria-hidden="true">
-          <rect x="8" y="10" width="22" height="5" rx="2.5" fill="currentColor" />
-          <rect x="8" y="18" width="16" height="5" rx="2.5" fill="currentColor" />
-          <rect x="8" y="26" width="11" height="5" rx="2.5" fill="currentColor" />
+          <rect x="9" y="13" width="22" height="17" rx="3.5" fill="none" stroke="currentColor" stroke-width="2.6" />
+          <path d="M15 13v-2.5a5 5 0 0 1 10 0V13" fill="none" stroke="currentColor" stroke-width="2.6" />
         </svg>
-        <span class="stamp-label">商品</span>
+        <span class="stamp-label">銷售部</span>
       </a>
-      <a href="#companies" class="nav-stamp stamp-brown">
+      <a href="#kogane" class="nav-stamp stamp-gold">
         <svg class="stamp-icon" viewBox="0 0 40 40" aria-hidden="true">
-          <path d="M20 6 A14 14 0 1 0 34 20 L20 20 Z" fill="#F4C75C" />
-          <path d="M23 6 A14 14 0 0 1 34 17 L23 17 Z" fill="#FFFDF7" />
+          <circle cx="20" cy="20" r="8" fill="none" stroke="currentColor" stroke-width="2.6" />
+          <path d="M20 7v4M20 29v4M7 20h4M29 20h4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
         </svg>
-        <span class="stamp-label">公司</span>
+        <span class="stamp-label">黃金之詩</span>
       </a>
-      <a href="#info" class="nav-stamp stamp-cream">
+      <a href="#museum" class="nav-stamp stamp-museum">
         <svg class="stamp-icon" viewBox="0 0 40 40" aria-hidden="true">
-          <circle cx="20" cy="20" r="12" fill="none" stroke="currentColor" stroke-width="2.8" />
-          <line x1="20" y1="18" x2="20" y2="26" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" />
-          <circle cx="20" cy="13.5" r="1.8" fill="currentColor" />
+          <path d="M8 16L20 9l12 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" />
+          <path d="M12 17v11M20 17v11M28 17v11M8 29h24" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
         </svg>
-        <span class="stamp-label">資訊</span>
+        <span class="stamp-label stamp-label-sm">寺坂美術館</span>
       </a>
     </div>
   </nav>
 
-  <!-- 第一頁：Hero 主視覺 + 底部單排無限滾動公告列 -->
-  <header id="hero" class="hero-band">
-    <div class="hero-inner">
-      <div class="hero-left">
-        <div class="hero-pills">
-          <span class="hero-pill" id="dateRangeBadge">統計區間：載入中…</span>
-          <span class="hero-pill pill-outline" id="updatedAtBadge">更新時間：—</span>
+  <!-- =========================================================
+       第一頁：寺坂美術館招牌主視覺（純白・低飽和極簡美術館色調）
+       ========================================================= -->
+  <header id="museum" class="museum-hero">
+    <div class="museum-backdrop">
+      <img src="images/terasaka_museum.jpg" alt="寺坂美術館螺旋穹頂與畫廊大廳實景" />
+      <div class="museum-scrim"></div>
+    </div>
+
+    <div class="museum-hero-inner">
+      <div class="museum-signboard">
+        <div class="museum-kicker-row">
+          <span class="museum-corp-tag">MAEDA OFFICE · 前田事務處</span>
+          <span class="museum-sub-tag" id="dateRangeBadge">統計區間：載入中…</span>
         </div>
 
-        <h1 class="hero-title">
-          <span class="hero-line">前田事務處</span>
-          <span class="hero-line hero-line-x">X Kogane、黃金之詩</span>
+        <h1 class="museum-title">
+          <span class="museum-title-main">寺坂美術館</span>
+          <span class="museum-title-en">TERASAKA MUSEUM OF ART</span>
         </h1>
-        <p class="hero-caption">SALES REVENUE REPORT · 商店銷售額統計與門市指南</p>
 
-        <div class="hero-actions">
-          <a href="#products" class="cta-primary">查看商品與專頁</a>
-          <a href="#companies" class="cta-ghost">查看公司銷售額</a>
+        <p class="museum-lead">
+          前田事務處旗下藝文據點，以純白螺旋穹頂與靜謐光影展廳呈現精選畫作與空間美學。本網站同步整合集團三大事業部門之最新資訊與營收概況。
+        </p>
+
+        <div class="museum-actions">
+          <a href="#sales" class="btn-museum-primary">前田事務處 銷售部</a>
+          <a href="#kogane" class="btn-museum-outline">Kogane、黃金之詩</a>
+          <a href="#analytics" class="btn-museum-ghost">集團銷售額統計</a>
         </div>
       </div>
 
-      <div class="hero-right">
-        <div class="hero-stat-stack">
-          <div class="hero-total-medallion">
-            <span class="medallion-eyebrow">TOTAL REVENUE</span>
-            <strong class="medallion-num" id="kpiTotalRev">0.00</strong>
-            <span class="medallion-unit">VD 總銷售額</span>
-            <span class="medallion-sub" id="kpiTotalProducts">共 0 項商品</span>
-          </div>
-
-          <div class="hero-mini-cards">
-            <div class="hero-mini-card mini-gold">
-              <span class="mini-label">黃金之詩</span>
-              <strong class="mini-val"><span id="kpiGoldRev">0.00</span> <small>VD</small></strong>
-              <span class="mini-meta" id="kpiGoldMeta">佔比 0%</span>
-            </div>
-            <div class="hero-mini-card mini-brown">
-              <span class="mini-label">前田事務處</span>
-              <strong class="mini-val"><span id="kpiBrownRev">0.00</span> <small>VD</small></strong>
-              <span class="mini-meta" id="kpiBrownMeta">佔比 0%</span>
-            </div>
-          </div>
-        </div>
+      <!-- 三大部門概覽卡片（低飽和霧白玻璃風） -->
+      <div class="dept-strip" aria-label="前田事務處三大部門">
+        <a href="#museum" class="dept-card dept-card-white">
+          <span class="dept-code">DEPT. 01</span>
+          <strong>寺坂美術館</strong>
+          <small>純白穹頂藝文展廳</small>
+        </a>
+        <a href="#sales" class="dept-card dept-card-green">
+          <span class="dept-code">DEPT. 02</span>
+          <strong>前田事務處 銷售部</strong>
+          <small id="heroSalesMeta">前田坂本・格魯卡聖誕村</small>
+        </a>
+        <a href="#kogane" class="dept-card dept-card-gold">
+          <span class="dept-code">DEPT. 03</span>
+          <strong>Kogane、黃金之詩</strong>
+          <small id="heroKoganeMeta">黃金町本舖・小舖・臨時舖</small>
+        </a>
       </div>
     </div>
 
-    <!-- 第一頁底下：單排無限滾動公告跑馬燈 -->
-    <div id="announcements" class="ticker-bar" aria-label="商店滾動公告">
+    <!-- 第一頁底部：單排無限滾動公告列 -->
+    <div id="announcements" class="ticker-bar" aria-label="官方滾動公告">
       <div class="ticker-label">公告</div>
       <div class="ticker-viewport">
         <div class="ticker-track" id="announcementTicker"></div>
@@ -97,131 +101,172 @@
     </div>
   </header>
 
-  <!-- 波浪分隔線：Hero 公告列 -> 暖黃商品區塊 -->
-  <div class="wave-divider wave-to-cream" aria-hidden="true">
-    <svg viewBox="0 0 1440 72" preserveAspectRatio="none">
-      <path d="M0,36 C240,0 480,74 720,34 C960,-4 1200,74 1440,32 L1440,72 L0,72 Z" />
+  <!-- 過渡分隔線：純白美術館 -> 森林綠銷售部 -->
+  <div class="wave-divider wave-to-sales" aria-hidden="true">
+    <svg viewBox="0 0 1440 68" preserveAspectRatio="none">
+      <path d="M0,34 C260,72 520,0 780,34 C1040,68 1260,8 1440,32 L1440,68 L0,68 Z" />
     </svg>
   </div>
 
-  <!-- Section 1: 暖黃奶油區塊 — 商品銷售額長條圖 + 分店獨立商品專頁 -->
-  <section id="products" class="band band-cream">
+  <!-- =========================================================
+       第二區：前田事務處 銷售部（森林綠 / 鼠尾草淡綠色系）
+       ========================================================= -->
+  <section id="sales" class="band band-sales">
     <div class="band-inner">
-      <div class="section-heading brown-head section-heading-row">
+      <div class="section-heading sales-head section-heading-row">
         <div>
-          <span class="section-kicker dark-kicker">01 · PRODUCT SALES &amp; CATALOG</span>
-          <h2>商品銷售額</h2>
-          <p>各品項累計銷售額長條圖（VD）與兩店專屬商品頁面</p>
+          <span class="section-kicker sales-kicker">DEPARTMENT 01 · MAEDA SALES DIVISION</span>
+          <h2>前田事務處 銷售部</h2>
+          <p>直營原創旗幟與實用儲物資材｜獨立門市據點與單品售價一覽</p>
         </div>
+        <div class="dept-stat-pill pill-sales">
+          <span>販售品項</span>
+          <strong id="salesCountBadge">4 項</strong>
+        </div>
+      </div>
 
-        <div class="controls">
-          <div class="segmented" role="tablist" aria-label="篩選公司">
-            <button class="seg-btn active" data-filter="ALL" role="tab" aria-selected="true">全部</button>
-            <button class="seg-btn" data-filter="黃金之詩" role="tab" aria-selected="false">黃金之詩</button>
-            <button class="seg-btn" data-filter="前田事務處" role="tab" aria-selected="false">前田事務處</button>
+      <!-- 銷售部商品圖鑑 -->
+      <div class="catalog-grid" id="salesCatalog"></div>
+
+      <!-- 銷售部獨立門市資訊（前田坂本 / 格魯卡聖誕村） -->
+      <div class="branch-section sales-branch-section">
+        <div class="branch-section-head">
+          <div>
+            <span class="section-kicker sales-kicker">SALES LOCATIONS</span>
+            <h3 class="branch-section-title">銷售部門市據點</h3>
           </div>
-          <button class="sort-btn" id="sortToggleBtn" type="button">排序：銷售額高 → 低</button>
+          <span class="branch-section-hint">前田坂本・格魯卡聖誕村 獨立供應</span>
         </div>
-      </div>
-
-      <div class="bar-card-wrap">
-        <div class="bar-legend-row" id="barLegend">
-          <span class="legend-item"><span class="dot dot-gold"></span>黃金之詩</span>
-          <span class="legend-item"><span class="dot dot-brown"></span>前田事務處</span>
-        </div>
-        <div class="chart-stage" id="productChart"></div>
-      </div>
-
-      <!-- 分店專屬商品頁面切換 -->
-      <div class="store-pages-shell" id="catalogSection">
-        <div class="store-page-tabs" role="tablist" aria-label="切換商店專屬商品頁">
-          <button type="button" class="store-tab tab-gold active" data-store-page="黃金之詩" role="tab" aria-selected="true">
-            <span class="store-tab-dot dot-gold"></span>
-            <span class="store-tab-name">Kogane、黃金之詩 專頁</span>
-            <span class="store-tab-count" id="tabCountGold">5 項</span>
-          </button>
-          <button type="button" class="store-tab tab-brown" data-store-page="前田事務處" role="tab" aria-selected="false">
-            <span class="store-tab-dot dot-brown"></span>
-            <span class="store-tab-name">前田事務處 專頁</span>
-            <span class="store-tab-count" id="tabCountBrown">4 項</span>
-          </button>
-        </div>
-
-        <div class="store-page-panel" id="storePagePanel">
-          <div class="store-page-banner" id="storePageBanner"></div>
-          <div class="catalog-grid" id="productCatalog"></div>
-        </div>
+        <div class="branch-grid branch-grid-two" id="salesBranchGrid"></div>
       </div>
     </div>
   </section>
 
-  <!-- 波浪分隔線：Warm Yellow -> Brown -->
-  <div class="wave-divider wave-to-brown" aria-hidden="true">
-    <svg viewBox="0 0 1440 72" preserveAspectRatio="none">
-      <path d="M0,36 C240,78 480,0 720,36 C960,72 1200,4 1440,36 L1440,72 L0,72 Z" />
+  <!-- 過渡分隔線：森林綠銷售部 -> 黃棕黃金之詩 -->
+  <div class="wave-divider wave-to-kogane" aria-hidden="true">
+    <svg viewBox="0 0 1440 68" preserveAspectRatio="none">
+      <path d="M0,32 C240,0 480,70 720,32 C960,-4 1200,70 1440,30 L1440,68 L0,68 Z" />
     </svg>
   </div>
 
-  <!-- Section 2: 棕色區塊 — 各公司銷售額圓餅圖 -->
-  <section id="companies" class="band band-brown">
+  <!-- =========================================================
+       第三區：Kogane、黃金之詩（經典暖黃 × 咖啡棕色系）
+       ========================================================= -->
+  <section id="kogane" class="band band-kogane">
     <div class="band-inner">
-      <div class="section-heading light">
-        <span class="section-kicker">02 · COMPANY SHARE</span>
-        <h2>公司銷售額</h2>
-        <p>黃金之詩與前田事務處累計銷售額（VD）圓餅圖</p>
+      <div class="section-heading kogane-head section-heading-row">
+        <div>
+          <span class="section-kicker kogane-kicker">DEPARTMENT 02 · KOGANE GOLDEN POEM</span>
+          <h2>Kogane、黃金之詩</h2>
+          <p>黃金町熟成麵包、附魔典藏、特調顏料與向陽植栽｜三間販售據點照舊供應</p>
+        </div>
+        <div class="dept-stat-pill pill-kogane">
+          <span>販售品項</span>
+          <strong id="koganeCountBadge">5 項</strong>
+        </div>
       </div>
 
+      <!-- 黃金之詩商品圖鑑 -->
+      <div class="catalog-grid" id="koganeCatalog"></div>
+
+      <!-- 黃金之詩販售據點（照舊保留三間店） -->
+      <div class="branch-section kogane-branch-section">
+        <div class="branch-section-head">
+          <div>
+            <span class="section-kicker kogane-kicker">KOGANE LOCATIONS</span>
+            <h3 class="branch-section-title">黃金之詩 店家資訊</h3>
+          </div>
+          <span class="branch-section-hint">黃金町本舖・Prime Maeda Sakamoto 小舖・格魯卡聖誕村臨時舖</span>
+        </div>
+        <div class="branch-grid branch-grid-three" id="koganeBranchGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 過渡分隔線：黃金之詩 -> 深森綠集團營收統計 -->
+  <div class="wave-divider wave-to-analytics" aria-hidden="true">
+    <svg viewBox="0 0 1440 68" preserveAspectRatio="none">
+      <path d="M0,38 C260,0 520,74 780,32 C1040,-6 1260,72 1440,30 L1440,68 L0,68 Z" />
+    </svg>
+  </div>
+
+  <!-- =========================================================
+       第四區：前田事務處 集團營收統計（圓餅圖＋商品長條圖）
+       ========================================================= -->
+  <section id="analytics" class="band band-analytics">
+    <div class="band-inner">
+      <div class="section-heading light section-heading-row">
+        <div>
+          <span class="section-kicker analytics-kicker">CORPORATE PERFORMANCE · REVENUE ANALYTICS</span>
+          <h2>集團銷售額統計</h2>
+          <p>前田事務處銷售部與 Kogane、黃金之詩 累計營收（VD）與各商品表現</p>
+        </div>
+        <div class="analytics-total-badge">
+          <span>集團累計總銷售額</span>
+          <strong id="kpiTotalRev">0.00 VD</strong>
+          <small id="updatedAtBadge">更新：—</small>
+        </div>
+      </div>
+
+      <!-- 兩部門銷售額圓餅圖 -->
       <div class="company-grid">
-        <div class="gold-frame-card pie-card">
-          <div class="card-tag">PIE CHART · VD</div>
+        <div class="analytics-card pie-card">
+          <div class="card-tag">DEPARTMENT SHARE · PIE CHART</div>
           <div class="pie-stage" id="storeChart"></div>
         </div>
 
         <div class="company-info-col">
-          <h3 class="editorial-subhead">兩間公司營收比例</h3>
+          <h3 class="editorial-subhead">兩大商業部門營收佔比</h3>
           <p class="editorial-copy">
-            呈現兩間公司各自的<strong>累計銷售額（VD）與佔比</strong>。滑鼠移至圓餅扇形或下方卡片即可連動查看詳細數據。
+            彙整<strong>前田事務處 銷售部</strong>與<strong>Kogane、黃金之詩</strong>之累計銷售額（VD）與佔比。滑鼠移至圓餅扇形或卡片即可連動檢視，點擊卡片可快速前往該部門商品頁。
           </p>
           <div class="store-breakdown" id="storeBreakdown"></div>
         </div>
       </div>
+
+      <!-- 全品項銷售額長條圖 -->
+      <div class="analytics-card bar-card-wrap">
+        <div class="bar-card-top">
+          <div>
+            <h3 class="bar-card-title">各商品累計銷售額長條圖</h3>
+            <div class="bar-legend-row" id="barLegend">
+              <span class="legend-item"><span class="dot dot-green"></span>前田事務處 銷售部</span>
+              <span class="legend-item"><span class="dot dot-gold"></span>Kogane、黃金之詩</span>
+            </div>
+          </div>
+          <div class="controls">
+            <div class="segmented" role="tablist" aria-label="篩選部門">
+              <button class="seg-btn active" data-filter="ALL" role="tab" aria-selected="true">全部</button>
+              <button class="seg-btn" data-filter="前田事務處" role="tab" aria-selected="false">銷售部</button>
+              <button class="seg-btn" data-filter="黃金之詩" role="tab" aria-selected="false">黃金之詩</button>
+            </div>
+            <button class="sort-btn" id="sortToggleBtn" type="button">排序：銷售額高 → 低</button>
+          </div>
+        </div>
+        <div class="chart-stage" id="productChart"></div>
+      </div>
     </div>
   </section>
 
-  <!-- 波浪分隔線：Brown -> Deep Espresso 資訊與門市區 -->
-  <div class="wave-divider wave-to-espresso" aria-hidden="true">
-    <svg viewBox="0 0 1440 72" preserveAspectRatio="none">
-      <path d="M0,40 C220,2 460,76 720,34 C980,-6 1220,74 1440,32 L1440,72 L0,72 Z" />
-    </svg>
-  </div>
-
-  <!-- Section 3 & Footer: 資訊與購買門市交通指南 -->
-  <footer id="info" class="site-footer">
+  <!-- 正式集團頁尾 -->
+  <footer id="footer" class="site-footer">
     <div class="band-inner">
-      <div class="section-heading light info-heading">
-        <span class="section-kicker">03 · STORE INFO &amp; ACCESS</span>
-        <h2>門市資訊</h2>
-        <p>三間販售門市座標、交通方式與各店供應商品總覽</p>
-      </div>
-
-      <div class="info-branches-grid" id="infoBranchesGrid"></div>
-
       <div class="footer-bar">
         <div class="footer-brand">
-          <span class="footer-eyebrow">OFFICIAL CATALOG &amp; SALES</span>
-          <h3>前田事務處 X Kogane、黃金之詩</h3>
+          <span class="footer-eyebrow">MAEDA OFFICE OFFICIAL</span>
+          <h3>前田事務處</h3>
+          <p class="footer-depts">銷售部 · Kogane、黃金之詩 · 寺坂美術館</p>
         </div>
         <div class="footer-meta">
-          <a href="#hero" class="footer-link">回到頂部 ↑</a>
-          <a href="#products" class="footer-link">商品</a>
-          <a href="#companies" class="footer-link">公司</a>
-          <a href="#info" class="footer-link">資訊</a>
+          <a href="#museum" class="footer-link">寺坂美術館</a>
+          <a href="#sales" class="footer-link">銷售部</a>
+          <a href="#kogane" class="footer-link">黃金之詩</a>
+          <a href="#analytics" class="footer-link">營收統計</a>
         </div>
       </div>
-
       <div class="footer-bottom">
-        <span>前田事務處 X Kogane、黃金之詩 © 2026</span>
-        <span>黃金町本舖 · Prime Maeda Sakamoto 小舖 · 格魯卡聖誕村臨時舖</span>
+        <span>前田事務處 MAEDA OFFICE © 2026</span>
+        <span>黃金町本舖 · 前田坂本 · 格魯卡聖誕村 · 寺坂美術館</span>
       </div>
     </div>
   </footer>
@@ -245,8 +290,8 @@
 
   <div class="tooltip" id="chartTooltip" role="tooltip" hidden></div>
 
-  <script src="sales_data.js?v=20261226171632"></script>
-  <script src="announcements.js?v=20261226171632"></script>
-  <script src="app.js?v=20261226171632"></script>
+  <script src="sales_data.js?v=20261227204815"></script>
+  <script src="announcements.js?v=20261227204815"></script>
+  <script src="app.js?v=20261227204815"></script>
 </body>
 </html>
