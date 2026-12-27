@@ -188,9 +188,9 @@ window.MUSEUM_COLLECTION = {
   ],
   floor2: [
     {
-      title: "【老近衛軍】Robert•Landrito",
+      title: "老近衛軍",
       zone: "繪圖展區",
-      artist: "TwiggyBear86044",
+      artist: "Robert•Landrito",
       createdDate: "2026.12.27 繪製",
       collectionDate: "2026.12.27 館藏",
       src: "images/museum/f2_old_guard.jpg"
