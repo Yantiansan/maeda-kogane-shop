@@ -225,7 +225,7 @@ svg text {
 }
 
 .museum-signboard {
-  max-width: 640px;
+  max-width: 680px;
   background: rgba(255, 255, 255, 0.88);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -267,6 +267,26 @@ svg text {
   font-weight: 500;
 }
 
+.signboard-brand-row,
+.museum-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+.museum-brand-row {
+  gap: 24px;
+  margin-top: 4px;
+}
+
+.brand-lockup-divider {
+  width: 1px;
+  height: 64px;
+  background: #cfd7dd;
+  flex-shrink: 0;
+}
+
 .museum-title {
   margin: 0;
   display: flex;
@@ -274,19 +294,16 @@ svg text {
   gap: 6px;
 }
 
-.museum-title-logo {
-  margin: 6px 0 4px;
-}
-
 .maeda-hero-logo {
   display: block;
-  width: min(350px, 100%);
-  height: auto;
+  height: 84px;
+  width: auto;
+  max-width: 100%;
 }
 
 .museum-title-main {
   font-family: var(--font-display);
-  font-size: clamp(42px, 5.8vw, 68px);
+  font-size: clamp(36px, 4.6vw, 54px);
   font-weight: 700;
   line-height: 1.08;
   letter-spacing: 0.04em;
@@ -853,15 +870,11 @@ svg text {
   color: var(--museum-ink);
 }
 
-.museum-brand-heading {
-  margin: 8px 0 0;
-  line-height: 1;
-}
-
 .terasaka-page-logo {
   display: block;
-  width: min(340px, 100%);
-  height: auto;
+  height: 88px;
+  width: auto;
+  max-width: 100%;
 }
 
 .museum-page-en {
@@ -2225,6 +2238,19 @@ svg text {
   }
   .museum-signboard {
     padding: 24px 20px;
+  }
+  .brand-lockup-divider {
+    display: none;
+  }
+  .signboard-brand-row,
+  .museum-brand-row {
+    gap: 14px;
+  }
+  .maeda-hero-logo {
+    height: 62px;
+  }
+  .terasaka-page-logo {
+    height: 68px;
   }
   .band,
   .subpage-band {
