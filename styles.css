@@ -1327,7 +1327,12 @@ svg text {
   border-radius: 999px;
 }
 
-/* 前田廳 三樓特展：《寺坂美術館館史》時間軸 */
+/* 前田廳 三樓常設展：《寺坂美術館館史》時間軸（常駐於美術館頁面下方） */
+.museum-history-section {
+  scroll-margin-top: 112px;
+}
+
+.museum-history-section[hidden],
 .museum-history-view[hidden] {
   display: none;
 }

@@ -240,11 +240,11 @@ window.MUSEUM_COLLECTION = {
   ]
 };
 
-// 前田廳 三樓特展：《寺坂美術館館史》
+// 前田廳 三樓常設展：《寺坂美術館館史》
 window.MUSEUM_SPECIAL_EXHIBITION = {
-  kicker: "MAEDA HALL · 3F · SPECIAL EXHIBITION",
-  title: "前田廳 三樓特展｜寺坂美術館館史",
-  badgeText: "常設開館特展・4 篇紀實",
+  kicker: "MAEDA HALL · 3F · PERMANENT EXHIBITION",
+  title: "前田廳 三樓常設展｜寺坂美術館館史",
+  badgeText: "常設展・4 篇紀實",
   subtitle: "從神宮寺町選址合營、古根漢螺旋結構構想，到公開徵畫與官方標誌落成——完整見證寺坂美術館的誕生歷程。",
   entries: [
     {
