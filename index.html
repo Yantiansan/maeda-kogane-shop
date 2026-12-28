@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>前田事務處｜財務報告・銷售部・Kogane、黃金之詩・寺坂美術館・收送貨</title>
+  <title>前田事務處｜財務報告・驛站・銷售部・Kogane、黃金之詩・寺坂美術館</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=20261228150522" />
+  <link rel="stylesheet" href="styles.css?v=20261228162430" />
 </head>
 <body data-active-page="home">
   <!-- 固定導覽列：子頁左側顯示回首頁按鈕，右側為放大版四大部門圓形印章 -->
@@ -21,7 +21,17 @@
     </a>
 
     <div class="nav-stamps">
-      <!-- 1. 銷售部 -->
+      <!-- 1. 驛站（包裹 Icon） -->
+      <a href="#station" class="nav-stamp stamp-delivery" data-page-link="station">
+        <svg class="stamp-icon" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M20 7.5L31.5 13.5v13L20 32.5L8.5 26.5v-13L20 7.5z" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" />
+          <path d="M8.5 13.5L20 19.5l11.5-6M20 19.5v13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" />
+          <path d="M14.2 10.5L25.7 16.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+        </svg>
+        <span class="stamp-label">驛站</span>
+      </a>
+
+      <!-- 2. 銷售部 -->
       <a href="#sales" class="nav-stamp stamp-green" data-page-link="sales">
         <svg class="stamp-icon" viewBox="0 0 40 40" aria-hidden="true">
           <rect x="8" y="13" width="24" height="19" rx="4" fill="none" stroke="currentColor" stroke-width="2.5" />
@@ -31,7 +41,7 @@
         <span class="stamp-label">銷售部</span>
       </a>
 
-      <!-- 2. 黃金之詩（稻米 / 稻穗 Icon） -->
+      <!-- 3. 黃金之詩（稻米 / 稻穗 Icon） -->
       <a href="#kogane" class="nav-stamp stamp-gold" data-page-link="kogane">
         <svg class="stamp-icon" viewBox="0 0 40 40" aria-hidden="true">
           <!-- 稻穗主莖 -->
@@ -50,23 +60,13 @@
         <span class="stamp-label">黃金之詩</span>
       </a>
 
-      <!-- 3. 寺坂美術館 -->
+      <!-- 4. 寺坂美術館 -->
       <a href="#museum" class="nav-stamp stamp-museum" data-page-link="museum">
         <svg class="stamp-icon" viewBox="0 0 40 40" aria-hidden="true">
           <path d="M7 16.5L20 8.5l13 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" />
           <path d="M11.5 17.5v11.5M20 17.5v11.5M28.5 17.5v11.5M7.5 30h25" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
         </svg>
         <span class="stamp-label stamp-label-sm">寺坂美術館</span>
-      </a>
-
-      <!-- 4. 收送貨（包裹 Icon） -->
-      <a href="#delivery" class="nav-stamp stamp-delivery" data-page-link="delivery">
-        <svg class="stamp-icon" viewBox="0 0 40 40" aria-hidden="true">
-          <path d="M20 7.5L31.5 13.5v13L20 32.5L8.5 26.5v-13L20 7.5z" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" />
-          <path d="M8.5 13.5L20 19.5l11.5-6M20 19.5v13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" />
-          <path d="M14.2 10.5L25.7 16.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
-        </svg>
-        <span class="stamp-label">收送貨</span>
       </a>
     </div>
   </nav>
@@ -102,43 +102,43 @@
           </div>
 
           <p class="museum-lead">
-            前田事務處官方入口網站，統整旗下銷售部、Kogane、黃金之詩、寺坂美術館與收送貨四大部門。下方呈現集團最新財務報告，點擊按鈕或右上角圓章即可進入各部門專屬頁面。
+            前田事務處官方入口網站，統整旗下驛站、銷售部、Kogane、黃金之詩與寺坂美術館四大部門。下方呈現集團最新財務報告，點擊按鈕或右上角圓章即可進入各部門專屬頁面。
           </p>
 
-          <!-- 按順序：銷售部、黃金之詩、寺坂美術館、收送貨 -->
+          <!-- 按順序：驛站、銷售部、黃金之詩、寺坂美術館 -->
           <div class="museum-actions">
+            <a href="#station" class="btn-museum-delivery" data-page-link="station">驛站</a>
             <a href="#sales" class="btn-museum-primary" data-page-link="sales">前田事務處 銷售部</a>
             <a href="#kogane" class="btn-museum-outline" data-page-link="kogane">Kogane、黃金之詩</a>
             <a href="#museum" class="btn-museum-ghost" data-page-link="museum">寺坂美術館</a>
-            <a href="#delivery" class="btn-museum-delivery" data-page-link="delivery">收送貨服務</a>
           </div>
         </div>
 
-        <!-- 四大部門入口卡片（銷售部 → 黃金之詩 → 寺坂美術館 → 收送貨） -->
+        <!-- 四大部門入口卡片（驛站 → 銷售部 → 黃金之詩 → 寺坂美術館） -->
         <div class="dept-strip" aria-label="前田事務處四大部門">
-          <a href="#sales" class="dept-card dept-card-green" data-page-link="sales">
+          <a href="#station" class="dept-card dept-card-delivery" data-page-link="station">
             <span class="dept-code">DEPT. 01</span>
+            <strong>驛站</strong>
+            <small>Prime Maeda Sakamoto・XZ (-3939, 3700)</small>
+            <span class="dept-enter">進入驛站頁面 →</span>
+          </a>
+          <a href="#sales" class="dept-card dept-card-green" data-page-link="sales">
+            <span class="dept-code">DEPT. 02</span>
             <strong>前田事務處 銷售部</strong>
             <small id="heroSalesMeta">Prime Maeda Sakamoto・格魯卡聖誕村</small>
             <span class="dept-enter">進入部門頁面 →</span>
           </a>
           <a href="#kogane" class="dept-card dept-card-gold" data-page-link="kogane">
-            <span class="dept-code">DEPT. 02</span>
+            <span class="dept-code">DEPT. 03</span>
             <strong>Kogane、黃金之詩</strong>
             <small id="heroKoganeMeta">黃金町本舖・小舖・臨時舖</small>
             <span class="dept-enter">進入部門頁面 →</span>
           </a>
           <a href="#museum" class="dept-card dept-card-white" data-page-link="museum">
-            <span class="dept-code">DEPT. 03</span>
+            <span class="dept-code">DEPT. 04</span>
             <strong>寺坂美術館</strong>
             <small>Terasaka Art Museum・XZ (-3781, 3631)</small>
             <span class="dept-enter">進入美術館頁面 →</span>
-          </a>
-          <a href="#delivery" class="dept-card dept-card-delivery" data-page-link="delivery">
-            <span class="dept-code">DEPT. 04</span>
-            <strong>收送貨服務</strong>
-            <small>Prime Maeda Sakamoto・XZ (-3939, 3700)</small>
-            <span class="dept-enter">進入收送貨頁面 →</span>
           </a>
         </div>
       </div>
@@ -230,7 +230,7 @@
 
         <div class="section-heading sales-head section-heading-row">
           <div>
-            <span class="section-kicker sales-kicker">DEPARTMENT 01 · MAEDA SALES DIVISION</span>
+            <span class="section-kicker sales-kicker">DEPARTMENT 02 · MAEDA SALES DIVISION</span>
             <h2>前田事務處 銷售部</h2>
             <p>直營原創旗幟與實用儲物資材｜獨立門市據點與單品售價一覽</p>
           </div>
@@ -279,7 +279,7 @@
             <span class="breadcrumb-sep">/</span>
             <span>Kogane、黃金之詩</span>
           </div>
-          <span class="section-kicker kogane-kicker">DEPARTMENT 02 · KOGANE GOLDEN POEM</span>
+          <span class="section-kicker kogane-kicker">DEPARTMENT 03 · KOGANE GOLDEN POEM</span>
           <h2 class="kogane-hero-title">Kogane、黃金之詩</h2>
           <p class="kogane-hero-desc">黃金町熟成麵包、附魔典藏、特調顏料與向陽植栽｜三間販售據點照舊供應</p>
           <div class="dept-stat-pill pill-kogane">
@@ -329,7 +329,7 @@
 
         <div class="section-heading museum-page-head section-heading-row">
           <div>
-            <span class="section-kicker museum-kicker">DEPARTMENT 03 · TERASAKA ART MUSEUM</span>
+            <span class="section-kicker museum-kicker">DEPARTMENT 04 · TERASAKA ART MUSEUM</span>
             <div class="museum-brand-row">
               <div>
                 <h2>寺坂美術館</h2>
@@ -417,28 +417,28 @@
 
         <div class="subpage-bottom-nav">
           <a href="#home" class="subpage-return-btn return-museum" data-page-link="home">← 回到前田事務處首頁</a>
-          <a href="#delivery" class="subpage-next-btn next-museum" data-page-link="delivery">前往 收送貨服務 →</a>
+          <a href="#station" class="subpage-next-btn next-museum" data-page-link="station">前往 驛站 →</a>
         </div>
       </div>
     </section>
   </div>
 
   <!-- =========================================================
-       頁面 4：收送貨服務（獨立頁面，極簡石板藍灰・Prime Maeda Sakamoto）
+       頁面 1：驛站（獨立頁面，極簡石板藍灰・Prime Maeda Sakamoto）
        ========================================================= -->
-  <div id="page-delivery" class="page-view" hidden>
+  <div id="page-station" class="page-view" hidden>
     <section class="band band-delivery subpage-band">
       <div class="band-inner">
         <div class="subpage-breadcrumb">
           <a href="#home" class="breadcrumb-home breadcrumb-delivery" data-page-link="home">← 回到首頁（前田事務處財報）</a>
           <span class="breadcrumb-sep">/</span>
-          <span>收送貨</span>
+          <span>驛站</span>
         </div>
 
         <div class="section-heading delivery-page-head section-heading-row">
           <div>
-            <span class="section-kicker delivery-kicker">DEPARTMENT 04 · MAEDA DELIVERY &amp; LOGISTICS</span>
-            <h2>收送貨服務</h2>
+            <span class="section-kicker delivery-kicker">DEPARTMENT 01 · MAEDA STATION &amp; LOGISTICS</span>
+            <h2>驛站</h2>
             <p>目前於 <strong>Prime Maeda Sakamoto</strong> 獨家駐點營運｜跨縣市收送貨處與 1F–12F 大樓樓層導覽</p>
           </div>
           <div class="delivery-hub-badge">
@@ -454,6 +454,7 @@
               <div>
                 <span class="delivery-card-kicker">FLOOR DIRECTORY · 1F–12F</span>
                 <h3 id="deliveryHubTitle">Prime Maeda Sakamoto</h3>
+                <p class="floor-guide-tip">點擊 <strong>1F</strong> 或 <strong>2F</strong> 欄位即可開啟樓層平面圖</p>
               </div>
               <div class="delivery-filter-group" role="tablist" aria-label="篩選樓層類型">
                 <button type="button" class="delivery-filter-btn active" data-floor-filter="ALL" role="tab" aria-selected="true">全部樓層</button>
@@ -519,14 +520,14 @@
         <div class="footer-brand">
           <span class="footer-eyebrow">MAEDA OFFICE OFFICIAL</span>
           <h3>前田事務處</h3>
-          <p class="footer-depts">銷售部 · Kogane、黃金之詩 · 寺坂美術館 · 收送貨</p>
+          <p class="footer-depts">驛站 · 銷售部 · Kogane、黃金之詩 · 寺坂美術館</p>
         </div>
         <div class="footer-meta">
           <a href="#home" class="footer-link" data-page-link="home">首頁財報</a>
+          <a href="#station" class="footer-link" data-page-link="station">驛站</a>
           <a href="#sales" class="footer-link" data-page-link="sales">銷售部</a>
           <a href="#kogane" class="footer-link" data-page-link="kogane">黃金之詩</a>
           <a href="#museum" class="footer-link" data-page-link="museum">寺坂美術館</a>
-          <a href="#delivery" class="footer-link" data-page-link="delivery">收送貨</a>
         </div>
       </div>
       <div class="footer-bottom">
@@ -555,8 +556,8 @@
 
   <div class="tooltip" id="chartTooltip" role="tooltip" hidden></div>
 
-  <script src="sales_data.js?v=20261228150522"></script>
-  <script src="announcements.js?v=20261228150522"></script>
-  <script src="app.js?v=20261228150522"></script>
+  <script src="sales_data.js?v=20261228162430"></script>
+  <script src="announcements.js?v=20261228162430"></script>
+  <script src="app.js?v=20261228162430"></script>
 </body>
 </html>

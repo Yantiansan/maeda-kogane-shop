@@ -23,7 +23,12 @@
   };
   const DEFAULT_STORE = { fill: "#26634D", cls: "green", displayName: "前田事務處", pageId: "sales" };
 
-  const VALID_PAGES = new Set(["home", "sales", "kogane", "museum", "delivery"]);
+  const VALID_PAGES = new Set(["home", "station", "sales", "kogane", "museum"]);
+
+  function normalizePageId(raw) {
+    if (raw === "delivery") return "station";
+    return VALID_PAGES.has(raw) ? raw : "home";
+  }
 
   function getStoreStyle(storeName) {
     return STORE_STYLE[storeName] || DEFAULT_STORE;
@@ -40,10 +45,10 @@
   let sortMode = "rev_desc";
 
   // =========================================================
-  // Multi-page Router (#home / #sales / #kogane / #museum / #delivery)
+  // Multi-page Router (#home / #station / #sales / #kogane / #museum)
   // =========================================================
   function navigateToPage(pageId, { updateHash = true, focusProduct = null } = {}) {
-    const target = VALID_PAGES.has(pageId) ? pageId : "home";
+    const target = normalizePageId(pageId);
     document.body.dataset.activePage = target;
 
     document.querySelectorAll(".page-view").forEach((el) => {
@@ -92,7 +97,7 @@
 
   function syncFromHash() {
     const raw = (window.location.hash || "#home").replace(/^#/, "");
-    const page = VALID_PAGES.has(raw) ? raw : "home";
+    const page = normalizePageId(raw);
     navigateToPage(page, { updateHash: false });
   }
 
@@ -658,17 +663,19 @@
   const lbTitleEl = document.getElementById("lightboxTitle");
   const lbCapEl = document.getElementById("lightboxCaption");
 
-  function openLightbox(title, src, caption) {
+  function openLightbox(title, src, caption, { lightStage = false } = {}) {
     lbImgEl.src = src;
     lbImgEl.alt = caption || title;
     lbTitleEl.textContent = title;
     lbCapEl.textContent = caption || "";
+    lbEl.classList.toggle("lightbox-light-stage", Boolean(lightStage));
     lbEl.hidden = false;
     document.body.style.overflow = "hidden";
   }
 
   function closeLightbox() {
     lbEl.hidden = true;
+    lbEl.classList.remove("lightbox-light-stage");
     document.body.style.overflow = "";
   }
 
@@ -883,17 +890,39 @@
     });
 
     listEl.innerHTML = floors
-      .map((item) => {
+      .map((item, idx) => {
         const t = tagMeta[item.category] || { text: "樓層", cls: "tag-tenant" };
+        const hasPlan = Boolean(item.floorPlan && item.floorPlan.src);
         return `
-          <div class="floor-row floor-cat-${escapeHtml(item.category)}">
+          <div class="floor-row floor-cat-${escapeHtml(item.category)}${hasPlan ? " floor-row-clickable" : ""}"
+               ${hasPlan ? `role="button" tabindex="0" data-floor-idx="${idx}" title="點擊查看 ${escapeHtml(item.floor)} 平面圖"` : ""}>
             <span class="floor-num">${escapeHtml(item.floor)}</span>
             <span class="floor-name">${escapeHtml(item.label)}</span>
-            <span class="floor-tag ${t.cls}">${escapeHtml(t.text)}</span>
+            <div class="floor-badges">
+              ${hasPlan ? `<span class="floor-plan-pill">查看平面圖 ↗</span>` : ""}
+              <span class="floor-tag ${t.cls}">${escapeHtml(t.text)}</span>
+            </div>
           </div>
         `;
       })
       .join("");
+
+    listEl.querySelectorAll(".floor-row-clickable").forEach((row) => {
+      const idx = Number(row.dataset.floorIdx);
+      const item = floors[idx];
+      if (!item || !item.floorPlan) return;
+      const openPlan = () =>
+        openLightbox(item.floorPlan.title, item.floorPlan.src, item.floorPlan.caption, {
+          lightStage: true,
+        });
+      row.addEventListener("click", openPlan);
+      row.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openPlan();
+        }
+      });
+    });
   }
 
   function initDeliveryPage() {

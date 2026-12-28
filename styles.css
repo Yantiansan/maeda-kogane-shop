@@ -1,7 +1,7 @@
 /* 源樣明朝 (GenYoMin2 TW) — 大字與標題字體 */
 @font-face {
   font-family: "GenYoMin2TW";
-  src: url("fonts/GenYoMin2TW-B-sub.otf?v=2026122815") format("opentype");
+  src: url("fonts/GenYoMin2TW-B-sub.otf?v=2026122816") format("opentype");
   font-weight: 400 900;
   font-style: normal;
   font-display: swap;
@@ -1399,6 +1399,12 @@ svg text {
   color: var(--delivery-deep);
 }
 
+.floor-guide-tip {
+  margin: 6px 0 0;
+  font-size: 12.5px;
+  color: var(--delivery-mid);
+}
+
 .delivery-card-head {
   display: flex;
   justify-content: space-between;
@@ -1461,6 +1467,45 @@ svg text {
 .floor-row:hover {
   transform: translateX(3px);
   border-color: #b7cadb;
+}
+
+.floor-row-clickable {
+  cursor: pointer;
+}
+
+.floor-row-clickable:hover {
+  border-color: var(--delivery-main);
+  box-shadow: 0 6px 16px rgba(56, 88, 118, 0.12);
+}
+
+.floor-row-clickable:focus-visible {
+  outline: 2px solid var(--delivery-main);
+  outline-offset: 2px;
+}
+
+.floor-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.floor-plan-pill {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--white);
+  border: 1.5px solid var(--delivery-main);
+  color: var(--delivery-main);
+  white-space: nowrap;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.floor-row-clickable:hover .floor-plan-pill {
+  background: var(--delivery-main);
+  color: var(--white);
 }
 
 .floor-cat-delivery {
@@ -2470,6 +2515,17 @@ svg text {
   max-height: 70vh;
 }
 
+.lightbox-light-stage .lightbox-stage {
+  background: #f5f8fb;
+  padding: 20px;
+}
+
+.lightbox-light-stage .lightbox-stage img {
+  width: 100%;
+  max-width: 860px;
+  max-height: 66vh;
+}
+
 .lightbox-stage img {
   max-width: 100%;
   max-height: 70vh;
@@ -2589,9 +2645,9 @@ svg text {
     grid-template-columns: 50px minmax(0, 1fr);
     gap: 8px 10px;
   }
-  .floor-tag {
+  .floor-badges {
     grid-column: 2;
-    justify-self: start;
+    justify-content: flex-start;
   }
   .home-back-pill {
     padding: 8px 14px;
