@@ -236,6 +236,14 @@ window.MUSEUM_COLLECTION = {
       description: "堀感冒了 希望宮村多陪在旁邊",
       note: "此圖為描摹作品",
       src: "images/museum/f2_hori_kyoko.jpg"
+    },
+    {
+      title: "炮擊前的準備",
+      zone: "繪圖展區",
+      artist: "Robert•Landrito",
+      createdDate: "",
+      collectionDate: "2026.12.28 館藏",
+      src: "images/museum/f2_prep_before_shelling.jpg"
     }
   ]
 };
