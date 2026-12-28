@@ -597,7 +597,7 @@
           width: width,
           height: rowH - 4,
           rx: 10,
-          fill: idx % 2 === 1 ? "rgba(232, 244, 238, 0.55)" : "transparent",
+          fill: "rgba(232, 244, 238, 0.55)",
         })
       );
 

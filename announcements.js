@@ -342,7 +342,7 @@ window.DELIVERY_HUBS = [
         label: "招商中",
         category: "vacant",
         floorPlan: {
-          src: "images/floor_2f.svg?v=3",
+          src: "images/floor_2f.svg?v=4",
           title: "Prime Maeda Sakamoto · 2F 平面圖",
           caption: "二樓商鋪招租樓層（5 席招商中）｜中央走廊走到底可連通空橋"
         }
