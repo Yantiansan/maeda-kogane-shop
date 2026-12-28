@@ -189,47 +189,15 @@ window.MUSEUM_COLLECTION = {
   floor2: [
     {
       title: "老近衛軍",
-      zone: "繪圖展區",
+      zone: "素描",
       artist: "Robert•Landrito",
       createdDate: "2026.12.27 繪製",
       collectionDate: "2026.12.27 館藏",
       src: "images/museum/f2_old_guard.jpg"
     },
     {
-      title: "快掃",
-      zone: "繪圖展區",
-      artist: "wujimjin",
-      createdDate: "",
-      collectionDate: "2026.12.27 館藏",
-      src: "images/museum/f2_qr.jpg"
-    },
-    {
-      title: "台灣",
-      zone: "繪圖展區",
-      artist: "wujimjin",
-      createdDate: "",
-      collectionDate: "2026.12.27 館藏",
-      src: "images/museum/f2_taiwan.jpg"
-    },
-    {
-      title: "牢大我想你了",
-      zone: "繪圖展區",
-      artist: "officer_allen",
-      createdDate: "",
-      collectionDate: "2026.12.27 館藏",
-      src: "images/museum/f2_allen_1.jpg"
-    },
-    {
-      title: "小小但丁",
-      zone: "繪圖展區",
-      artist: "officer_allen",
-      createdDate: "",
-      collectionDate: "2026.12.27 館藏",
-      src: "images/museum/f2_allen_2.jpg"
-    },
-    {
       title: "堀京子",
-      zone: "繪圖展區",
+      zone: "素描",
       artist: "OMgIDiedw",
       createdDate: "2024.03.06 繪製",
       collectionDate: "2026.12.28 館藏",
@@ -239,11 +207,43 @@ window.MUSEUM_COLLECTION = {
     },
     {
       title: "炮擊前的準備",
-      zone: "繪圖展區",
+      zone: "素描",
       artist: "Robert•Landrito",
       createdDate: "",
       collectionDate: "2026.12.28 館藏",
       src: "images/museum/f2_prep_before_shelling.jpg"
+    },
+    {
+      title: "牢大我想你了",
+      zone: "黑板畫",
+      artist: "officer_allen",
+      createdDate: "",
+      collectionDate: "2026.12.27 館藏",
+      src: "images/museum/f2_allen_1.jpg"
+    },
+    {
+      title: "小小但丁",
+      zone: "黑板畫",
+      artist: "officer_allen",
+      createdDate: "",
+      collectionDate: "2026.12.27 館藏",
+      src: "images/museum/f2_allen_2.jpg"
+    },
+    {
+      title: "快掃",
+      zone: "設計類",
+      artist: "wujimjin",
+      createdDate: "",
+      collectionDate: "2026.12.27 館藏",
+      src: "images/museum/f2_qr.jpg"
+    },
+    {
+      title: "臺灣",
+      zone: "設計類",
+      artist: "wujimjin",
+      createdDate: "",
+      collectionDate: "2026.12.27 館藏",
+      src: "images/museum/f2_taiwan.jpg"
     }
   ]
 };

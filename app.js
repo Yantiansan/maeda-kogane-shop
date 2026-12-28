@@ -738,8 +738,9 @@
     },
     2: {
       key: "floor2",
-      kicker: "MAEDA HALL · 2F · ILLUSTRATION GALLERY",
-      title: "前田廳 二樓｜繪圖展區",
+      kicker: "MAEDA HALL · 2F · SKETCH, CHALKBOARD & DESIGN",
+      title: "前田廳 二樓｜素描・黑板畫・設計類",
+      zones: ["素描", "黑板畫", "設計類"],
     },
     3: {
       key: "floor3",
@@ -877,6 +878,160 @@
     });
   }
 
+  let activeMuseumZoneFilter = "ALL";
+
+  function renderMuseumArtCardHtml(art, idx) {
+    const displayTitle = art.title ? art.title : `${art.zone}作品`;
+    return `
+      <article class="museum-art-card" data-art-idx="${idx}">
+        <div class="museum-art-frame" data-open-art="true">
+          <img src="${escapeHtml(art.src)}" alt="${escapeHtml(displayTitle)}" loading="lazy" />
+        </div>
+        <div class="museum-art-placard">
+          <div class="museum-art-top">
+            <span class="museum-art-zone">${escapeHtml(art.zone)}</span>
+            <span class="museum-art-date">${escapeHtml(art.collectionDate)}</span>
+          </div>
+          ${art.title ? `<h4 class="museum-art-title">${escapeHtml(art.title)}</h4>` : ""}
+          ${art.description ? `<p class="museum-art-desc">${escapeHtml(art.description)}</p>` : ""}
+          ${art.note ? `<p class="museum-art-note">備註：${escapeHtml(art.note)}</p>` : ""}
+          <div class="museum-art-meta">
+            <span class="museum-art-artist">作者：${escapeHtml(art.artist)}</span>
+            ${
+              art.createdDate
+                ? `<span class="museum-art-created">${escapeHtml(art.createdDate)}</span>`
+                : ""
+            }
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  function bindMuseumArtCards(containerEl, fullList) {
+    containerEl.querySelectorAll(".museum-art-card").forEach((card) => {
+      const idx = Number(card.dataset.artIdx);
+      const art = fullList[idx];
+      const frame = card.querySelector("[data-open-art]");
+      if (!art || !frame) return;
+      const modalTitle = art.title ? art.title : `${art.zone}・${art.artist}`;
+      const modalCap = [
+        art.description || "",
+        art.note ? `備註：${art.note}` : "",
+        `作者：${art.artist}`,
+        art.createdDate || "",
+        art.collectionDate || "",
+      ]
+        .filter(Boolean)
+        .join(" ｜ ");
+      frame.addEventListener("click", () => openLightbox(modalTitle, art.src, modalCap));
+    });
+  }
+
+  function renderFloorCollectionView(floorNum, { resetFilter = false } = {}) {
+    const meta = MUSEUM_FLOOR_META[floorNum];
+    if (!meta) return;
+
+    const grid = document.getElementById("activeFloorGrid");
+    const groupedEl = document.getElementById("activeFloorGrouped");
+    const filtersEl = document.getElementById("activeFloorFilters");
+    const emptyEl = document.getElementById("activeFloorEmpty");
+    const list = museumCollection[meta.key] || [];
+
+    if (resetFilter) activeMuseumZoneFilter = "ALL";
+
+    if (!list.length) {
+      if (filtersEl) filtersEl.hidden = true;
+      if (grid) {
+        grid.innerHTML = "";
+        grid.hidden = true;
+      }
+      if (groupedEl) {
+        groupedEl.innerHTML = "";
+        groupedEl.hidden = true;
+      }
+      if (emptyEl) emptyEl.hidden = false;
+      return;
+    }
+
+    if (emptyEl) emptyEl.hidden = true;
+
+    const zones = Array.isArray(meta.zones) ? meta.zones : null;
+    if (zones && filtersEl && groupedEl) {
+      filtersEl.hidden = false;
+      const counts = {};
+      zones.forEach((z) => {
+        counts[z] = list.filter((a) => a.zone === z).length;
+      });
+
+      filtersEl.innerHTML = `
+        <button type="button" class="museum-zone-pill ${activeMuseumZoneFilter === "ALL" ? "active" : ""}" data-zone-filter="ALL">全部 (${list.length})</button>
+        ${zones
+          .map(
+            (z) =>
+              `<button type="button" class="museum-zone-pill ${activeMuseumZoneFilter === z ? "active" : ""}" data-zone-filter="${escapeHtml(z)}">${escapeHtml(z)} (${counts[z] || 0})</button>`
+          )
+          .join("")}
+      `;
+
+      filtersEl.querySelectorAll("[data-zone-filter]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeMuseumZoneFilter = btn.dataset.zoneFilter || "ALL";
+          renderFloorCollectionView(floorNum, { resetFilter: false });
+        });
+      });
+
+      if (activeMuseumZoneFilter === "ALL") {
+        grid.innerHTML = "";
+        grid.hidden = true;
+        groupedEl.hidden = false;
+        groupedEl.innerHTML = zones
+          .map((z) => {
+            const indexed = list
+              .map((art, idx) => ({ art, idx }))
+              .filter((x) => x.art.zone === z);
+            if (!indexed.length) return "";
+            return `
+              <section class="museum-zone-group">
+                <div class="museum-zone-group-head">
+                  <h4>${escapeHtml(z)}</h4>
+                  <span>${indexed.length} 件</span>
+                </div>
+                <div class="museum-art-grid">
+                  ${indexed.map((x) => renderMuseumArtCardHtml(x.art, x.idx)).join("")}
+                </div>
+              </section>
+            `;
+          })
+          .join("");
+        bindMuseumArtCards(groupedEl, list);
+      } else {
+        groupedEl.innerHTML = "";
+        groupedEl.hidden = true;
+        grid.hidden = false;
+        const indexed = list
+          .map((art, idx) => ({ art, idx }))
+          .filter((x) => x.art.zone === activeMuseumZoneFilter);
+        grid.innerHTML = indexed.map((x) => renderMuseumArtCardHtml(x.art, x.idx)).join("");
+        bindMuseumArtCards(grid, list);
+      }
+      return;
+    }
+
+    // Default flat grid (1F)
+    if (filtersEl) {
+      filtersEl.innerHTML = "";
+      filtersEl.hidden = true;
+    }
+    if (groupedEl) {
+      groupedEl.innerHTML = "";
+      groupedEl.hidden = true;
+    }
+    grid.hidden = false;
+    grid.innerHTML = list.map((art, idx) => renderMuseumArtCardHtml(art, idx)).join("");
+    bindMuseumArtCards(grid, list);
+  }
+
   function openMuseumFloor(floorNum) {
     const meta = MUSEUM_FLOOR_META[floorNum];
     if (!meta) return;
@@ -898,8 +1053,6 @@
     const kickerEl = document.getElementById("activeFloorKicker");
     const titleEl = document.getElementById("activeFloorTitle");
     const countEl = document.getElementById("activeFloorCount");
-    const grid = document.getElementById("activeFloorGrid");
-    const emptyEl = document.getElementById("activeFloorEmpty");
 
     if (overview) overview.hidden = true;
     if (detail) detail.hidden = false;
@@ -915,63 +1068,7 @@
       countEl.textContent = list.length ? `共 ${list.length} 件館藏` : "籌備中";
     }
 
-    if (!list.length) {
-      grid.innerHTML = "";
-      grid.hidden = true;
-      if (emptyEl) emptyEl.hidden = false;
-    } else {
-      grid.hidden = false;
-      if (emptyEl) emptyEl.hidden = true;
-
-      grid.innerHTML = list
-        .map((art, idx) => {
-          const displayTitle = art.title ? art.title : `${art.zone}作品`;
-          return `
-            <article class="museum-art-card" data-art-idx="${idx}">
-              <div class="museum-art-frame" data-open-art="true">
-                <img src="${escapeHtml(art.src)}" alt="${escapeHtml(displayTitle)}" loading="lazy" />
-              </div>
-              <div class="museum-art-placard">
-                <div class="museum-art-top">
-                  <span class="museum-art-zone">${escapeHtml(art.zone)}</span>
-                  <span class="museum-art-date">${escapeHtml(art.collectionDate)}</span>
-                </div>
-                ${art.title ? `<h4 class="museum-art-title">${escapeHtml(art.title)}</h4>` : ""}
-                ${art.description ? `<p class="museum-art-desc">${escapeHtml(art.description)}</p>` : ""}
-                ${art.note ? `<p class="museum-art-note">備註：${escapeHtml(art.note)}</p>` : ""}
-                <div class="museum-art-meta">
-                  <span class="museum-art-artist">作者：${escapeHtml(art.artist)}</span>
-                  ${
-                    art.createdDate
-                      ? `<span class="museum-art-created">${escapeHtml(art.createdDate)}</span>`
-                      : ""
-                  }
-                </div>
-              </div>
-            </article>
-          `;
-        })
-        .join("");
-
-      grid.querySelectorAll(".museum-art-card").forEach((card) => {
-        const idx = Number(card.dataset.artIdx);
-        const art = list[idx];
-        const frame = card.querySelector("[data-open-art]");
-        if (!art || !frame) return;
-        const modalTitle = art.title ? art.title : `${art.zone}・${art.artist}`;
-        const modalCap = [
-          art.description || "",
-          art.note ? `備註：${art.note}` : "",
-          `作者：${art.artist}`,
-          art.createdDate || "",
-          art.collectionDate || "",
-        ]
-          .filter(Boolean)
-          .join(" ｜ ");
-        frame.addEventListener("click", () => openLightbox(modalTitle, art.src, modalCap));
-      });
-    }
-
+    renderFloorCollectionView(floorNum, { resetFilter: true });
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
