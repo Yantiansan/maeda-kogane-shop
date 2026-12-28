@@ -797,6 +797,8 @@
                   <span class="museum-art-date">${escapeHtml(art.collectionDate)}</span>
                 </div>
                 ${art.title ? `<h4 class="museum-art-title">${escapeHtml(art.title)}</h4>` : ""}
+                ${art.description ? `<p class="museum-art-desc">${escapeHtml(art.description)}</p>` : ""}
+                ${art.note ? `<p class="museum-art-note">備註：${escapeHtml(art.note)}</p>` : ""}
                 <div class="museum-art-meta">
                   <span class="museum-art-artist">作者：${escapeHtml(art.artist)}</span>
                   ${
@@ -818,6 +820,8 @@
         if (!art || !frame) return;
         const modalTitle = art.title ? art.title : `${art.zone}・${art.artist}`;
         const modalCap = [
+          art.description || "",
+          art.note ? `備註：${art.note}` : "",
           `作者：${art.artist}`,
           art.createdDate || "",
           art.collectionDate || "",
