@@ -8,6 +8,7 @@
   const koganeBranches = window.KOGANE_BRANCHES || {};
   const museumInfo = window.MUSEUM_INFO || { coords: "(-3781, 3631)" };
   const museumCollection = window.MUSEUM_COLLECTION || { floor1: [], floor2: [] };
+  const deliveryHubs = window.DELIVERY_HUBS || [];
 
   if (!data) {
     document.body.innerHTML =
@@ -22,7 +23,7 @@
   };
   const DEFAULT_STORE = { fill: "#26634D", cls: "green", displayName: "前田事務處", pageId: "sales" };
 
-  const VALID_PAGES = new Set(["home", "sales", "kogane", "museum"]);
+  const VALID_PAGES = new Set(["home", "sales", "kogane", "museum", "delivery"]);
 
   function getStoreStyle(storeName) {
     return STORE_STYLE[storeName] || DEFAULT_STORE;
@@ -39,7 +40,7 @@
   let sortMode = "rev_desc";
 
   // =========================================================
-  // Multi-page Router (#home / #sales / #kogane / #museum)
+  // Multi-page Router (#home / #sales / #kogane / #museum / #delivery)
   // =========================================================
   function navigateToPage(pageId, { updateHash = true, focusProduct = null } = {}) {
     const target = VALID_PAGES.has(pageId) ? pageId : "home";
@@ -57,7 +58,7 @@
       homeBtn.hidden = target === "home";
     }
 
-    // 右上角三部門圓章標示目前所在分頁
+    // 右上角四部門圓章標示目前所在分頁
     document.querySelectorAll(".nav-stamp").forEach((el) => {
       el.classList.toggle("is-current", el.dataset.pageLink === target);
     });
@@ -862,6 +863,105 @@
     }
   }
 
+  let activeFloorFilter = "ALL";
+
+  function renderDeliveryFloors() {
+    const hub = deliveryHubs[0];
+    const listEl = document.getElementById("deliveryFloorList");
+    if (!hub || !listEl) return;
+
+    const tagMeta = {
+      delivery: { text: "收送貨處", cls: "tag-delivery" },
+      lobby: { text: "服務台・據點", cls: "tag-lobby" },
+      tenant: { text: "進駐單位", cls: "tag-tenant" },
+      vacant: { text: "空位・招商", cls: "tag-vacant" },
+    };
+
+    const floors = (hub.floors || []).filter((f) => {
+      if (activeFloorFilter === "ALL") return true;
+      return f.category === activeFloorFilter;
+    });
+
+    listEl.innerHTML = floors
+      .map((item) => {
+        const t = tagMeta[item.category] || { text: "樓層", cls: "tag-tenant" };
+        return `
+          <div class="floor-row floor-cat-${escapeHtml(item.category)}">
+            <span class="floor-num">${escapeHtml(item.floor)}</span>
+            <span class="floor-name">${escapeHtml(item.label)}</span>
+            <span class="floor-tag ${t.cls}">${escapeHtml(t.text)}</span>
+          </div>
+        `;
+      })
+      .join("");
+  }
+
+  function initDeliveryPage() {
+    const hub = deliveryHubs[0];
+    if (!hub) return;
+
+    const titleEl = document.getElementById("deliveryHubTitle");
+    const coordsEl = document.getElementById("deliveryHubCoords");
+    const accessEl = document.getElementById("deliveryHubAccess");
+    const countEl = document.getElementById("deliveryCountVal");
+    const copyBtn = document.getElementById("deliveryCopyTpBtn");
+    const posterZoom = document.getElementById("deliveryPosterZoom");
+
+    if (titleEl) titleEl.textContent = hub.name;
+    if (coordsEl && hub.coords) coordsEl.textContent = `XZ ${hub.coords}`;
+    if (accessEl && hub.access) accessEl.textContent = hub.access;
+
+    const deliveryCount = (hub.floors || []).filter((f) => f.category === "delivery").length;
+    if (countEl) countEl.textContent = `${deliveryCount} 處`;
+
+    const deliveryFilterBtn = document.querySelector('.delivery-filter-btn[data-floor-filter="delivery"]');
+    if (deliveryFilterBtn) {
+      deliveryFilterBtn.textContent = `收送貨處 (${deliveryCount})`;
+    }
+
+    if (copyBtn && hub.tpCommand) {
+      copyBtn.dataset.copyCmd = hub.tpCommand;
+      copyBtn.textContent = `複製傳送指令：${hub.tpCommand}`;
+      copyBtn.addEventListener("click", () => {
+        const cmd = copyBtn.dataset.copyCmd;
+        const orig = `複製傳送指令：${cmd}`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(cmd).then(() => {
+            copyBtn.textContent = `已複製：${cmd}`;
+            setTimeout(() => {
+              copyBtn.textContent = orig;
+            }, 1600);
+          });
+        }
+      });
+    }
+
+    if (posterZoom && hub.directoryImage) {
+      posterZoom.addEventListener("click", () =>
+        openLightbox(
+          `${hub.name}｜樓層導覽圖`,
+          hub.directoryImage,
+          `1F–12F 進駐與收送貨處一覽・座標 XZ ${hub.coords}`
+        )
+      );
+    }
+
+    document.querySelectorAll(".delivery-filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".delivery-filter-btn").forEach((b) => {
+          b.classList.remove("active");
+          b.setAttribute("aria-selected", "false");
+        });
+        btn.classList.add("active");
+        btn.setAttribute("aria-selected", "true");
+        activeFloorFilter = btn.dataset.floorFilter || "ALL";
+        renderDeliveryFloors();
+      });
+    });
+
+    renderDeliveryFloors();
+  }
+
   // Init
   renderHeaderMeta();
   renderAnnouncementTicker();
@@ -882,6 +982,7 @@
     "kogane-branch-card"
   );
   initMuseumInteractions();
+  initDeliveryPage();
   renderStoreChart();
   renderProductBarChart();
   syncFromHash();

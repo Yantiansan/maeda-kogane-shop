@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>前田事務處｜財務報告・銷售部・Kogane、黃金之詩・寺坂美術館</title>
+  <title>前田事務處｜財務報告・銷售部・Kogane、黃金之詩・寺坂美術館・收送貨</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=20261228115420" />
+  <link rel="stylesheet" href="styles.css?v=20261228150522" />
 </head>
 <body data-active-page="home">
-  <!-- 固定導覽列：子頁左側顯示回首頁按鈕，右側為放大版三大部門圓形印章 -->
+  <!-- 固定導覽列：子頁左側顯示回首頁按鈕，右側為放大版四大部門圓形印章 -->
   <nav class="stamp-nav" aria-label="主導覽">
     <a href="#home" class="home-back-pill" id="navHomeBtn" data-page-link="home" hidden>
       <span aria-hidden="true">←</span>
@@ -58,6 +58,16 @@
         </svg>
         <span class="stamp-label stamp-label-sm">寺坂美術館</span>
       </a>
+
+      <!-- 4. 收送貨（包裹 Icon） -->
+      <a href="#delivery" class="nav-stamp stamp-delivery" data-page-link="delivery">
+        <svg class="stamp-icon" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M20 7.5L31.5 13.5v13L20 32.5L8.5 26.5v-13L20 7.5z" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" />
+          <path d="M8.5 13.5L20 19.5l11.5-6M20 19.5v13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" />
+          <path d="M14.2 10.5L25.7 16.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+        </svg>
+        <span class="stamp-label">收送貨</span>
+      </a>
     </div>
   </nav>
 
@@ -92,19 +102,20 @@
           </div>
 
           <p class="museum-lead">
-            前田事務處官方入口網站，統整旗下銷售部、Kogane、黃金之詩與寺坂美術館三大部門。下方呈現集團最新財務報告，點擊按鈕或右上角圓章即可進入各部門專屬頁面。
+            前田事務處官方入口網站，統整旗下銷售部、Kogane、黃金之詩、寺坂美術館與收送貨四大部門。下方呈現集團最新財務報告，點擊按鈕或右上角圓章即可進入各部門專屬頁面。
           </p>
 
-          <!-- 按順序：銷售部、黃金之詩、寺坂美術館 -->
+          <!-- 按順序：銷售部、黃金之詩、寺坂美術館、收送貨 -->
           <div class="museum-actions">
             <a href="#sales" class="btn-museum-primary" data-page-link="sales">前田事務處 銷售部</a>
             <a href="#kogane" class="btn-museum-outline" data-page-link="kogane">Kogane、黃金之詩</a>
             <a href="#museum" class="btn-museum-ghost" data-page-link="museum">寺坂美術館</a>
+            <a href="#delivery" class="btn-museum-delivery" data-page-link="delivery">收送貨服務</a>
           </div>
         </div>
 
-        <!-- 三大部門入口卡片（嚴格順序：銷售部 → 黃金之詩 → 寺坂美術館） -->
-        <div class="dept-strip" aria-label="前田事務處三大部門">
+        <!-- 四大部門入口卡片（銷售部 → 黃金之詩 → 寺坂美術館 → 收送貨） -->
+        <div class="dept-strip" aria-label="前田事務處四大部門">
           <a href="#sales" class="dept-card dept-card-green" data-page-link="sales">
             <span class="dept-code">DEPT. 01</span>
             <strong>前田事務處 銷售部</strong>
@@ -122,6 +133,12 @@
             <strong>寺坂美術館</strong>
             <small>Terasaka Art Museum・XZ (-3781, 3631)</small>
             <span class="dept-enter">進入美術館頁面 →</span>
+          </a>
+          <a href="#delivery" class="dept-card dept-card-delivery" data-page-link="delivery">
+            <span class="dept-code">DEPT. 04</span>
+            <strong>收送貨服務</strong>
+            <small>Prime Maeda Sakamoto・XZ (-3939, 3700)</small>
+            <span class="dept-enter">進入收送貨頁面 →</span>
           </a>
         </div>
       </div>
@@ -400,7 +417,96 @@
 
         <div class="subpage-bottom-nav">
           <a href="#home" class="subpage-return-btn return-museum" data-page-link="home">← 回到前田事務處首頁</a>
-          <a href="#sales" class="subpage-next-btn next-museum" data-page-link="sales">前往 前田事務處 銷售部 →</a>
+          <a href="#delivery" class="subpage-next-btn next-museum" data-page-link="delivery">前往 收送貨服務 →</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- =========================================================
+       頁面 4：收送貨服務（獨立頁面，極簡石板藍灰・Prime Maeda Sakamoto）
+       ========================================================= -->
+  <div id="page-delivery" class="page-view" hidden>
+    <section class="band band-delivery subpage-band">
+      <div class="band-inner">
+        <div class="subpage-breadcrumb">
+          <a href="#home" class="breadcrumb-home breadcrumb-delivery" data-page-link="home">← 回到首頁（前田事務處財報）</a>
+          <span class="breadcrumb-sep">/</span>
+          <span>收送貨</span>
+        </div>
+
+        <div class="section-heading delivery-page-head section-heading-row">
+          <div>
+            <span class="section-kicker delivery-kicker">DEPARTMENT 04 · MAEDA DELIVERY &amp; LOGISTICS</span>
+            <h2>收送貨服務</h2>
+            <p>目前於 <strong>Prime Maeda Sakamoto</strong> 獨家駐點營運｜跨縣市收送貨處與 1F–12F 大樓樓層導覽</p>
+          </div>
+          <div class="delivery-hub-badge">
+            <span class="delivery-hub-badge-label">唯一服務據點</span>
+            <strong id="deliveryHubCoords">XZ (-3939, 3700)</strong>
+          </div>
+        </div>
+
+        <div class="delivery-layout">
+          <!-- 左側：Prime Maeda Sakamoto 樓層導覽表 -->
+          <div class="delivery-card delivery-directory-card">
+            <div class="delivery-card-head">
+              <div>
+                <span class="delivery-card-kicker">FLOOR DIRECTORY · 1F–12F</span>
+                <h3 id="deliveryHubTitle">Prime Maeda Sakamoto</h3>
+              </div>
+              <div class="delivery-filter-group" role="tablist" aria-label="篩選樓層類型">
+                <button type="button" class="delivery-filter-btn active" data-floor-filter="ALL" role="tab" aria-selected="true">全部樓層</button>
+                <button type="button" class="delivery-filter-btn" data-floor-filter="delivery" role="tab" aria-selected="false">收送貨處 (6)</button>
+                <button type="button" class="delivery-filter-btn" data-floor-filter="vacant" role="tab" aria-selected="false">空位・招商</button>
+              </div>
+            </div>
+
+            <div class="floor-list" id="deliveryFloorList"></div>
+          </div>
+
+          <!-- 右側：據點資訊卡 ＋ 原版導覽圖放大預覽 -->
+          <aside class="delivery-side">
+            <div class="delivery-card delivery-info-card">
+              <span class="delivery-card-kicker">SERVICE HUB</span>
+              <h3>Prime Maeda Sakamoto</h3>
+              <p class="delivery-info-desc" id="deliveryHubAccess">
+                鄰近 VR 坂本車站（坂本前田站）旁；使用傳送指令 /res tp Maeda 即可直達大樓 1F 服務台。
+              </p>
+
+              <div class="delivery-quick-stats">
+                <div class="delivery-stat-box">
+                  <span>收送貨處</span>
+                  <strong id="deliveryCountVal">6 處</strong>
+                  <small>3F – 8F 跨縣市據點</small>
+                </div>
+                <div class="delivery-stat-box">
+                  <span>大樓規模</span>
+                  <strong>12 層</strong>
+                  <small>1F 設服務台與工作間</small>
+                </div>
+              </div>
+
+              <button type="button" class="copy-tp-btn delivery-copy-btn" id="deliveryCopyTpBtn" data-copy-cmd="/res tp Maeda">
+                複製傳送指令：/res tp Maeda
+              </button>
+            </div>
+
+            <div class="delivery-card delivery-poster-card">
+              <div class="delivery-poster-head">
+                <span class="delivery-card-kicker">OFFICIAL FLOOR GUIDE</span>
+                <span class="delivery-poster-hint">點擊放大原圖</span>
+              </div>
+              <div class="delivery-poster-frame" id="deliveryPosterZoom" title="點擊放大檢視 Prime Maeda Sakamoto 樓層導覽圖">
+                <img src="images/prime_maeda_directory.jpg" alt="Prime Maeda Sakamoto 1F 至 12F 樓層導覽圖" loading="lazy" />
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <div class="subpage-bottom-nav">
+          <a href="#home" class="subpage-return-btn return-delivery" data-page-link="home">← 回到前田事務處首頁</a>
+          <a href="#sales" class="subpage-next-btn next-delivery" data-page-link="sales">前往 前田事務處 銷售部 →</a>
         </div>
       </div>
     </section>
@@ -413,13 +519,14 @@
         <div class="footer-brand">
           <span class="footer-eyebrow">MAEDA OFFICE OFFICIAL</span>
           <h3>前田事務處</h3>
-          <p class="footer-depts">銷售部 · Kogane、黃金之詩 · 寺坂美術館</p>
+          <p class="footer-depts">銷售部 · Kogane、黃金之詩 · 寺坂美術館 · 收送貨</p>
         </div>
         <div class="footer-meta">
           <a href="#home" class="footer-link" data-page-link="home">首頁財報</a>
           <a href="#sales" class="footer-link" data-page-link="sales">銷售部</a>
           <a href="#kogane" class="footer-link" data-page-link="kogane">黃金之詩</a>
           <a href="#museum" class="footer-link" data-page-link="museum">寺坂美術館</a>
+          <a href="#delivery" class="footer-link" data-page-link="delivery">收送貨</a>
         </div>
       </div>
       <div class="footer-bottom">
@@ -448,8 +555,8 @@
 
   <div class="tooltip" id="chartTooltip" role="tooltip" hidden></div>
 
-  <script src="sales_data.js?v=20261228115420"></script>
-  <script src="announcements.js?v=20261228115420"></script>
-  <script src="app.js?v=20261228115420"></script>
+  <script src="sales_data.js?v=20261228150522"></script>
+  <script src="announcements.js?v=20261228150522"></script>
+  <script src="app.js?v=20261228150522"></script>
 </body>
 </html>

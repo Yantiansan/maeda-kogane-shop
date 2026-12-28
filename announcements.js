@@ -8,7 +8,7 @@ window.SHOP_ANNOUNCEMENTS = [
   {
     date: "2026-12-27",
     tag: "官方公告",
-    text: "前田事務處官方網站正式改版上線，整合「銷售部」、「Kogane、黃金之詩」與「寺坂美術館」三大部門資訊。"
+    text: "前田事務處官方網站正式改版上線，整合「銷售部」、「Kogane、黃金之詩」、「寺坂美術館」與「收送貨」四大部門資訊。"
   },
   {
     date: "2026-12-26",
@@ -239,3 +239,32 @@ window.MUSEUM_COLLECTION = {
     }
   ]
 };
+
+// =========================================================================
+// 收送貨服務（Prime Maeda Sakamoto）據點與樓層導覽
+// =========================================================================
+window.DELIVERY_HUBS = [
+  {
+    id: "PRIME_MAEDA_SAKAMOTO",
+    name: "Prime Maeda Sakamoto",
+    subtitle: "前田事務處直營收送貨總部大樓",
+    coords: "(-3939, 3700)",
+    tpCommand: "/res tp Maeda",
+    access: "鄰近 VR 坂本車站（坂本前田站）旁；使用傳送指令 /res tp Maeda 即可直達大樓 1F 服務台。",
+    directoryImage: "images/prime_maeda_directory.jpg",
+    floors: [
+      { floor: "12F", label: "尚有空位", category: "vacant" },
+      { floor: "11F", label: "岡浦縣、釜中天工坊", category: "tenant" },
+      { floor: "10F", label: "尚有空位", category: "vacant" },
+      { floor: "9F", label: "醉墨工坊", category: "tenant" },
+      { floor: "8F", label: "榕安縣、收送貨處", category: "delivery" },
+      { floor: "7F", label: "格魯卡縣收送貨處", category: "delivery" },
+      { floor: "6F", label: "費雪縣收送貨處", category: "delivery" },
+      { floor: "5F", label: "八鹿縣收送貨處", category: "delivery" },
+      { floor: "4F", label: "新煌縣收送貨處", category: "delivery" },
+      { floor: "3F", label: "斯和府收送貨處", category: "delivery" },
+      { floor: "2F", label: "招商中", category: "vacant" },
+      { floor: "1F", label: "服務台、工作間、Kogane 黃金ノ詩", category: "lobby" }
+    ]
+  }
+];

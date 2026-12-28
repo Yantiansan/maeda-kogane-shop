@@ -1,7 +1,7 @@
 /* 源樣明朝 (GenYoMin2 TW) — 大字與標題字體 */
 @font-face {
   font-family: "GenYoMin2TW";
-  src: url("fonts/GenYoMin2TW-B-sub.otf?v=2026122812") format("opentype");
+  src: url("fonts/GenYoMin2TW-B-sub.otf?v=2026122815") format("opentype");
   font-weight: 400 900;
   font-style: normal;
   font-display: swap;
@@ -32,6 +32,14 @@
   --gold-pale: #fae8b8;
   --cream: #fdf6e3;
   --cream-end: #f6e4b4;
+
+  /* 收送貨服務（沉穩石板藍灰） */
+  --delivery-deep: #24394d;
+  --delivery-main: #385876;
+  --delivery-mid: #547796;
+  --delivery-pale: #e3edf5;
+  --delivery-bg: #f3f7fa;
+  --delivery-bg-end: #e9f0f6;
 
   --white: #ffffff;
   --font-display: "GenYoMin2TW", "GenYoMin TW", "源樣明朝", "Noto Serif TC", "PMingLiU", Georgia, serif;
@@ -159,6 +167,11 @@ svg text {
   background: rgba(252, 253, 254, 0.96);
   color: var(--museum-ink);
   border-color: #d6dde2;
+}
+
+.stamp-delivery {
+  background: var(--delivery-main);
+  color: var(--white);
 }
 
 .stamp-icon {
@@ -333,7 +346,8 @@ svg text {
 
 .btn-museum-primary,
 .btn-museum-outline,
-.btn-museum-ghost {
+.btn-museum-ghost,
+.btn-museum-delivery {
   display: inline-flex;
   align-items: center;
   padding: 11px 22px;
@@ -378,10 +392,22 @@ svg text {
   color: var(--white);
 }
 
-/* 三大部門快速索引列 */
+.btn-museum-delivery {
+  background: var(--delivery-pale);
+  border: 1.5px solid #aac0d4;
+  color: var(--delivery-deep);
+}
+
+.btn-museum-delivery:hover {
+  background: var(--delivery-main);
+  border-color: var(--delivery-main);
+  color: var(--white);
+}
+
+/* 四大部門快速索引列 */
 .dept-strip {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 14px;
 }
 
@@ -417,6 +443,10 @@ svg text {
   border-left-color: #9ba5ad;
 }
 
+.dept-card-delivery {
+  border-left-color: var(--delivery-main);
+}
+
 .dept-code {
   font-size: 11px;
   font-weight: 700;
@@ -448,6 +478,10 @@ svg text {
 
 .dept-card-white .dept-enter {
   color: var(--museum-muted);
+}
+
+.dept-card-delivery .dept-enter {
+  color: var(--delivery-main);
 }
 
 /* =========================================================
@@ -610,6 +644,10 @@ svg text {
   color: var(--museum-ink);
 }
 
+.breadcrumb-delivery {
+  color: var(--delivery-main);
+}
+
 .breadcrumb-sep {
   opacity: 0.45;
 }
@@ -712,6 +750,15 @@ svg text {
 
 .return-museum:hover {
   background: #14181b;
+}
+
+.return-delivery {
+  background: var(--delivery-main);
+  color: var(--white);
+}
+
+.return-delivery:hover {
+  background: var(--delivery-deep);
 }
 
 .subpage-next-btn {
@@ -1278,6 +1325,295 @@ svg text {
   border: 1px solid #e1e6ea;
   padding: 1px 8px;
   border-radius: 999px;
+}
+
+/* =========================================================
+   頁面 4：收送貨服務（沉穩石板藍灰・Prime Maeda Sakamoto）
+   ========================================================= */
+.band-delivery {
+  background: linear-gradient(180deg, var(--delivery-bg) 0%, var(--delivery-bg-end) 100%);
+  color: var(--delivery-deep);
+}
+
+.delivery-kicker {
+  color: var(--delivery-mid);
+}
+
+.delivery-page-head h2 {
+  color: var(--delivery-deep);
+}
+
+.delivery-hub-badge {
+  background: var(--white);
+  border: 1.5px solid #c3d4e3;
+  border-radius: 999px;
+  padding: 10px 20px;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  box-shadow: 0 6px 18px rgba(36, 57, 77, 0.08);
+}
+
+.delivery-hub-badge-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--delivery-mid);
+}
+
+.delivery-hub-badge strong {
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: var(--delivery-deep);
+  font-variant-numeric: tabular-nums;
+}
+
+.delivery-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.9fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.delivery-card {
+  background: var(--white);
+  border: 1px solid #d5e1eb;
+  border-radius: 22px;
+  padding: 26px 28px;
+  box-shadow: 0 12px 30px rgba(36, 57, 77, 0.07);
+}
+
+.delivery-card-kicker {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--delivery-mid);
+  margin-bottom: 4px;
+}
+
+.delivery-card h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 24px;
+  color: var(--delivery-deep);
+}
+
+.delivery-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding-bottom: 18px;
+  margin-bottom: 16px;
+  border-bottom: 1.5px solid #e4edf4;
+}
+
+.delivery-filter-group {
+  display: inline-flex;
+  background: #edf3f8;
+  border: 1px solid #cddbe7;
+  border-radius: 999px;
+  padding: 3px;
+  gap: 2px;
+}
+
+.delivery-filter-btn {
+  border: none;
+  background: transparent;
+  color: var(--delivery-mid);
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 6px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.delivery-filter-btn:hover {
+  color: var(--delivery-deep);
+}
+
+.delivery-filter-btn.active {
+  background: var(--delivery-main);
+  color: var(--white);
+}
+
+.floor-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.floor-row {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1px solid #e4ecf3;
+  background: #fafcfe;
+  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+}
+
+.floor-row:hover {
+  transform: translateX(3px);
+  border-color: #b7cadb;
+}
+
+.floor-cat-delivery {
+  background: #f0f6fb;
+  border-color: #c2d6e7;
+}
+
+.floor-cat-lobby {
+  background: #f2f8f5;
+  border-color: #c6dfd3;
+}
+
+.floor-cat-vacant {
+  background: #f8f9fa;
+  border-color: #e6eaee;
+  opacity: 0.86;
+}
+
+.floor-num {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--delivery-deep);
+  font-variant-numeric: tabular-nums;
+}
+
+.floor-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: #263645;
+}
+
+.floor-cat-vacant .floor-name {
+  font-weight: 500;
+  color: #6f7c87;
+}
+
+.floor-tag {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.tag-delivery {
+  background: var(--delivery-main);
+  color: var(--white);
+}
+
+.tag-lobby {
+  background: var(--green-pale);
+  color: var(--green-deep);
+}
+
+.tag-tenant {
+  background: #e9eff4;
+  color: #465b6e;
+}
+
+.tag-vacant {
+  background: #eceff2;
+  color: #77838e;
+}
+
+.delivery-side {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.delivery-info-desc {
+  margin: 10px 0 18px;
+  font-size: 14px;
+  line-height: 1.75;
+  color: #485b6d;
+}
+
+.delivery-quick-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.delivery-stat-box {
+  background: #f3f7fb;
+  border: 1px solid #d5e2ee;
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.delivery-stat-box span {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--delivery-mid);
+}
+
+.delivery-stat-box strong {
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--delivery-deep);
+}
+
+.delivery-stat-box small {
+  font-size: 11.5px;
+  color: #627587;
+}
+
+.delivery-copy-btn {
+  border: 1.5px solid var(--delivery-main);
+  background: var(--white);
+  color: var(--delivery-main);
+}
+
+.delivery-copy-btn:hover {
+  background: var(--delivery-main);
+  color: var(--white);
+}
+
+.delivery-poster-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.delivery-poster-hint {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--delivery-mid);
+}
+
+.delivery-poster-frame {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #dde6ee;
+  background: #ffffff;
+  cursor: zoom-in;
+}
+
+.delivery-poster-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.delivery-poster-frame:hover img {
+  transform: scale(1.02);
 }
 
 /* =========================================================
@@ -2190,6 +2526,12 @@ svg text {
    Responsive
    ========================================================= */
 @media (max-width: 1020px) {
+  .dept-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .delivery-layout {
+    grid-template-columns: 1fr;
+  }
   .catalog-grid,
   .branch-grid-three,
   .museum-info-grid,
@@ -2233,15 +2575,23 @@ svg text {
     left: 12px;
   }
   .nav-stamps {
-    gap: 8px;
+    gap: 6px;
   }
   .nav-stamp {
-    width: 68px;
-    height: 68px;
+    width: 60px;
+    height: 60px;
   }
   .stamp-icon {
-    width: 24px;
-    height: 24px;
+    width: 22px;
+    height: 22px;
+  }
+  .floor-row {
+    grid-template-columns: 50px minmax(0, 1fr);
+    gap: 8px 10px;
+  }
+  .floor-tag {
+    grid-column: 2;
+    justify-self: start;
   }
   .home-back-pill {
     padding: 8px 14px;
