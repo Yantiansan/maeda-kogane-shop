@@ -232,6 +232,15 @@ window.MUSEUM_COLLECTION = {
       src: "images/museum/f2_prep_before_shelling.jpg"
     },
     {
+      title: "無題01",
+      zone: "素描",
+      artist: "狐娘",
+      createdDate: "",
+      collectionDate: "2026.12.28 館藏",
+      description: "此圖表達了作者上課沒事做的閒情逸致",
+      src: "images/museum/f2_untitled_01.jpg"
+    },
+    {
       title: "牢大我想你了",
       zone: "黑板畫",
       artist: "officer_allen",
