@@ -10,7 +10,7 @@
     href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=20261228163607" />
+  <link rel="stylesheet" href="styles.css?v=20261228165218" />
 </head>
 <body data-active-page="home">
   <!-- 固定導覽列：子頁左側顯示回首頁按鈕，右側為放大版四大部門圓形印章 -->
@@ -379,9 +379,9 @@
             </button>
             <button type="button" class="museum-info-card museum-floor-trigger" data-museum-floor="3">
               <span class="museum-card-label">MAEDA HALL · 3F · SPECIAL EXHIBITION</span>
-              <h4>前田廳 三樓｜特展區</h4>
-              <p>位於穹頂天光之下的前田廳三樓空間，作為期間限定主題特展與特別企劃專屬展場。</p>
-              <span class="museum-floor-cta" id="floor3TriggerCta">點擊查看三樓特展區 →</span>
+              <h4>前田廳 三樓｜特展：寺坂美術館館史</h4>
+              <p>現正展出開館特展《寺坂美術館館史》，透過選址圖、結構試作、古根漢建築靈感與館徽紀實，完整回顧本館誕生歷程。</p>
+              <span class="museum-floor-cta" id="floor3TriggerCta">點擊瀏覽三樓館史特展（4 篇紀實） →</span>
             </button>
           </div>
         </div>
@@ -408,6 +408,7 @@
           </div>
 
           <div class="museum-art-grid" id="activeFloorGrid"></div>
+          <div class="museum-history-view" id="activeFloorHistory" hidden></div>
           <div class="museum-empty-floor" id="activeFloorEmpty" hidden>
             <span class="museum-card-label">COMING SOON</span>
             <h4>前田廳 三樓特展籌備中</h4>
@@ -458,7 +459,7 @@
               </div>
               <div class="delivery-filter-group" role="tablist" aria-label="篩選樓層類型">
                 <button type="button" class="delivery-filter-btn active" data-floor-filter="ALL" role="tab" aria-selected="true">全部樓層</button>
-                <button type="button" class="delivery-filter-btn" data-floor-filter="delivery" role="tab" aria-selected="false">收送貨處 (6)</button>
+                <button type="button" class="delivery-filter-btn" data-floor-filter="delivery" role="tab" aria-selected="false">收送貨處 (8)</button>
                 <button type="button" class="delivery-filter-btn" data-floor-filter="vacant" role="tab" aria-selected="false">空位・招商</button>
               </div>
             </div>
@@ -478,8 +479,8 @@
               <div class="delivery-quick-stats">
                 <div class="delivery-stat-box">
                   <span>收送貨處</span>
-                  <strong id="deliveryCountVal">6 處</strong>
-                  <small>3F – 8F 跨縣市據點</small>
+                  <strong id="deliveryCountVal">8 處</strong>
+                  <small>3F–9F、11F 跨縣市據點</small>
                 </div>
                 <div class="delivery-stat-box">
                   <span>大樓規模</span>
@@ -556,8 +557,8 @@
 
   <div class="tooltip" id="chartTooltip" role="tooltip" hidden></div>
 
-  <script src="sales_data.js?v=20261228163607"></script>
-  <script src="announcements.js?v=20261228163607"></script>
-  <script src="app.js?v=20261228163607"></script>
+  <script src="sales_data.js?v=20261228165218"></script>
+  <script src="announcements.js?v=20261228165218"></script>
+  <script src="app.js?v=20261228165218"></script>
 </body>
 </html>

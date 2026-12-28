@@ -240,6 +240,72 @@ window.MUSEUM_COLLECTION = {
   ]
 };
 
+// 前田廳 三樓特展：《寺坂美術館館史》
+window.MUSEUM_SPECIAL_EXHIBITION = {
+  kicker: "MAEDA HALL · 3F · SPECIAL EXHIBITION",
+  title: "前田廳 三樓特展｜寺坂美術館館史",
+  badgeText: "常設開館特展・4 篇紀實",
+  subtitle: "從神宮寺町選址合營、古根漢螺旋結構構想，到公開徵畫與官方標誌落成——完整見證寺坂美術館的誕生歷程。",
+  entries: [
+    {
+      date: "2026.12.25",
+      step: "CHAPTER 01",
+      heading: "館址申請與「寺坂」命名由來",
+      body: "向府衙正式遞交用地申請，借用黃金町以南、前田以西一帶的神宮寺町土地興建館舍。由神宮寺町提供基地，坂本市前田事務處負責規劃興建，雙方協力合營——這正是「寺坂美術館」館名（「寺」取自神宮寺町、「坂」取自坂本市）的由來。",
+      images: [
+        {
+          src: "images/museum/f3_history_site.jpg",
+          caption: "館址選址區域圖：黃金町以南、前田以西之神宮寺町一帶",
+          contain: true
+        }
+      ]
+    },
+    {
+      date: "2026.12.26",
+      step: "CHAPTER 02",
+      heading: "前田廳建築規劃與古根漢靈感",
+      body: "完成「前田廳」建築規劃與結構試作。設計構想參考美國紐約、由建築大師法蘭克・洛伊・萊特（Frank Lloyd Wright）設計的所羅門・R・古根漢美術館（The Solomon R. Guggenheim Museum）——外觀仿效其上寬下窄、宛如白色緞帶向上盤旋展開的倒置圓錐／倒鐘形結構，內部則透過挑高天窗與連續螺旋迴廊串聯各層展廳，讓光影與參觀動線自然流動。",
+      images: [
+        {
+          src: "images/museum/f3_history_prototype.jpg",
+          caption: "前田廳初期外觀結構試作模型（上寬下窄之倒置螺旋結構）"
+        },
+        {
+          src: "images/museum/f3_history_guggenheim.jpg",
+          caption: "設計參考建築：紐約所羅門・R・古根漢美術館外觀",
+          credit: "Photo: Jean-Christophe BENOIST / Wikimedia Commons (CC BY 3.0)",
+          creditUrl: "https://commons.wikimedia.org/wiki/File:NYC_-_Guggenheim_Museum.jpg"
+        }
+      ]
+    },
+    {
+      date: "2026.12.27",
+      step: "CHAPTER 03",
+      heading: "對外公開徵畫與常設開展",
+      body: "正式對外徵集原創作品，並依媒材策劃布展於前田廳一樓（攝影・手工展區）與二樓（繪圖展區）。特此誠摯感謝 wujimjin、officer_allen、Robert•Landrito 與 OMgIDiedw 慷慨奉獻精彩創作，讓展館得以充滿溫度與生命力。",
+      thanks: ["wujimjin", "officer_allen", "Robert•Landrito", "OMgIDiedw"],
+      jumpFloors: [
+        { floor: 1, label: "前往前田廳 一樓常設展 →" },
+        { floor: 2, label: "前往前田廳 二樓繪圖展 →" }
+      ],
+      images: []
+    },
+    {
+      date: "2026.12.28",
+      step: "CHAPTER 04",
+      heading: "寺坂美術館官方標誌落成",
+      body: "正式完成寺坂美術館官方識別標誌（Icon）。標誌以俐落幾何線條勾勒「寺坂」字樣，並融入前田事務處標誌性的青綠圓點元素，為美術館奠定簡約而鮮明的當代藝文形象。",
+      images: [
+        {
+          src: "images/terasaka_logo.png",
+          caption: "寺坂美術館（Terasaka Art Museum）官方識別標誌",
+          isLogo: true
+        }
+      ]
+    }
+  ]
+};
+
 // =========================================================================
 // 驛站（Prime Maeda Sakamoto）據點與樓層導覽
 // =========================================================================
@@ -254,9 +320,9 @@ window.DELIVERY_HUBS = [
     directoryImage: "images/prime_maeda_directory.jpg",
     floors: [
       { floor: "12F", label: "尚有空位", category: "vacant" },
-      { floor: "11F", label: "岡浦縣、釜中天工坊", category: "tenant" },
+      { floor: "11F", label: "岡浦縣、釜中天工坊", category: "delivery" },
       { floor: "10F", label: "尚有空位", category: "vacant" },
-      { floor: "9F", label: "醉墨工坊", category: "tenant" },
+      { floor: "9F", label: "醉墨工坊", category: "delivery" },
       { floor: "8F", label: "榕安縣、收送貨處", category: "delivery" },
       { floor: "7F", label: "格魯卡縣收送貨處", category: "delivery" },
       { floor: "6F", label: "費雪縣收送貨處", category: "delivery" },

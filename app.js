@@ -8,6 +8,7 @@
   const koganeBranches = window.KOGANE_BRANCHES || {};
   const museumInfo = window.MUSEUM_INFO || { coords: "(-3781, 3631)" };
   const museumCollection = window.MUSEUM_COLLECTION || { floor1: [], floor2: [] };
+  const museumSpecialExhibition = window.MUSEUM_SPECIAL_EXHIBITION || null;
   const deliveryHubs = window.DELIVERY_HUBS || [];
 
   if (!data) {
@@ -743,7 +744,7 @@
     3: {
       key: "floor3",
       kicker: "MAEDA HALL · 3F · SPECIAL EXHIBITION",
-      title: "前田廳 三樓｜特展區",
+      title: "前田廳 三樓特展｜寺坂美術館館史",
     },
   };
 
@@ -767,21 +768,144 @@
     const titleEl = document.getElementById("activeFloorTitle");
     const countEl = document.getElementById("activeFloorCount");
     const grid = document.getElementById("activeFloorGrid");
+    const historyEl = document.getElementById("activeFloorHistory");
     const emptyEl = document.getElementById("activeFloorEmpty");
 
-    const list = museumCollection[meta.key] || [];
     if (overview) overview.hidden = true;
     if (detail) detail.hidden = false;
 
+    document.querySelectorAll(".floor-switch-btn").forEach((btn) => {
+      btn.classList.toggle("active", Number(btn.dataset.museumFloor) === Number(floorNum));
+    });
+
+    // Floor 3 Special Exhibition: Museum History Timeline
+    if (Number(floorNum) === 3 && museumSpecialExhibition && Array.isArray(museumSpecialExhibition.entries) && museumSpecialExhibition.entries.length) {
+      if (kickerEl) kickerEl.textContent = museumSpecialExhibition.kicker || meta.kicker;
+      if (titleEl) titleEl.textContent = museumSpecialExhibition.title || meta.title;
+      if (countEl) {
+        countEl.textContent = museumSpecialExhibition.badgeText || `共 ${museumSpecialExhibition.entries.length} 篇紀實`;
+      }
+      if (grid) {
+        grid.innerHTML = "";
+        grid.hidden = true;
+      }
+      if (emptyEl) emptyEl.hidden = true;
+      if (historyEl) {
+        historyEl.hidden = false;
+        const entries = museumSpecialExhibition.entries;
+        historyEl.innerHTML = `
+          ${
+            museumSpecialExhibition.subtitle
+              ? `<p class="museum-history-intro">${escapeHtml(museumSpecialExhibition.subtitle)}</p>`
+              : ""
+          }
+          <div class="museum-timeline">
+            ${entries
+              .map((entry, eIdx) => {
+                const imgs = entry.images || [];
+                const thanks = entry.thanks || [];
+                const jumps = entry.jumpFloors || [];
+                return `
+                  <article class="museum-timeline-item">
+                    <div class="museum-timeline-rail">
+                      <span class="museum-timeline-date">${escapeHtml(entry.date)}</span>
+                      <span class="museum-timeline-step">${escapeHtml(entry.step || "")}</span>
+                    </div>
+                    <div class="museum-timeline-card">
+                      <h4>${escapeHtml(entry.heading)}</h4>
+                      <p class="museum-timeline-body">${escapeHtml(entry.body)}</p>
+                      ${
+                        thanks.length
+                          ? `<div class="museum-thanks-row">
+                              <span class="museum-thanks-label">特別鳴謝創作者</span>
+                              <div class="museum-thanks-chips">
+                                ${thanks.map((name) => `<span class="museum-thanks-chip">${escapeHtml(name)}</span>`).join("")}
+                              </div>
+                            </div>`
+                          : ""
+                      }
+                      ${
+                        jumps.length
+                          ? `<div class="museum-history-jumps">
+                              ${jumps
+                                .map(
+                                  (j) =>
+                                    `<button type="button" class="museum-jump-btn" data-jump-floor="${j.floor}">${escapeHtml(j.label)}</button>`
+                                )
+                                .join("")}
+                            </div>`
+                          : ""
+                      }
+                      ${
+                        imgs.length
+                          ? `<div class="museum-history-gallery ${imgs.length > 1 ? "gallery-two" : "gallery-one"}">
+                              ${imgs
+                                .map(
+                                  (img, iIdx) => `
+                                  <figure class="museum-history-fig">
+                                    <div class="museum-history-media${img.isLogo ? " is-logo" : ""}${img.contain ? " is-contain" : ""}" data-history-zoom="${eIdx}-${iIdx}" title="點擊放大檢視">
+                                      <img src="${escapeHtml(img.src)}" alt="${escapeHtml(img.caption || entry.heading)}" loading="lazy" />
+                                    </div>
+                                    <figcaption class="museum-history-cap">
+                                      <span>${escapeHtml(img.caption || "")}</span>
+                                      ${
+                                        img.credit
+                                          ? `<span class="museum-history-credit">${
+                                              img.creditUrl
+                                                ? `<a href="${escapeHtml(img.creditUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(img.credit)}</a>`
+                                                : escapeHtml(img.credit)
+                                            }</span>`
+                                          : ""
+                                      }
+                                    </figcaption>
+                                  </figure>
+                                `
+                                )
+                                .join("")}
+                            </div>`
+                          : ""
+                      }
+                    </div>
+                  </article>
+                `;
+              })
+              .join("")}
+          </div>
+        `;
+
+        historyEl.querySelectorAll("[data-history-zoom]").forEach((el) => {
+          const [eIdx, iIdx] = el.dataset.historyZoom.split("-").map(Number);
+          const entry = entries[eIdx];
+          const img = entry && entry.images && entry.images[iIdx];
+          if (!img) return;
+          const cap = [img.caption || "", img.credit || ""].filter(Boolean).join(" ｜ ");
+          el.addEventListener("click", () =>
+            openLightbox(`${entry.date} · ${entry.heading}`, img.src, cap, {
+              lightStage: Boolean(img.isLogo),
+            })
+          );
+        });
+
+        historyEl.querySelectorAll("[data-jump-floor]").forEach((btn) => {
+          btn.addEventListener("click", () => openMuseumFloor(Number(btn.dataset.jumpFloor)));
+        });
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
+    if (historyEl) {
+      historyEl.innerHTML = "";
+      historyEl.hidden = true;
+    }
+
+    const list = museumCollection[meta.key] || [];
     if (kickerEl) kickerEl.textContent = meta.kicker;
     if (titleEl) titleEl.textContent = meta.title;
     if (countEl) {
       countEl.textContent = list.length ? `共 ${list.length} 件館藏` : "籌備中";
     }
-
-    document.querySelectorAll(".floor-switch-btn").forEach((btn) => {
-      btn.classList.toggle("active", Number(btn.dataset.museumFloor) === Number(floorNum));
-    });
 
     if (!list.length) {
       grid.innerHTML = "";
@@ -851,14 +975,21 @@
 
     const f1Count = (museumCollection.floor1 || []).length;
     const f2Count = (museumCollection.floor2 || []).length;
-    const f3Count = (museumCollection.floor3 || []).length;
+    const f3HistoryCount =
+      museumSpecialExhibition && Array.isArray(museumSpecialExhibition.entries)
+        ? museumSpecialExhibition.entries.length
+        : 0;
 
     const cta1 = document.getElementById("floor1TriggerCta");
     const cta2 = document.getElementById("floor2TriggerCta");
     const cta3 = document.getElementById("floor3TriggerCta");
     if (cta1) cta1.textContent = `點擊瀏覽一樓館藏（${f1Count} 件） →`;
     if (cta2) cta2.textContent = `點擊瀏覽二樓館藏（${f2Count} 件） →`;
-    if (cta3) cta3.textContent = f3Count ? `點擊瀏覽三樓特展（${f3Count} 件） →` : "點擊查看三樓特展區 →";
+    if (cta3) {
+      cta3.textContent = f3HistoryCount
+        ? `點擊瀏覽三樓館史特展（${f3HistoryCount} 篇紀實） →`
+        : "點擊查看三樓特展區 →";
+    }
 
     document.querySelectorAll("[data-museum-floor]").forEach((btn) => {
       btn.addEventListener("click", () => openMuseumFloor(Number(btn.dataset.museumFloor)));
