@@ -268,7 +268,7 @@ window.DELIVERY_HUBS = [
         label: "招商中",
         category: "vacant",
         floorPlan: {
-          src: "images/floor_2f.svg",
+          src: "images/floor_2f.svg?v=2",
           title: "Prime Maeda Sakamoto · 2F 平面圖",
           caption: "二樓商鋪招租樓層（5 席招商中）｜電梯與中央走廊配置"
         }
@@ -278,7 +278,7 @@ window.DELIVERY_HUBS = [
         label: "服務台、工作間、Kogane 黃金ノ詩",
         category: "lobby",
         floorPlan: {
-          src: "images/floor_1f.svg",
+          src: "images/floor_1f.svg?v=2",
           title: "Prime Maeda Sakamoto · 1F 平面圖",
           caption: "一樓入口大廳・前田事務處・Kogane、黃金之詩・銷售部"
         }

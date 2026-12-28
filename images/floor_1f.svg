@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 310" role="img" aria-label="Prime Maeda Sakamoto 一樓平面圖">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-label="Prime Maeda Sakamoto 一樓平面圖">
   <defs>
     <pattern id="grid1f" width="20" height="20" patternUnits="userSpaceOnUse">
       <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e8eef3" stroke-width="0.8" />
     </pattern>
     <clipPath id="shellClip1f">
-      <rect x="0" y="0" width="388" height="274" rx="14" />
+      <rect x="0" y="0" width="296" height="376" rx="14" />
     </clipPath>
-    <filter id="shellShadow1f" x="-4%" y="-4%" width="108%" height="112%">
+    <filter id="shellShadow1f" x="-6%" y="-4%" width="112%" height="110%">
       <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#1e3142" flood-opacity="0.10" />
     </filter>
     <style>
@@ -15,99 +15,99 @@
     </style>
   </defs>
 
-  <rect x="0" y="0" width="640" height="310" rx="12" fill="#f8fafc" />
-  <rect x="0" y="0" width="640" height="310" rx="12" fill="url(#grid1f)" />
+  <rect x="0" y="0" width="640" height="420" rx="12" fill="#f8fafc" />
+  <rect x="0" y="0" width="640" height="420" rx="12" fill="url(#grid1f)" />
 
   <!-- Left Architectural Title Column -->
-  <g transform="translate(22, 26)" class="sans">
+  <g transform="translate(36, 36)" class="sans">
     <text x="0" y="14" font-size="12" font-weight="700" fill="#547796" letter-spacing="2">FLOOR PLAN</text>
-    <text x="0" y="66" font-size="52" font-weight="700" fill="#1f3344" class="serif">1F</text>
-    <line x1="0" y1="80" x2="132" y2="80" stroke="#24394d" stroke-width="2" />
-    <text x="0" y="102" font-size="13" font-weight="700" fill="#24394d">Prime Maeda</text>
-    <text x="0" y="120" font-size="13" font-weight="700" fill="#24394d">Sakamoto</text>
-    <text x="0" y="144" font-size="12" fill="#5c6e7e">一樓大廳與直營區</text>
+    <text x="0" y="70" font-size="56" font-weight="700" fill="#1f3344" class="serif">1F</text>
+    <line x1="0" y1="86" x2="146" y2="86" stroke="#24394d" stroke-width="2" />
+    <text x="0" y="110" font-size="14" font-weight="700" fill="#24394d">Prime Maeda</text>
+    <text x="0" y="129" font-size="14" font-weight="700" fill="#24394d">Sakamoto</text>
+    <text x="0" y="154" font-size="12" fill="#5c6e7e">一樓大廳與直營區</text>
 
     <!-- Legend -->
-    <g transform="translate(0, 178)">
+    <g transform="translate(0, 232)">
       <rect x="0" y="0" width="12" height="12" rx="3" fill="#efd5f5" stroke="#9b5ca4" stroke-width="1.2" />
       <text x="18" y="10.5" font-size="12" fill="#3e4f5e">電梯動線</text>
 
-      <rect x="0" y="22" width="12" height="12" rx="3" fill="#e6f3ec" stroke="#26634d" stroke-width="1.2" />
-      <text x="18" y="32.5" font-size="12" fill="#3e4f5e">前田事務處・銷售</text>
+      <rect x="0" y="26" width="12" height="12" rx="3" fill="#e6f3ec" stroke="#26634d" stroke-width="1.2" />
+      <text x="18" y="36.5" font-size="12" fill="#3e4f5e">前田事務處・銷售</text>
 
-      <rect x="0" y="44" width="12" height="12" rx="3" fill="#fdf4dc" stroke="#c88a1e" stroke-width="1.2" />
-      <text x="18" y="54.5" font-size="12" fill="#3e4f5e">Kogane、黃金之詩</text>
+      <rect x="0" y="52" width="12" height="12" rx="3" fill="#fdf4dc" stroke="#c88a1e" stroke-width="1.2" />
+      <text x="18" y="62.5" font-size="12" fill="#3e4f5e">Kogane、黃金之詩</text>
 
-      <rect x="0" y="66" width="12" height="12" rx="3" fill="#eef3f7" stroke="#647d94" stroke-width="1.2" />
-      <text x="18" y="76.5" font-size="12" fill="#3e4f5e">入口大廳與走廊</text>
+      <rect x="0" y="78" width="12" height="12" rx="3" fill="#eef3f7" stroke="#647d94" stroke-width="1.2" />
+      <text x="18" y="88.5" font-size="12" fill="#3e4f5e">入口大廳與走廊</text>
     </g>
   </g>
 
-  <!-- Main Building Footprint: Symmetric 160 | 68 | 160 (total 388) -->
-  <g transform="translate(210, 18)" filter="url(#shellShadow1f)" class="sans">
+  <!-- Main Building Footprint: Portrait 296 x 376, Symmetric 118 | 60 | 118 -->
+  <g transform="translate(272, 22)" filter="url(#shellShadow1f)" class="sans">
     <g clip-path="url(#shellClip1f)">
       <!-- Corridor & Open Lobby Base Fill -->
-      <rect x="0" y="0" width="388" height="274" fill="#eef3f7" />
+      <rect x="0" y="0" width="296" height="376" fill="#eef3f7" />
 
-      <!-- Top-Left: Full-Cell Dyed Elevator (0..160, 0..92) -->
-      <rect x="0" y="0" width="160" height="92" fill="#efd5f5" />
-      <g transform="translate(69, 17)" fill="none" stroke="#7c3f86" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Top-Left: Full-Cell Dyed Elevator (0..118, 0..125) -->
+      <rect x="0" y="0" width="118" height="125" fill="#efd5f5" />
+      <g transform="translate(48, 30)" fill="none" stroke="#7c3f86" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
         <rect x="0" y="0" width="22" height="18" rx="3" fill="#ffffff" fill-opacity="0.72" />
         <path d="M7.5 11.5 L11 7 L14.5 11.5" />
         <line x1="11" y1="0" x2="11" y2="18" stroke-opacity="0.25" />
       </g>
-      <text x="80" y="58" text-anchor="middle" font-size="16" font-weight="700" fill="#5a2962">電梯</text>
-      <text x="80" y="75" text-anchor="middle" font-size="12" fill="#82538a" letter-spacing="1">ELEVATOR</text>
+      <text x="59" y="74" text-anchor="middle" font-size="16" font-weight="700" fill="#5a2962">電梯</text>
+      <text x="59" y="94" text-anchor="middle" font-size="12" fill="#82538a" letter-spacing="0.8">ELEVATOR</text>
 
-      <!-- Bottom-Left: Maeda Office (0..160, 92..274) -->
-      <rect x="0" y="92" width="160" height="182" fill="#eaf5ee" />
-      <text x="80" y="162" text-anchor="middle" font-size="28" font-weight="700" fill="#183d30" class="serif" letter-spacing="4">前田</text>
-      <text x="80" y="191" text-anchor="middle" font-size="17" font-weight="700" fill="#2d5445" class="serif" letter-spacing="3">事務處</text>
-      <g transform="translate(42, 208)">
-        <circle cx="8" cy="6" r="5.5" fill="#2d6418" />
-        <circle cx="23" cy="6" r="5.5" fill="#4aa625" />
-        <circle cx="38" cy="6" r="5.5" fill="#7ed956" />
-        <circle cx="53" cy="6" r="5.5" fill="#99e17b" />
-        <circle cx="68" cy="6" r="5.5" fill="#bfecab" />
+      <!-- Bottom-Left: Maeda Office (0..118, 125..376) -->
+      <rect x="0" y="125" width="118" height="251" fill="#eaf5ee" />
+      <text x="59" y="220" text-anchor="middle" font-size="25" font-weight="700" fill="#183d30" class="serif" letter-spacing="3">前田</text>
+      <text x="59" y="248" text-anchor="middle" font-size="16" font-weight="700" fill="#2d5445" class="serif" letter-spacing="2.5">事務處</text>
+      <g transform="translate(21, 266)">
+        <circle cx="8" cy="6" r="4.8" fill="#2d6418" />
+        <circle cx="23" cy="6" r="4.8" fill="#4aa625" />
+        <circle cx="38" cy="6" r="4.8" fill="#7ed956" />
+        <circle cx="53" cy="6" r="4.8" fill="#99e17b" />
+        <circle cx="68" cy="6" r="4.8" fill="#bfecab" />
       </g>
-      <text x="80" y="240" text-anchor="middle" font-size="12" fill="#4d7363" letter-spacing="1">MAEDA OFFICE</text>
+      <text x="59" y="298" text-anchor="middle" font-size="12" fill="#4d7363" letter-spacing="0.4">MAEDA OFFICE</text>
 
-      <!-- Top-Right Open Lobby: Entrance (228..388, 0..92) -->
-      <rect x="234" y="10" width="144" height="72" rx="10" fill="#ffffff" fill-opacity="0.62" stroke="#c7d5e2" stroke-width="1.2" stroke-dasharray="4 3" />
-      <line x1="272" y1="2" x2="344" y2="2" stroke="#385876" stroke-width="5" stroke-linecap="round" />
-      <path d="M308 14 L308 28 M302 22 L308 29 L314 22" fill="none" stroke="#385876" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-      <text x="308" y="54" text-anchor="middle" font-size="22" font-weight="700" fill="#24394d" class="serif" letter-spacing="4">入口</text>
-      <text x="308" y="73" text-anchor="middle" font-size="12" font-weight="600" fill="#58738c" letter-spacing="1.5">ENTRANCE</text>
+      <!-- Top-Right Open Lobby: Entrance (178..296, 0..125) -->
+      <rect x="184" y="14" width="100" height="97" rx="10" fill="#ffffff" fill-opacity="0.62" stroke="#c7d5e2" stroke-width="1.2" stroke-dasharray="4 3" />
+      <line x1="204" y1="2" x2="270" y2="2" stroke="#385876" stroke-width="5" stroke-linecap="round" />
+      <path d="M237 22 L237 38 M231 32 L237 39 L243 32" fill="none" stroke="#385876" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      <text x="237" y="69" text-anchor="middle" font-size="21" font-weight="700" fill="#24394d" class="serif" letter-spacing="3">入口</text>
+      <text x="237" y="91" text-anchor="middle" font-size="12" font-weight="600" fill="#58738c" letter-spacing="1">ENTRANCE</text>
 
-      <!-- Centered Central Corridor Label (x=194 exact midpoint of 388) -->
-      <text x="194" y="183" text-anchor="middle" font-size="12" fill="#7c91a4" transform="rotate(-90 194 183)" letter-spacing="3">CORRIDOR</text>
+      <!-- Dead-Center Corridor Label (x=148 exact midpoint of 118..178, dominant-baseline=central) -->
+      <text x="148" y="250" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#7c91a4" transform="rotate(-90 148 250)" letter-spacing="3.5">CORRIDOR</text>
 
-      <!-- Middle-Right: Kogane (228..388, 92..183) - Clean Full Fill, No Right Strip -->
-      <rect x="228" y="92" width="160" height="91" fill="#fdf4dc" />
-      <text x="308" y="129" text-anchor="middle" font-size="18" font-weight="700" fill="#5a381e" class="serif">Kogane、</text>
-      <text x="308" y="153" text-anchor="middle" font-size="19" font-weight="700" fill="#5a381e" class="serif" letter-spacing="2">黃金之詩</text>
-      <text x="308" y="172" text-anchor="middle" font-size="12" fill="#9a6b28" letter-spacing="0.8">GOLDEN POEM</text>
+      <!-- Middle-Right: Kogane (178..296, 125..250.5) - Smaller, Airy Typography -->
+      <rect x="178" y="125" width="118" height="125.5" fill="#fdf4dc" />
+      <text x="237" y="174" text-anchor="middle" font-size="13.5" font-weight="700" fill="#5a381e" class="serif">Kogane、</text>
+      <text x="237" y="196" text-anchor="middle" font-size="15" font-weight="700" fill="#5a381e" class="serif" letter-spacing="1.5">黃金之詩</text>
+      <text x="237" y="216" text-anchor="middle" font-size="12" fill="#9a6b28" letter-spacing="0.3">GOLDEN POEM</text>
 
-      <!-- Bottom-Right: Sales Division (228..388, 183..274) - Clean Full Fill, No Right Strip -->
-      <rect x="228" y="183" width="160" height="91" fill="#e6f3ec" />
-      <text x="308" y="227" text-anchor="middle" font-size="21" font-weight="700" fill="#183d30" class="serif" letter-spacing="3">銷售部</text>
-      <text x="308" y="250" text-anchor="middle" font-size="12" fill="#3a6e59" letter-spacing="1">SALES DIVISION</text>
+      <!-- Bottom-Right: Sales Division (178..296, 250.5..376) -->
+      <rect x="178" y="250.5" width="118" height="125.5" fill="#e6f3ec" />
+      <text x="237" y="309" text-anchor="middle" font-size="18" font-weight="700" fill="#183d30" class="serif" letter-spacing="2.5">銷售部</text>
+      <text x="237" y="332" text-anchor="middle" font-size="12" fill="#3a6e59" letter-spacing="0.4">SALES</text>
 
       <!-- Partition Walls with Doorway Gaps -->
       <g stroke="#24394d" stroke-width="2.4" stroke-linecap="round" fill="none">
-        <line x1="0" y1="92" x2="160" y2="92" />
-        <line x1="160" y1="0" x2="160" y2="32" />
-        <line x1="160" y1="60" x2="160" y2="156" />
-        <line x1="160" y1="194" x2="160" y2="274" />
-        <line x1="228" y1="92" x2="388" y2="92" />
-        <line x1="228" y1="92" x2="228" y2="124" />
-        <line x1="228" y1="152" x2="228" y2="215" />
-        <line x1="228" y1="243" x2="228" y2="274" />
-        <line x1="228" y1="183" x2="388" y2="183" />
+        <line x1="0" y1="125" x2="118" y2="125" />
+        <line x1="118" y1="0" x2="118" y2="46" />
+        <line x1="118" y1="78" x2="118" y2="230" />
+        <line x1="118" y1="270" x2="118" y2="376" />
+        <line x1="178" y1="125" x2="296" y2="125" />
+        <line x1="178" y1="125" x2="178" y2="172" />
+        <line x1="178" y1="204" x2="178" y2="297" />
+        <line x1="178" y1="329" x2="178" y2="376" />
+        <line x1="178" y1="250.5" x2="296" y2="250.5" />
       </g>
     </g>
 
     <!-- Outer Structural Wall -->
-    <rect x="0" y="0" width="388" height="274" rx="14" fill="none" stroke="#1f3344" stroke-width="3.5" />
+    <rect x="0" y="0" width="296" height="376" rx="14" fill="none" stroke="#1f3344" stroke-width="3.5" />
   </g>
 </svg>

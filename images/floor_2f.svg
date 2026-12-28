@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 310" role="img" aria-label="Prime Maeda Sakamoto 二樓平面圖">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-label="Prime Maeda Sakamoto 二樓平面圖">
   <defs>
     <pattern id="grid2f" width="20" height="20" patternUnits="userSpaceOnUse">
       <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e8eef3" stroke-width="0.8" />
     </pattern>
     <clipPath id="shellClip2f">
-      <rect x="0" y="0" width="388" height="274" rx="14" />
+      <rect x="0" y="0" width="296" height="376" rx="14" />
     </clipPath>
-    <filter id="shellShadow2f" x="-4%" y="-4%" width="108%" height="112%">
+    <filter id="shellShadow2f" x="-6%" y="-4%" width="112%" height="110%">
       <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#1e3142" flood-opacity="0.10" />
     </filter>
     <style>
@@ -15,98 +15,98 @@
     </style>
   </defs>
 
-  <rect x="0" y="0" width="640" height="310" rx="12" fill="#f8fafc" />
-  <rect x="0" y="0" width="640" height="310" rx="12" fill="url(#grid2f)" />
+  <rect x="0" y="0" width="640" height="420" rx="12" fill="#f8fafc" />
+  <rect x="0" y="0" width="640" height="420" rx="12" fill="url(#grid2f)" />
 
   <!-- Left Architectural Title Column -->
-  <g transform="translate(22, 26)" class="sans">
+  <g transform="translate(36, 36)" class="sans">
     <text x="0" y="14" font-size="12" font-weight="700" fill="#547796" letter-spacing="2">FLOOR PLAN</text>
-    <text x="0" y="66" font-size="52" font-weight="700" fill="#1f3344" class="serif">2F</text>
-    <line x1="0" y1="80" x2="132" y2="80" stroke="#24394d" stroke-width="2" />
-    <text x="0" y="102" font-size="13" font-weight="700" fill="#24394d">Prime Maeda</text>
-    <text x="0" y="120" font-size="13" font-weight="700" fill="#24394d">Sakamoto</text>
-    <text x="0" y="144" font-size="12" fill="#5c6e7e">二樓商鋪招租樓層</text>
+    <text x="0" y="70" font-size="56" font-weight="700" fill="#1f3344" class="serif">2F</text>
+    <line x1="0" y1="86" x2="146" y2="86" stroke="#24394d" stroke-width="2" />
+    <text x="0" y="110" font-size="14" font-weight="700" fill="#24394d">Prime Maeda</text>
+    <text x="0" y="129" font-size="14" font-weight="700" fill="#24394d">Sakamoto</text>
+    <text x="0" y="154" font-size="12" fill="#5c6e7e">二樓商鋪招租樓層</text>
 
     <!-- Legend -->
-    <g transform="translate(0, 192)">
+    <g transform="translate(0, 250)">
       <rect x="0" y="0" width="12" height="12" rx="3" fill="#efd5f5" stroke="#9b5ca4" stroke-width="1.2" />
       <text x="18" y="10.5" font-size="12" fill="#3e4f5e">電梯動線</text>
 
-      <rect x="0" y="24" width="12" height="12" rx="3" fill="#f4f8fb" stroke="#8aa1b5" stroke-width="1.2" stroke-dasharray="2.5 2" />
-      <text x="18" y="34.5" font-size="12" fill="#3e4f5e">招商中（5 席）</text>
+      <rect x="0" y="26" width="12" height="12" rx="3" fill="#f4f8fb" stroke="#8aa1b5" stroke-width="1.2" stroke-dasharray="2.5 2" />
+      <text x="18" y="36.5" font-size="12" fill="#3e4f5e">招商中（5 席）</text>
 
-      <rect x="0" y="48" width="12" height="12" rx="3" fill="#eaeff4" stroke="#647d94" stroke-width="1.2" />
-      <text x="18" y="58.5" font-size="12" fill="#3e4f5e">中央走廊</text>
+      <rect x="0" y="52" width="12" height="12" rx="3" fill="#eaeff4" stroke="#647d94" stroke-width="1.2" />
+      <text x="18" y="62.5" font-size="12" fill="#3e4f5e">中央走廊</text>
     </g>
   </g>
 
-  <!-- Main Building Footprint: Symmetric 160 | 68 | 160 (total 388) -->
-  <g transform="translate(210, 18)" filter="url(#shellShadow2f)" class="sans">
+  <!-- Main Building Footprint: Portrait 296 x 376, Symmetric 118 | 60 | 118 -->
+  <g transform="translate(272, 22)" filter="url(#shellShadow2f)" class="sans">
     <g clip-path="url(#shellClip2f)">
       <!-- Central Corridor Base Fill -->
-      <rect x="0" y="0" width="388" height="274" fill="#eaeff4" />
+      <rect x="0" y="0" width="296" height="376" fill="#eaeff4" />
 
-      <!-- Top-Left: Full-Cell Dyed Elevator (0..160, 0..91.3) -->
-      <rect x="0" y="0" width="160" height="91.3" fill="#efd5f5" />
-      <g transform="translate(69, 17)" fill="none" stroke="#7c3f86" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Top-Left: Full-Cell Dyed Elevator (0..118, 0..125.3) -->
+      <rect x="0" y="0" width="118" height="125.3" fill="#efd5f5" />
+      <g transform="translate(48, 30)" fill="none" stroke="#7c3f86" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
         <rect x="0" y="0" width="22" height="18" rx="3" fill="#ffffff" fill-opacity="0.72" />
         <path d="M7.5 11.5 L11 7 L14.5 11.5" />
         <line x1="11" y1="0" x2="11" y2="18" stroke-opacity="0.25" />
       </g>
-      <text x="80" y="58" text-anchor="middle" font-size="16" font-weight="700" fill="#5a2962">電梯</text>
-      <text x="80" y="75" text-anchor="middle" font-size="12" fill="#82538a" letter-spacing="1">ELEVATOR</text>
+      <text x="59" y="74" text-anchor="middle" font-size="16" font-weight="700" fill="#5a2962">電梯</text>
+      <text x="59" y="94" text-anchor="middle" font-size="12" fill="#82538a" letter-spacing="0.8">ELEVATOR</text>
 
-      <!-- Mid-Left: For Lease (0..160, 91.3..182.6) -->
-      <rect x="0" y="91.3" width="160" height="91.3" fill="#ffffff" />
-      <rect x="12" y="102" width="136" height="70" rx="8" fill="#f4f8fb" stroke="#b6c7d6" stroke-width="1.2" stroke-dasharray="4 3" />
-      <text x="80" y="136" text-anchor="middle" font-size="17" font-weight="700" fill="#3a5268" class="serif" letter-spacing="2">招商中</text>
-      <text x="80" y="156" text-anchor="middle" font-size="12" fill="#73899d" letter-spacing="1">FOR LEASE</text>
+      <!-- Mid-Left: For Lease (0..118, 125.3..250.6) -->
+      <rect x="0" y="125.3" width="118" height="125.3" fill="#ffffff" />
+      <rect x="10" y="136" width="98" height="104" rx="8" fill="#f4f8fb" stroke="#b6c7d6" stroke-width="1.2" stroke-dasharray="4 3" />
+      <text x="59" y="185" text-anchor="middle" font-size="16" font-weight="700" fill="#3a5268" class="serif" letter-spacing="2">招商中</text>
+      <text x="59" y="206" text-anchor="middle" font-size="12" fill="#73899d" letter-spacing="0.6">FOR LEASE</text>
 
-      <!-- Bot-Left: For Lease (0..160, 182.6..274) -->
-      <rect x="0" y="182.6" width="160" height="91.4" fill="#ffffff" />
-      <rect x="12" y="193" width="136" height="70" rx="8" fill="#f4f8fb" stroke="#b6c7d6" stroke-width="1.2" stroke-dasharray="4 3" />
-      <text x="80" y="227" text-anchor="middle" font-size="17" font-weight="700" fill="#3a5268" class="serif" letter-spacing="2">招商中</text>
-      <text x="80" y="247" text-anchor="middle" font-size="12" fill="#73899d" letter-spacing="1">FOR LEASE</text>
+      <!-- Bot-Left: For Lease (0..118, 250.6..376) -->
+      <rect x="0" y="250.6" width="118" height="125.4" fill="#ffffff" />
+      <rect x="10" y="261" width="98" height="104" rx="8" fill="#f4f8fb" stroke="#b6c7d6" stroke-width="1.2" stroke-dasharray="4 3" />
+      <text x="59" y="310" text-anchor="middle" font-size="16" font-weight="700" fill="#3a5268" class="serif" letter-spacing="2">招商中</text>
+      <text x="59" y="331" text-anchor="middle" font-size="12" fill="#73899d" letter-spacing="0.6">FOR LEASE</text>
 
-      <!-- Dead-Center Corridor Label (x=194 exact midpoint of 388) -->
-      <text x="194" y="137" text-anchor="middle" font-size="12" fill="#7c91a4" transform="rotate(-90 194 137)" letter-spacing="4">中央走廊 · CORRIDOR</text>
+      <!-- Dead-Center Corridor Label (x=148, y=188 exact midpoint of 296 x 376) -->
+      <text x="148" y="188" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#7c91a4" transform="rotate(-90 148 188)" letter-spacing="4">中央走廊 · CORRIDOR</text>
 
-      <!-- Top-Right: For Lease (228..388, 0..91.3) -->
-      <rect x="228" y="0" width="160" height="91.3" fill="#ffffff" />
-      <rect x="240" y="11" width="136" height="70" rx="8" fill="#f4f8fb" stroke="#b6c7d6" stroke-width="1.2" stroke-dasharray="4 3" />
-      <text x="308" y="45" text-anchor="middle" font-size="17" font-weight="700" fill="#3a5268" class="serif" letter-spacing="2">招商中</text>
-      <text x="308" y="65" text-anchor="middle" font-size="12" fill="#73899d" letter-spacing="1">FOR LEASE</text>
+      <!-- Top-Right: For Lease (178..296, 0..125.3) -->
+      <rect x="178" y="0" width="118" height="125.3" fill="#ffffff" />
+      <rect x="188" y="11" width="98" height="104" rx="8" fill="#f4f8fb" stroke="#b6c7d6" stroke-width="1.2" stroke-dasharray="4 3" />
+      <text x="237" y="60" text-anchor="middle" font-size="16" font-weight="700" fill="#3a5268" class="serif" letter-spacing="2">招商中</text>
+      <text x="237" y="81" text-anchor="middle" font-size="12" fill="#73899d" letter-spacing="0.6">FOR LEASE</text>
 
-      <!-- Mid-Right: For Lease (228..388, 91.3..182.6) -->
-      <rect x="228" y="91.3" width="160" height="91.3" fill="#ffffff" />
-      <rect x="240" y="102" width="136" height="70" rx="8" fill="#f4f8fb" stroke="#b6c7d6" stroke-width="1.2" stroke-dasharray="4 3" />
-      <text x="308" y="136" text-anchor="middle" font-size="17" font-weight="700" fill="#3a5268" class="serif" letter-spacing="2">招商中</text>
-      <text x="308" y="156" text-anchor="middle" font-size="12" fill="#73899d" letter-spacing="1">FOR LEASE</text>
+      <!-- Mid-Right: For Lease (178..296, 125.3..250.6) -->
+      <rect x="178" y="125.3" width="118" height="125.3" fill="#ffffff" />
+      <rect x="188" y="136" width="98" height="104" rx="8" fill="#f4f8fb" stroke="#b6c7d6" stroke-width="1.2" stroke-dasharray="4 3" />
+      <text x="237" y="185" text-anchor="middle" font-size="16" font-weight="700" fill="#3a5268" class="serif" letter-spacing="2">招商中</text>
+      <text x="237" y="206" text-anchor="middle" font-size="12" fill="#73899d" letter-spacing="0.6">FOR LEASE</text>
 
-      <!-- Bot-Right: For Lease (228..388, 182.6..274) -->
-      <rect x="228" y="182.6" width="160" height="91.4" fill="#ffffff" />
-      <rect x="240" y="193" width="136" height="70" rx="8" fill="#f4f8fb" stroke="#b6c7d6" stroke-width="1.2" stroke-dasharray="4 3" />
-      <text x="308" y="227" text-anchor="middle" font-size="17" font-weight="700" fill="#3a5268" class="serif" letter-spacing="2">招商中</text>
-      <text x="308" y="247" text-anchor="middle" font-size="12" fill="#73899d" letter-spacing="1">FOR LEASE</text>
+      <!-- Bot-Right: For Lease (178..296, 250.6..376) -->
+      <rect x="178" y="250.6" width="118" height="125.4" fill="#ffffff" />
+      <rect x="188" y="261" width="98" height="104" rx="8" fill="#f4f8fb" stroke="#b6c7d6" stroke-width="1.2" stroke-dasharray="4 3" />
+      <text x="237" y="310" text-anchor="middle" font-size="16" font-weight="700" fill="#3a5268" class="serif" letter-spacing="2">招商中</text>
+      <text x="237" y="331" text-anchor="middle" font-size="12" fill="#73899d" letter-spacing="0.6">FOR LEASE</text>
 
       <!-- Partition Walls with Symmetric Doorway Gaps -->
       <g stroke="#24394d" stroke-width="2.4" stroke-linecap="round" fill="none">
-        <line x1="0" y1="91.3" x2="160" y2="91.3" />
-        <line x1="0" y1="182.6" x2="160" y2="182.6" />
-        <line x1="228" y1="91.3" x2="388" y2="91.3" />
-        <line x1="228" y1="182.6" x2="388" y2="182.6" />
-        <line x1="160" y1="0" x2="160" y2="32" />
-        <line x1="160" y1="60" x2="160" y2="123" />
-        <line x1="160" y1="151" x2="160" y2="214" />
-        <line x1="160" y1="242" x2="160" y2="274" />
-        <line x1="228" y1="0" x2="228" y2="32" />
-        <line x1="228" y1="60" x2="228" y2="123" />
-        <line x1="228" y1="151" x2="228" y2="214" />
-        <line x1="228" y1="242" x2="228" y2="274" />
+        <line x1="0" y1="125.3" x2="118" y2="125.3" />
+        <line x1="0" y1="250.6" x2="118" y2="250.6" />
+        <line x1="178" y1="125.3" x2="296" y2="125.3" />
+        <line x1="178" y1="250.6" x2="296" y2="250.6" />
+        <line x1="118" y1="0" x2="118" y2="46" />
+        <line x1="118" y1="78" x2="118" y2="172" />
+        <line x1="118" y1="204" x2="118" y2="297" />
+        <line x1="118" y1="329" x2="118" y2="376" />
+        <line x1="178" y1="0" x2="178" y2="46" />
+        <line x1="178" y1="78" x2="178" y2="172" />
+        <line x1="178" y1="204" x2="178" y2="297" />
+        <line x1="178" y1="329" x2="178" y2="376" />
       </g>
     </g>
 
     <!-- Outer Structural Wall -->
-    <rect x="0" y="0" width="388" height="274" rx="14" fill="none" stroke="#1f3344" stroke-width="3.5" />
+    <rect x="0" y="0" width="296" height="376" rx="14" fill="none" stroke="#1f3344" stroke-width="3.5" />
   </g>
 </svg>
