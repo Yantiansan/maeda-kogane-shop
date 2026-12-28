@@ -178,6 +178,23 @@ window.MUSEUM_COLLECTION = {
       src: "images/museum/f1_photo_3.jpg"
     },
     {
+      title: "夕陽小憩",
+      zone: "攝影展區",
+      artist: "MMeteorM",
+      createdDate: "2026.10.8 攝影",
+      collectionDate: "2026.12.28 館藏",
+      src: "images/museum/f1_sunset_break.jpg"
+    },
+    {
+      title: "静寂の社",
+      zone: "攝影展區",
+      artist: "MMeteorM",
+      createdDate: "2026.10.8 攝影",
+      collectionDate: "2026.12.28 館藏",
+      description: "宮地嶽神社樓門",
+      src: "images/museum/f1_silent_shrine.jpg"
+    },
+    {
       title: "紅衣大炮",
       zone: "手工展區",
       artist: "officer_allen",
