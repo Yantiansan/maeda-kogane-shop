@@ -871,6 +871,7 @@
   }
 
   let activeFloorFilter = "ALL";
+  let expandedFloorKey = null;
 
   function renderDeliveryFloors() {
     const hub = deliveryHubs[0];
@@ -893,15 +894,40 @@
       .map((item, idx) => {
         const t = tagMeta[item.category] || { text: "樓層", cls: "tag-tenant" };
         const hasPlan = Boolean(item.floorPlan && item.floorPlan.src);
+        const isOpen = hasPlan && expandedFloorKey === item.floor;
         return `
-          <div class="floor-row floor-cat-${escapeHtml(item.category)}${hasPlan ? " floor-row-clickable" : ""}"
-               ${hasPlan ? `role="button" tabindex="0" data-floor-idx="${idx}" title="點擊查看 ${escapeHtml(item.floor)} 平面圖"` : ""}>
-            <span class="floor-num">${escapeHtml(item.floor)}</span>
-            <span class="floor-name">${escapeHtml(item.label)}</span>
-            <div class="floor-badges">
-              ${hasPlan ? `<span class="floor-plan-pill">查看平面圖 ↗</span>` : ""}
-              <span class="floor-tag ${t.cls}">${escapeHtml(t.text)}</span>
+          <div class="floor-entry${isOpen ? " is-expanded" : ""}">
+            <div class="floor-row floor-cat-${escapeHtml(item.category)}${hasPlan ? " floor-row-clickable" : ""}${isOpen ? " is-open" : ""}"
+                 ${hasPlan ? `role="button" tabindex="0" aria-expanded="${isOpen}" data-floor-idx="${idx}" title="點擊展開或收合 ${escapeHtml(item.floor)} 平面圖"` : ""}>
+              <span class="floor-num">${escapeHtml(item.floor)}</span>
+              <span class="floor-name">${escapeHtml(item.label)}</span>
+              <div class="floor-badges">
+                ${
+                  hasPlan
+                    ? `<span class="floor-plan-pill">${isOpen ? "收合平面圖 ▴" : "展開平面圖 ▾"}</span>`
+                    : ""
+                }
+                <span class="floor-tag ${t.cls}">${escapeHtml(t.text)}</span>
+              </div>
             </div>
+            ${
+              isOpen
+                ? `
+              <div class="floor-plan-drawer">
+                <div class="floor-plan-drawer-head">
+                  <div>
+                    <strong>${escapeHtml(item.floorPlan.title)}</strong>
+                    <p>${escapeHtml(item.floorPlan.caption)}</p>
+                  </div>
+                  <button type="button" class="floor-plan-zoom-btn" data-zoom-floor-idx="${idx}">放大檢視 ↗</button>
+                </div>
+                <div class="floor-plan-stage" data-zoom-floor-idx="${idx}" title="點擊放大檢視">
+                  <img src="${escapeHtml(item.floorPlan.src)}" alt="${escapeHtml(item.floorPlan.title)}" />
+                </div>
+              </div>
+            `
+                : ""
+            }
           </div>
         `;
       })
@@ -911,16 +937,28 @@
       const idx = Number(row.dataset.floorIdx);
       const item = floors[idx];
       if (!item || !item.floorPlan) return;
-      const openPlan = () =>
-        openLightbox(item.floorPlan.title, item.floorPlan.src, item.floorPlan.caption, {
-          lightStage: true,
-        });
-      row.addEventListener("click", openPlan);
+      const togglePlan = () => {
+        expandedFloorKey = expandedFloorKey === item.floor ? null : item.floor;
+        renderDeliveryFloors();
+      };
+      row.addEventListener("click", togglePlan);
       row.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
-          openPlan();
+          togglePlan();
         }
+      });
+    });
+
+    listEl.querySelectorAll("[data-zoom-floor-idx]").forEach((el) => {
+      const idx = Number(el.dataset.zoomFloorIdx);
+      const item = floors[idx];
+      if (!item || !item.floorPlan) return;
+      el.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openLightbox(item.floorPlan.title, item.floorPlan.src, item.floorPlan.caption, {
+          lightStage: true,
+        });
       });
     });
   }

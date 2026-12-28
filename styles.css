@@ -1503,9 +1503,95 @@ svg text {
   transition: background 0.16s ease, color 0.16s ease;
 }
 
-.floor-row-clickable:hover .floor-plan-pill {
+.floor-row-clickable:hover .floor-plan-pill,
+.floor-row.is-open .floor-plan-pill {
   background: var(--delivery-main);
   color: var(--white);
+}
+
+.floor-entry {
+  display: flex;
+  flex-direction: column;
+}
+
+.floor-row.is-open {
+  border-color: var(--delivery-main);
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.floor-plan-drawer {
+  border: 1.5px solid var(--delivery-main);
+  border-top: none;
+  border-radius: 0 0 16px 16px;
+  background: #f8fafc;
+  padding: 16px 18px 18px;
+  animation: floorDrawerIn 0.2s ease;
+}
+
+@keyframes floorDrawerIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.floor-plan-drawer-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.floor-plan-drawer-head strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 16px;
+  color: var(--delivery-deep);
+}
+
+.floor-plan-drawer-head p {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  color: var(--delivery-mid);
+}
+
+.floor-plan-zoom-btn {
+  border: 1.5px solid #c2d4e4;
+  background: var(--white);
+  color: var(--delivery-main);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.floor-plan-zoom-btn:hover {
+  background: var(--delivery-main);
+  border-color: var(--delivery-main);
+  color: var(--white);
+}
+
+.floor-plan-stage {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #d7e2ec;
+  background: #ffffff;
+  cursor: zoom-in;
+}
+
+.floor-plan-stage img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .floor-cat-delivery {
