@@ -226,8 +226,9 @@ window.MUSEUM_COLLECTION = {
       title: "炮擊前的準備",
       zone: "素描",
       artist: "Robert•Landrito",
-      createdDate: "",
+      createdDate: "2026.12.28 繪製",
       collectionDate: "2026.12.28 館藏",
+      description: "這他媽葡萄彈？",
       src: "images/museum/f2_prep_before_shelling.jpg"
     },
     {
