@@ -241,6 +241,14 @@ window.MUSEUM_COLLECTION = {
       src: "images/museum/f2_untitled_01.jpg"
     },
     {
+      title: "來抗疫的醫師",
+      zone: "素描",
+      artist: "Robert•Landrito",
+      createdDate: "",
+      collectionDate: "2026.12.29 館藏",
+      src: "images/museum/f2_plague_doctor.jpg"
+    },
+    {
       title: "牢大我想你了",
       zone: "黑板畫",
       artist: "officer_allen",
