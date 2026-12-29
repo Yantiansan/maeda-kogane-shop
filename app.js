@@ -192,8 +192,10 @@
 
     document.getElementById("salesCountBadge").textContent = `${salesStore.productCount} 項`;
     document.getElementById("koganeCountBadge").textContent = `${koganeStore.productCount} 項`;
-    document.getElementById("heroSalesMeta").textContent = `Prime Maeda Sakamoto・格魯卡聖誕村（${salesStore.productCount} 項商品）`;
-    document.getElementById("heroKoganeMeta").textContent = `黃金町本舖・小舖・臨時舖（${koganeStore.productCount} 項商品）`;
+    const heroSalesEl = document.getElementById("heroSalesMeta");
+    if (heroSalesEl) heroSalesEl.textContent = `Prime Maeda Sakamoto・格魯卡聖誕村（${salesStore.productCount} 項商品）`;
+    const heroKoganeEl = document.getElementById("heroKoganeMeta");
+    if (heroKoganeEl) heroKoganeEl.textContent = `黃金町本舖・小舖・臨時舖（${koganeStore.productCount} 項商品）`;
   }
 
   function renderAnnouncementTicker() {
@@ -553,6 +555,20 @@
       "aria-label": "各商品銷售額橫向長條圖",
     });
 
+    // 先繪製所有背景列，再繪製軸線與格線，確保 0 VD 基準線全程單一均勻色不被半透明列切斷
+    items.forEach((_, idx) => {
+      svg.appendChild(
+        createSvgEl("rect", {
+          x: 0,
+          y: pad.top + idx * rowH + 2,
+          width: width,
+          height: rowH - 4,
+          rx: 4,
+          fill: "rgba(232, 244, 238, 0.55)",
+        })
+      );
+    });
+
     const ticks = 5;
     for (let i = 0; i <= ticks; i++) {
       const val = Math.round((maxVal / ticks) * i);
@@ -564,8 +580,8 @@
           y1: pad.top,
           x2: x,
           y2: pad.top + plotH,
-          stroke: i === 0 ? "#8dbba5" : "#e3efe8",
-          "stroke-width": i === 0 ? 2 : 1,
+          stroke: i === 0 ? "#8dbba5" : "#dce8e1",
+          "stroke-width": i === 0 ? 1.8 : 1,
           "stroke-dasharray": i === 0 ? "none" : "4 4",
         })
       );
@@ -589,17 +605,6 @@
       const yBar = yCenter - barH / 2;
       const barW = Math.max(8, (p.revenue / maxVal) * plotW);
       const scopeShare = ((p.revenue / scopeTotal) * 100).toFixed(1);
-
-      svg.appendChild(
-        createSvgEl("rect", {
-          x: 0,
-          y: pad.top + idx * rowH + 2,
-          width: width,
-          height: rowH - 4,
-          rx: 10,
-          fill: "rgba(232, 244, 238, 0.55)",
-        })
-      );
 
       svg.appendChild(createSvgEl("circle", { cx: 14, cy: yCenter, r: 5, fill: st.fill }));
 

@@ -1,0 +1,1529 @@
+/* ==========================================================================
+   前田事務處 — 日系美學試改版 (Japanese Editorial Edition)
+   靈感對標：虎屋 TORAYA · POLA 美術館 · 中川政七商店 · SANKOU!
+   核心原則：和紙靜謐底色 · 留白（間）· 1px 罫線 · 0px 銳角無陰影 · 明朝呼吸感
+   ========================================================================== */
+
+:root {
+  --jp-paper: #faf9f6;
+  --jp-surface: #ffffff;
+  --jp-ink: #1e2220;
+  --jp-ink-soft: #59605d;
+  --jp-ink-faint: #8b918e;
+  --jp-rule: rgba(30, 34, 32, 0.12);
+  --jp-rule-strong: rgba(30, 34, 32, 0.24);
+
+  /* 低飽和日系和色系統（松葉綠・生成金・霧石藍・白磁灰） */
+  --jp-forest: #1b362c;
+  --jp-forest-soft: #2b5444;
+  --jp-forest-wash: #f4f7f5;
+
+  --jp-kinari: #f7f4ec;
+  --jp-ochre: #9c7432;
+  --jp-espresso: #33261a;
+
+  --jp-slate: #2f485e;
+  --jp-slate-wash: #f5f7f9;
+
+  --jp-gallery: #f8f8f6;
+  --jp-nav-h: 68px;
+  --jp-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.jp-editorial {
+  background: var(--jp-paper);
+  color: var(--jp-ink);
+  line-height: 1.85;
+  letter-spacing: 0.02em;
+  padding-top: var(--jp-nav-h);
+}
+
+.jp-editorial .band-inner {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding-left: clamp(20px, 4vw, 48px);
+  padding-right: clamp(20px, 4vw, 48px);
+}
+
+/* 沉靜捲動進場 */
+.jp-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.75s var(--jp-ease), transform 0.75s var(--jp-ease);
+}
+
+.jp-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.jp-editorial .page-view.active {
+  animation: jpPageFade 0.45s var(--jp-ease);
+}
+
+@keyframes jpPageFade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   1. 頂部日系極簡固定導覽列（徹底消除浮動圓章遮擋）
+   ========================================================================== */
+.jp-editorial .stamp-nav.jp-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--jp-nav-h);
+  z-index: 1000;
+  display: block;
+  pointer-events: auto;
+  background: rgba(250, 249, 246, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--jp-rule);
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.jp-editorial .stamp-nav.jp-header.is-scrolled {
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom-color: rgba(30, 34, 32, 0.16);
+}
+
+.jp-header-inner {
+  max-width: 1320px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 clamp(18px, 3.6vw, 44px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.jp-header-left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+}
+
+.jp-brand-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--jp-ink);
+  transition: opacity 0.25s ease;
+}
+
+.jp-brand-home:hover {
+  opacity: 0.72;
+}
+
+.jp-nav-logo {
+  height: 30px;
+  width: auto;
+  display: block;
+}
+
+.jp-brand-divider {
+  width: 1px;
+  height: 18px;
+  background: var(--jp-rule-strong);
+}
+
+.jp-brand-en-only {
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  color: var(--jp-ink-faint);
+}
+
+.jp-editorial .home-back-pill.jp-back-crumb {
+  padding: 5px 12px;
+  border-radius: 0;
+  background: transparent;
+  border: 1px solid var(--jp-rule-strong);
+  box-shadow: none;
+  backdrop-filter: none;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--jp-ink-soft);
+  gap: 6px;
+}
+
+.jp-editorial .home-back-pill.jp-back-crumb:hover {
+  transform: none;
+  background: var(--jp-ink);
+  border-color: var(--jp-ink);
+  color: #ffffff;
+}
+
+.jp-editorial .nav-stamps.jp-nav-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.6vw, 36px);
+}
+
+/* 覆寫原本大圓章為優雅文字細線導覽 */
+.jp-editorial .nav-stamps.jp-nav-links .nav-stamp {
+  width: auto;
+  height: var(--jp-nav-h);
+  border-radius: 0;
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  padding: 0 2px;
+  position: relative;
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  color: var(--jp-ink-soft) !important;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.jp-editorial .nav-stamps.jp-nav-links .nav-stamp::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.35s var(--jp-ease);
+}
+
+.jp-editorial .nav-stamps.jp-nav-links .nav-stamp:hover {
+  transform: none;
+  color: var(--jp-ink) !important;
+}
+
+.jp-editorial .nav-stamps.jp-nav-links .nav-stamp:hover::after,
+.jp-editorial .nav-stamps.jp-nav-links .nav-stamp.is-active::after {
+  transform: scaleX(1);
+}
+
+.jp-editorial .nav-stamps.jp-nav-links .nav-stamp.is-active {
+  color: var(--jp-ink) !important;
+  font-weight: 700;
+}
+
+.jp-editorial .nav-stamps.jp-nav-links .stamp-delivery.is-active::after {
+  background: var(--jp-slate);
+}
+.jp-editorial .nav-stamps.jp-nav-links .stamp-green.is-active::after {
+  background: var(--jp-forest);
+}
+.jp-editorial .nav-stamps.jp-nav-links .stamp-gold.is-active::after {
+  background: var(--jp-ochre);
+}
+.jp-editorial .nav-stamps.jp-nav-links .stamp-museum.is-active::after {
+  background: var(--jp-ink);
+}
+
+.jp-nav-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.dot-station { background: #385876; }
+.dot-sales { background: #26634d; }
+.dot-kogane { background: #c9912b; }
+.dot-museum { background: #9aa2a7; }
+
+.jp-editorial .nav-stamps.jp-nav-links .stamp-label {
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.jp-nav-en {
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  color: var(--jp-ink-faint);
+  font-weight: 400;
+}
+
+/* ==========================================================================
+   2. 首頁日系建築雜誌式 Split Hero（留白「間」＋無框攝影＋直排點綴）
+   ========================================================================== */
+.jp-home-hero {
+  background: var(--jp-paper);
+  border-bottom: 1px solid var(--jp-rule);
+}
+
+.jp-hero-grid {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: clamp(28px, 4.5vw, 60px) clamp(20px, 4vw, 48px) clamp(36px, 5vw, 64px);
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.18fr);
+  gap: clamp(28px, 4.5vw, 64px);
+  align-items: stretch;
+}
+
+.jp-hero-editorial {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 6px 0;
+}
+
+.jp-hero-meta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--jp-rule);
+}
+
+.jp-kicker-label {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: var(--jp-ink-faint);
+  text-transform: uppercase;
+}
+
+.jp-editorial .museum-corp-tag.jp-date-chip {
+  background: transparent;
+  color: var(--jp-ink-soft);
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  font-size: 11.5px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+}
+
+.jp-hero-title-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 24px;
+  align-items: start;
+  margin-top: clamp(28px, 4vw, 52px);
+}
+
+.jp-editorial .signboard-brand-row.jp-lockup {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.jp-editorial .museum-title.jp-display-title {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.jp-editorial .museum-title.jp-display-title .museum-title-main {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 3.2vw, 44px);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.15;
+  color: var(--jp-ink);
+  white-space: nowrap;
+}
+
+.jp-editorial .museum-title.jp-display-title .museum-title-en {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--jp-ink-faint);
+}
+
+.jp-editorial .brand-lockup-divider {
+  width: 1px;
+  height: 44px;
+  background: var(--jp-rule-strong);
+  flex-shrink: 0;
+}
+
+.jp-editorial .maeda-hero-logo {
+  height: 44px;
+  width: auto;
+  flex-shrink: 0;
+}
+
+.jp-editorial .museum-lead.jp-hero-lead {
+  margin: 0 0 36px;
+  font-size: 14.5px;
+  line-height: 2;
+  color: var(--jp-ink-soft);
+  max-width: 44ch;
+  text-align: justify;
+}
+
+.jp-hero-cta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.jp-line-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 26px;
+  border: 1px solid var(--jp-ink);
+  border-radius: 0;
+  background: transparent;
+  color: var(--jp-ink);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  transition: background 0.35s var(--jp-ease), color 0.35s var(--jp-ease);
+}
+
+.jp-line-btn:hover {
+  background: var(--jp-ink);
+  color: #ffffff;
+}
+
+.jp-line-btn .jp-arrow {
+  transition: transform 0.35s var(--jp-ease);
+}
+
+.jp-line-btn:hover .jp-arrow {
+  transform: translateY(3px);
+}
+
+.jp-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  color: var(--jp-ink-soft);
+  text-decoration: none;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--jp-rule-strong);
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.jp-text-link:hover {
+  color: var(--jp-ink);
+  border-bottom-color: var(--jp-ink);
+}
+
+/* 日系局部直排（縦書き）點綴 */
+.jp-vertical-epigraph {
+  margin: 4px 0 0;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  letter-spacing: 0.32em;
+  line-height: 1.8;
+  color: var(--jp-ink-faint);
+  padding-left: 16px;
+  border-left: 1px solid var(--jp-rule);
+  user-select: none;
+}
+
+/* 右側總部大樓無框 0px 攝影 */
+.jp-hero-visual {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.jp-hero-photo-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10.6;
+  overflow: hidden;
+  border-radius: 0;
+  background: #e9e7e2;
+}
+
+.jp-hero-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.03);
+  animation: jpHeroSettle 2.4s var(--jp-ease) forwards;
+}
+
+@keyframes jpHeroSettle {
+  from { transform: scale(1.06); }
+  to { transform: scale(1); }
+}
+
+.jp-photo-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--jp-ink-faint);
+  padding-top: 2px;
+}
+
+/* 靜謐日系 NEWS 公告列 */
+.jp-editorial .ticker-bar.jp-news-bar {
+  position: static;
+  background: var(--jp-surface);
+  border-top: 1px solid var(--jp-rule);
+  border-bottom: none;
+  padding: 0;
+  backdrop-filter: none;
+}
+
+.jp-news-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 48px);
+  display: flex;
+  align-items: center;
+  height: 48px;
+  gap: 20px;
+}
+
+.jp-editorial .ticker-label.jp-news-label {
+  background: transparent;
+  color: var(--jp-ink);
+  border-radius: 0;
+  padding: 0 18px 0 0;
+  border-right: 1px solid var(--jp-rule-strong);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  flex-shrink: 0;
+}
+
+.jp-editorial .ticker-track {
+  animation-duration: 56s;
+}
+
+.jp-editorial .ticker-item {
+  color: var(--jp-ink-soft);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+
+.jp-editorial .ticker-tag {
+  background: transparent;
+  color: var(--jp-forest);
+  border: 1px solid rgba(27, 54, 44, 0.28);
+  border-radius: 0;
+  padding: 1px 7px;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+.jp-editorial .ticker-date {
+  color: var(--jp-ink-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.jp-editorial .ticker-sep {
+  color: var(--jp-rule-strong);
+  font-size: 9px;
+}
+
+/* ==========================================================================
+   3. 首頁 01 / 四大部門策展目錄（POLA / 中川政七式 1px 罫線無框格）
+   ========================================================================== */
+.jp-dept-directory {
+  background: var(--jp-paper);
+  padding: clamp(56px, 7vw, 96px) 0;
+}
+
+.jp-section-index-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 28px;
+  margin-bottom: 36px;
+  border-bottom: 1px solid var(--jp-rule);
+  flex-wrap: wrap;
+}
+
+.jp-index-left {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+}
+
+.jp-index-num {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 3.6vw, 44px);
+  font-weight: 400;
+  line-height: 1;
+  color: rgba(30, 34, 32, 0.22);
+  font-variant-numeric: tabular-nums;
+}
+
+.jp-index-num-light {
+  color: rgba(255, 255, 255, 0.28);
+}
+
+.jp-section-title {
+  margin: 6px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(24px, 2.5vw, 32px);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--jp-ink);
+}
+
+.jp-section-note {
+  margin: 0;
+  font-size: 13px;
+  color: var(--jp-ink-soft);
+  letter-spacing: 0.04em;
+}
+
+.jp-editorial .dept-strip.jp-dept-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--jp-rule-strong);
+  border-bottom: 1px solid var(--jp-rule);
+  margin: 0;
+}
+
+.jp-editorial .dept-strip.jp-dept-grid .dept-card {
+  border-radius: 0;
+  background: transparent;
+  backdrop-filter: none;
+  border: none;
+  border-right: 1px solid var(--jp-rule);
+  box-shadow: none;
+  padding: 28px 26px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: relative;
+  transition: background 0.35s var(--jp-ease);
+}
+
+.jp-editorial .dept-strip.jp-dept-grid .dept-card:last-child {
+  border-right: none;
+}
+
+.jp-editorial .dept-strip.jp-dept-grid .dept-card::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--jp-ink);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s var(--jp-ease);
+}
+
+.jp-editorial .dept-strip.jp-dept-grid .dept-card-delivery::before { background: var(--jp-slate); }
+.jp-editorial .dept-strip.jp-dept-grid .dept-card-green::before { background: var(--jp-forest); }
+.jp-editorial .dept-strip.jp-dept-grid .dept-card-gold::before { background: var(--jp-ochre); }
+.jp-editorial .dept-strip.jp-dept-grid .dept-card-white::before { background: var(--jp-ink); }
+
+.jp-editorial .dept-strip.jp-dept-grid .dept-card:hover {
+  transform: none;
+  background: #ffffff;
+  box-shadow: none;
+}
+
+.jp-editorial .dept-strip.jp-dept-grid .dept-card:hover::before {
+  transform: scaleX(1);
+}
+
+.jp-dept-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.jp-editorial .dept-strip.jp-dept-grid .dept-code {
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  color: var(--jp-ink-faint);
+  font-weight: 500;
+}
+
+.jp-dept-swatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.swatch-station { background: #385876; }
+.swatch-sales { background: #26634d; }
+.swatch-kogane { background: #c9912b; }
+.swatch-museum { background: #b5bcc0; }
+
+.jp-editorial .dept-strip.jp-dept-grid .dept-card strong {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--jp-ink);
+  margin-top: 6px;
+}
+
+.jp-dept-summary {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.85;
+  color: var(--jp-ink-soft);
+  flex: 1;
+}
+
+.jp-editorial .dept-strip.jp-dept-grid .dept-card small {
+  font-size: 11px;
+  color: var(--jp-ink-faint);
+  letter-spacing: 0.05em;
+  padding-top: 10px;
+  border-top: 1px solid var(--jp-rule);
+}
+
+.jp-editorial .dept-strip.jp-dept-grid .dept-enter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--jp-ink);
+  margin-top: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--jp-rule);
+}
+
+.jp-editorial .dept-strip.jp-dept-grid .dept-card .jp-arrow {
+  transition: transform 0.35s var(--jp-ease);
+}
+
+.jp-editorial .dept-strip.jp-dept-grid .dept-card:hover .jp-arrow {
+  transform: translateX(5px);
+}
+
+/* ==========================================================================
+   4. 首頁 02 / 集團財務報告（去波浪線・松葉深墨綠年報雜誌風）
+   ========================================================================== */
+.jp-editorial .band-analytics {
+  background: var(--jp-forest);
+  padding: clamp(64px, 7.5vw, 108px) 0;
+  color: #f4f6f5;
+}
+
+.jp-report-head {
+  padding-bottom: 32px;
+  margin-bottom: 44px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.jp-editorial .band-analytics .section-heading h2 {
+  font-family: var(--font-display);
+  letter-spacing: 0.12em;
+  font-size: clamp(26px, 2.8vw, 36px);
+}
+
+.jp-editorial .band-analytics .analytics-total-badge.jp-kpi-panel {
+  border-radius: 0;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: none;
+  padding: 18px 28px;
+  text-align: right;
+}
+
+.jp-editorial .band-analytics .analytics-total-badge strong {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3vw, 38px);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+.jp-editorial .analytics-card {
+  border-radius: 0;
+  background: var(--jp-paper);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: none;
+}
+
+.jp-editorial .store-row-card {
+  border-radius: 0;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: none;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.jp-editorial .store-row-card:hover {
+  transform: none;
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.36);
+}
+
+.jp-editorial .store-pill {
+  border-radius: 0;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+
+.jp-editorial .store-pill.green {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.jp-editorial .store-row-val {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 財報篩選器：去外框改為舒展日系底線分頁 */
+.jp-editorial .bar-card-top .controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.jp-editorial .segmented {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid var(--jp-rule) !important;
+  border-radius: 0 !important;
+  padding: 0 4px !important;
+  gap: 22px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.jp-editorial .seg-btn {
+  border-radius: 0 !important;
+  border: none !important;
+  border-bottom: 2px solid transparent !important;
+  background: transparent !important;
+  color: var(--jp-ink-soft);
+  padding: 10px 8px;
+  font-size: 13.5px;
+  letter-spacing: 0.1em;
+  margin-bottom: -1px;
+  box-shadow: none !important;
+  white-space: nowrap;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.jp-editorial .seg-btn:hover {
+  color: var(--jp-ink);
+}
+
+.jp-editorial .seg-btn.active {
+  color: var(--jp-forest);
+  font-weight: 700;
+  border-bottom-color: var(--jp-forest) !important;
+}
+
+.jp-editorial .sort-btn {
+  border-radius: 0;
+  border: 1px solid var(--jp-rule-strong);
+  background: transparent;
+  color: var(--jp-ink-soft);
+  font-size: 12.5px;
+  letter-spacing: 0.06em;
+  padding: 9px 16px;
+}
+
+.jp-editorial .sort-btn:hover {
+  border-color: var(--jp-ink);
+  color: var(--jp-ink);
+  background: transparent;
+}
+
+/* ==========================================================================
+   5. 子頁共通語彙（去大圓角・去重陰影・1px 罫線・統一大留白）
+   ========================================================================== */
+.jp-editorial .subpage-band {
+  padding-top: clamp(40px, 5vw, 68px);
+  padding-bottom: clamp(64px, 7vw, 96px);
+}
+
+.jp-editorial .subpage-breadcrumb {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--jp-ink-faint);
+  margin-bottom: 28px;
+}
+
+.jp-editorial .breadcrumb-home {
+  color: var(--jp-ink-soft);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  padding-bottom: 2px;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.jp-editorial .breadcrumb-home:hover {
+  color: var(--jp-ink);
+  border-bottom-color: var(--jp-ink);
+}
+
+.jp-subpage-header {
+  padding-bottom: 32px;
+  margin-bottom: 44px !important;
+  border-bottom: 1px solid var(--jp-rule);
+}
+
+.jp-editorial .section-heading h2 {
+  font-family: var(--font-display);
+  letter-spacing: 0.12em;
+}
+
+.jp-editorial .dept-stat-pill,
+.jp-editorial .museum-coords-badge,
+.jp-editorial .delivery-hub-badge {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  border: 1px solid var(--jp-rule-strong) !important;
+  padding: 12px 20px !important;
+}
+
+.jp-editorial .dept-stat-pill strong,
+.jp-editorial .museum-coords-badge strong,
+.jp-editorial .delivery-hub-badge strong {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.jp-sub-divider-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-bottom: 16px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--jp-rule);
+}
+
+.jp-sub-divider-head h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 22px;
+  letter-spacing: 0.12em;
+  color: var(--jp-ink);
+}
+
+/* 頁面底部切換按鈕（日系細線框） */
+.jp-editorial .subpage-bottom-nav {
+  margin-top: 64px;
+  padding-top: 28px;
+  border-top: 1px solid var(--jp-rule);
+}
+
+.jp-editorial .subpage-return-btn,
+.jp-editorial .subpage-next-btn {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  padding: 12px 24px;
+  border: 1px solid var(--jp-rule-strong) !important;
+  background: transparent !important;
+  color: var(--jp-ink) !important;
+  transition: background 0.3s var(--jp-ease), color 0.3s var(--jp-ease), border-color 0.3s ease;
+}
+
+.jp-editorial .subpage-return-btn:hover,
+.jp-editorial .subpage-next-btn:hover {
+  transform: none !important;
+  background: var(--jp-ink) !important;
+  border-color: var(--jp-ink) !important;
+  color: #ffffff !important;
+}
+
+/* ==========================================================================
+   6. 銷售部 & 黃金之詩（對標虎屋 TORAYA：生成色畫布＋0px 靜物畫廊）
+   ========================================================================== */
+.jp-editorial .band-sales {
+  background: var(--jp-forest-wash);
+}
+
+.jp-editorial .band-kogane {
+  background: var(--jp-kinari);
+}
+
+/* 黃金之詩 Hero：去厚白方盒，改為滿幅麥田攝影＋柔和暗角＋直排詩題 */
+.jp-editorial .kogane-hero.jp-kogane-hero {
+  min-height: 460px;
+  display: flex;
+  align-items: flex-end;
+  position: relative;
+}
+
+.jp-editorial .kogane-hero.jp-kogane-hero .kogane-hero-scrim {
+  background: linear-gradient(
+    90deg,
+    rgba(28, 20, 12, 0.78) 0%,
+    rgba(28, 20, 12, 0.44) 55%,
+    rgba(28, 20, 12, 0.18) 100%
+  );
+}
+
+.jp-editorial .kogane-hero.jp-kogane-hero .kogane-hero-inner {
+  width: 100%;
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 56px clamp(20px, 4vw, 48px) 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 32px;
+}
+
+.jp-editorial .kogane-signboard.jp-kogane-overlay {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  max-width: 600px;
+  color: #ffffff;
+}
+
+.jp-editorial .jp-kogane-overlay .breadcrumb-home,
+.jp-editorial .jp-kogane-overlay .subpage-breadcrumb {
+  color: rgba(255, 250, 240, 0.72);
+}
+
+.jp-editorial .jp-kogane-overlay .kogane-kicker {
+  color: #e8c77b;
+}
+
+.jp-editorial .jp-kogane-overlay .kogane-hero-title {
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: clamp(32px, 3.8vw, 48px);
+  letter-spacing: 0.14em;
+  margin: 8px 0 14px;
+}
+
+.jp-editorial .jp-kogane-overlay .kogane-hero-desc {
+  color: rgba(255, 250, 240, 0.86);
+  line-height: 1.9;
+}
+
+.jp-editorial .jp-kogane-overlay .pill-kogane {
+  margin-top: 22px;
+  border-color: rgba(255, 250, 240, 0.42) !important;
+  color: #ffffff !important;
+}
+
+.jp-editorial .jp-kogane-overlay .pill-kogane span,
+.jp-editorial .jp-kogane-overlay .pill-kogane strong {
+  color: #ffffff !important;
+}
+
+.jp-kogane-vertical {
+  margin: 0;
+  writing-mode: vertical-rl;
+  font-family: var(--font-display);
+  font-size: 16px;
+  letter-spacing: 0.36em;
+  color: rgba(255, 250, 240, 0.82);
+  padding-left: 14px;
+  border-left: 1px solid rgba(255, 250, 240, 0.34);
+  user-select: none;
+}
+
+/* 商品卡：虎屋式 0px 直角攝影＋1px 細線結構 */
+.jp-editorial .catalog-grid {
+  gap: 32px;
+}
+
+.jp-editorial .product-card {
+  border-radius: 0;
+  background: var(--jp-surface);
+  border: 1px solid var(--jp-rule);
+  box-shadow: none;
+  transition: border-color 0.35s ease;
+}
+
+.jp-editorial .product-card:hover {
+  transform: none;
+  box-shadow: none;
+  border-color: var(--jp-rule-strong);
+}
+
+.jp-editorial .product-media {
+  border-radius: 0;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+}
+
+.jp-editorial .product-media img {
+  transition: transform 0.75s var(--jp-ease);
+}
+
+.jp-editorial .product-card:hover .product-media img {
+  transform: scale(1.04);
+}
+
+.jp-editorial .card-spec-chip {
+  border-radius: 0;
+  background: rgba(26, 24, 21, 0.76);
+  backdrop-filter: blur(6px);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  padding: 5px 10px;
+}
+
+.jp-editorial .product-body {
+  padding: 24px 26px 26px;
+}
+
+.jp-editorial .product-card-title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  letter-spacing: 0.08em;
+}
+
+.jp-editorial .product-desc {
+  line-height: 1.9;
+  color: var(--jp-ink-soft);
+}
+
+.jp-editorial .branch-chip,
+.jp-editorial .branch-prod-tag {
+  border-radius: 0;
+  font-size: 11.5px;
+  letter-spacing: 0.05em;
+  background: transparent;
+  border: 1px solid var(--jp-rule-strong);
+  color: var(--jp-ink-soft);
+}
+
+.jp-editorial .branch-chip.branch-promo,
+.jp-editorial .branch-prod-tag.promo {
+  border-color: var(--jp-ochre);
+  color: var(--jp-espresso);
+  background: rgba(156, 116, 50, 0.08);
+}
+
+.jp-editorial .product-footer {
+  border-top: 1px solid var(--jp-rule);
+  padding-top: 16px;
+}
+
+.jp-editorial .product-rev-val {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 門市據點卡 */
+.jp-editorial .branch-info-card {
+  border-radius: 0;
+  background: var(--jp-surface);
+  border: 1px solid var(--jp-rule);
+  box-shadow: none;
+}
+
+.jp-editorial .branch-coords-pill {
+  border-radius: 0;
+  border: 1px solid var(--jp-rule);
+  background: var(--jp-paper);
+  font-variant-numeric: tabular-nums;
+}
+
+.jp-editorial .copy-tp-btn {
+  border-radius: 0;
+  background: transparent;
+  border: 1px solid var(--jp-ink);
+  color: var(--jp-ink);
+  font-size: 12.5px;
+  letter-spacing: 0.08em;
+  box-shadow: none;
+  transition: background 0.3s var(--jp-ease), color 0.3s var(--jp-ease);
+}
+
+.jp-editorial .copy-tp-btn:hover {
+  transform: none;
+  background: var(--jp-ink);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   7. 寺坂美術館（對標 POLA 美術館：純白畫廊・0px 作品框・1px 罫線）
+   ========================================================================== */
+.jp-editorial .band-museum {
+  background: var(--jp-gallery);
+}
+
+.jp-editorial .museum-showcase-card.jp-museum-feature {
+  border-radius: 0;
+  background: var(--jp-surface);
+  border: 1px solid var(--jp-rule);
+  box-shadow: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+  overflow: hidden;
+  margin-bottom: 56px;
+}
+
+.jp-editorial .jp-museum-feature .museum-showcase-media {
+  border-radius: 0;
+  min-height: 360px;
+}
+
+.jp-editorial .jp-museum-feature .museum-showcase-media img {
+  transition: transform 0.8s var(--jp-ease);
+}
+
+.jp-editorial .jp-museum-feature .museum-showcase-media:hover img {
+  transform: scale(1.03);
+}
+
+.jp-editorial .museum-zoom-hint {
+  border-radius: 0;
+  background: rgba(24, 26, 25, 0.76);
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+}
+
+.jp-editorial .jp-museum-feature .museum-showcase-body {
+  padding: clamp(28px, 3.6vw, 44px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+}
+
+.jp-editorial .jp-museum-feature .museum-showcase-body h3 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  letter-spacing: 0.1em;
+  margin: 10px 0 18px;
+}
+
+.jp-editorial .jp-museum-feature .museum-showcase-body p {
+  line-height: 2;
+  color: var(--jp-ink-soft);
+}
+
+.jp-museum-vertical-note {
+  margin: 24px 0 0;
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 0.28em;
+  color: var(--jp-ink-faint);
+  padding-top: 16px;
+  border-top: 1px solid var(--jp-rule);
+}
+
+/* 前田廳三層樓卡片：POLA 式 1px 罫線格 */
+.jp-editorial .museum-info-grid {
+  gap: 0;
+  border-top: 1px solid var(--jp-rule-strong);
+  border-bottom: 1px solid var(--jp-rule);
+  margin-bottom: 64px;
+}
+
+.jp-editorial .museum-info-card {
+  border-radius: 0;
+  background: transparent;
+  border: none;
+  border-right: 1px solid var(--jp-rule);
+  box-shadow: none;
+  padding: 30px 28px;
+  transition: background 0.35s var(--jp-ease);
+}
+
+.jp-editorial .museum-info-card:last-child {
+  border-right: none;
+}
+
+.jp-editorial .museum-info-card:hover {
+  transform: none;
+  background: var(--jp-surface);
+  box-shadow: none;
+}
+
+.jp-editorial .museum-info-card h4 {
+  font-family: var(--font-display);
+  letter-spacing: 0.08em;
+}
+
+.jp-editorial .museum-floor-cta {
+  color: var(--jp-ink);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+/* 藝廊展品卡：純白畫廊牆面＋0px 直角作品＋極簡名牌 */
+.jp-editorial .museum-art-grid {
+  gap: 36px;
+}
+
+.jp-editorial .museum-art-card {
+  border-radius: 0;
+  background: var(--jp-surface);
+  border: 1px solid var(--jp-rule);
+  box-shadow: none;
+  transition: border-color 0.35s ease;
+}
+
+.jp-editorial .museum-art-card:hover {
+  transform: none;
+  box-shadow: none;
+  border-color: var(--jp-rule-strong);
+}
+
+.jp-editorial .museum-art-frame {
+  border-radius: 0;
+  background: #f3f3f1;
+  padding: 18px;
+}
+
+.jp-editorial .museum-art-frame img {
+  border-radius: 0;
+  transition: transform 0.7s var(--jp-ease);
+}
+
+.jp-editorial .museum-art-card:hover .museum-art-frame img {
+  transform: scale(1.025);
+}
+
+.jp-editorial .museum-art-placard {
+  padding: 20px 22px 24px;
+  border-top: 1px solid var(--jp-rule);
+}
+
+.jp-editorial .museum-art-zone {
+  border-radius: 0;
+  background: transparent;
+  border: 1px solid var(--jp-rule-strong);
+  color: var(--jp-ink-soft);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+}
+
+.jp-editorial .museum-art-title {
+  font-family: var(--font-display);
+  letter-spacing: 0.1em;
+}
+
+/* 美術館樓層工具列與館史時間軸 */
+.jp-editorial .museum-back-overview-btn,
+.jp-editorial .floor-switch-btn,
+.jp-editorial .museum-zone-pill,
+.jp-editorial .museum-jump-btn,
+.jp-editorial .museum-thanks-chip,
+.jp-editorial .museum-collection-count {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.jp-editorial .museum-timeline-card,
+.jp-editorial .museum-history-media {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  border-color: var(--jp-rule) !important;
+}
+
+/* ==========================================================================
+   8. 驛站（東京建築設施 Floor Guide：極簡石板藍灰 1px 罫線樓層表）
+   ========================================================================== */
+.jp-editorial .band-delivery {
+  background: var(--jp-slate-wash);
+}
+
+.jp-editorial .delivery-card {
+  border-radius: 0;
+  background: var(--jp-surface);
+  border: 1px solid var(--jp-rule);
+  box-shadow: none;
+}
+
+.jp-editorial .delivery-filter-group {
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
+  gap: 6px;
+}
+
+.jp-editorial .delivery-filter-btn {
+  border-radius: 0;
+  border: 1px solid var(--jp-rule-strong);
+  background: transparent;
+  color: var(--jp-ink-soft);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+}
+
+.jp-editorial .delivery-filter-btn.active {
+  background: var(--jp-slate);
+  border-color: var(--jp-slate);
+  color: #ffffff;
+}
+
+.jp-editorial .floor-list {
+  gap: 0;
+  border-top: 1px solid var(--jp-rule-strong);
+}
+
+.jp-editorial .floor-entry {
+  border-radius: 0;
+  border: none;
+  border-bottom: 1px solid var(--jp-rule);
+  background: transparent;
+  box-shadow: none;
+}
+
+.jp-editorial .floor-row {
+  border-radius: 0;
+  background: transparent !important;
+  border: none !important;
+  padding: 15px 12px;
+  transition: background 0.25s ease;
+}
+
+.jp-editorial .floor-row:hover {
+  background: var(--jp-slate-wash) !important;
+}
+
+.jp-editorial .floor-num {
+  border-radius: 0;
+  background: transparent !important;
+  border: none !important;
+  color: var(--jp-slate) !important;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  min-width: 48px;
+  text-align: left;
+  padding: 0;
+}
+
+.jp-editorial .floor-tag,
+.jp-editorial .floor-plan-pill {
+  border-radius: 0;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.jp-editorial .delivery-stat-box,
+.jp-editorial .delivery-poster-frame,
+.jp-editorial .floor-plan-drawer,
+.jp-editorial .floor-plan-stage,
+.jp-editorial .floor-plan-zoom-btn {
+  border-radius: 0 !important;
+}
+
+/* ==========================================================================
+   9. 頁尾 & 燈箱
+   ========================================================================== */
+.jp-editorial .site-footer.jp-footer {
+  background: #141917;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.jp-editorial .site-footer.jp-footer h3 {
+  font-family: var(--font-display);
+  letter-spacing: 0.14em;
+}
+
+.jp-editorial .lightbox-panel {
+  border-radius: 0;
+}
+
+/* ==========================================================================
+   10. 響應式微調
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .jp-hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .jp-editorial .dept-strip.jp-dept-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .jp-editorial .dept-strip.jp-dept-grid .dept-card:nth-child(2n) {
+    border-right: none;
+  }
+
+  .jp-editorial .dept-strip.jp-dept-grid .dept-card:nth-child(n + 3) {
+    border-top: 1px solid var(--jp-rule);
+  }
+
+  .jp-editorial .museum-showcase-card.jp-museum-feature {
+    grid-template-columns: 1fr;
+  }
+
+  .jp-editorial .museum-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .jp-editorial .museum-info-card {
+    border-right: none;
+    border-bottom: 1px solid var(--jp-rule);
+  }
+
+  .jp-editorial .museum-info-card:last-child {
+    border-bottom: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .jp-nav-en,
+  .jp-brand-divider,
+  .jp-brand-en-only,
+  .jp-vertical-epigraph,
+  .jp-kogane-vertical {
+    display: none;
+  }
+
+  .jp-editorial .nav-stamps.jp-nav-links {
+    gap: 14px;
+  }
+
+  .jp-editorial .dept-strip.jp-dept-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .jp-editorial .dept-strip.jp-dept-grid .dept-card {
+    border-right: none;
+    border-bottom: 1px solid var(--jp-rule);
+  }
+}

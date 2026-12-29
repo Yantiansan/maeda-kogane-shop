@@ -7,168 +7,204 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=20261228222749" />
+  <link rel="stylesheet" href="styles.css?v=20261229162955" />
+  <link rel="stylesheet" href="jp_editorial.css?v=20261229162955" />
 </head>
-<body data-active-page="home">
-  <!-- 固定導覽列：子頁左側顯示回首頁按鈕，右側為放大版四大部門圓形印章 -->
-  <nav class="stamp-nav" aria-label="主導覽">
-    <a href="#home" class="home-back-pill" id="navHomeBtn" data-page-link="home" hidden>
-      <span aria-hidden="true">←</span>
-      <span>回到首頁</span>
-    </a>
+<body data-active-page="home" class="jp-editorial">
+  <!-- 日系極簡固定頂部導覽列（零遮擋・細線條・對標虎屋與中川政七商店） -->
+  <nav class="stamp-nav jp-header" aria-label="主導覽">
+    <div class="jp-header-inner">
+      <div class="jp-header-left">
+        <a href="#home" class="jp-brand-home" data-page-link="home" aria-label="前田事務處首頁">
+          <img src="images/maeda_logo.png?v=2" alt="前田事務處" class="jp-nav-logo" />
+          <span class="jp-brand-divider" aria-hidden="true"></span>
+          <span class="jp-brand-en-only">MAEDA OFFICE</span>
+        </a>
+        <a href="#home" class="home-back-pill jp-back-crumb" id="navHomeBtn" data-page-link="home" hidden>
+          <span aria-hidden="true">←</span>
+          <span>返回首頁</span>
+        </a>
+      </div>
 
-    <div class="nav-stamps">
-      <!-- 1. 驛站（包裹 Icon） -->
-      <a href="#station" class="nav-stamp stamp-delivery" data-page-link="station">
-        <svg class="stamp-icon" viewBox="0 0 40 40" aria-hidden="true">
-          <path d="M20 7.5L31.5 13.5v13L20 32.5L8.5 26.5v-13L20 7.5z" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" />
-          <path d="M8.5 13.5L20 19.5l11.5-6M20 19.5v13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" />
-          <path d="M14.2 10.5L25.7 16.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
-        </svg>
-        <span class="stamp-label">驛站</span>
-      </a>
+      <div class="nav-stamps jp-nav-links">
+        <!-- 1. 驛站 -->
+        <a href="#station" class="nav-stamp stamp-delivery" data-page-link="station">
+          <span class="jp-nav-dot dot-station" aria-hidden="true"></span>
+          <span class="stamp-label">驛站</span>
+          <span class="jp-nav-en">POST</span>
+        </a>
 
-      <!-- 2. 銷售部 -->
-      <a href="#sales" class="nav-stamp stamp-green" data-page-link="sales">
-        <svg class="stamp-icon" viewBox="0 0 40 40" aria-hidden="true">
-          <rect x="8" y="13" width="24" height="19" rx="4" fill="none" stroke="currentColor" stroke-width="2.5" />
-          <path d="M14.5 13v-2.5a5.5 5.5 0 0 1 11 0V13" fill="none" stroke="currentColor" stroke-width="2.5" />
-          <path d="M14 21h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
-        </svg>
-        <span class="stamp-label">銷售部</span>
-      </a>
+        <!-- 2. 銷售部 -->
+        <a href="#sales" class="nav-stamp stamp-green" data-page-link="sales">
+          <span class="jp-nav-dot dot-sales" aria-hidden="true"></span>
+          <span class="stamp-label">銷售部</span>
+          <span class="jp-nav-en">SALES</span>
+        </a>
 
-      <!-- 3. 黃金之詩（稻米 / 稻穗 Icon） -->
-      <a href="#kogane" class="nav-stamp stamp-gold" data-page-link="kogane">
-        <svg class="stamp-icon" viewBox="0 0 40 40" aria-hidden="true">
-          <!-- 稻穗主莖 -->
-          <path d="M19 34 C19.5 25 20.5 16 23 7" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" />
-          <!-- 頂端稻粒 -->
-          <ellipse cx="23.5" cy="7.5" rx="2.1" ry="3.8" transform="rotate(14 23.5 7.5)" fill="currentColor" />
-          <!-- 左側稻粒 -->
-          <ellipse cx="17.2" cy="12.5" rx="2.1" ry="3.8" transform="rotate(-34 17.2 12.5)" fill="currentColor" />
-          <ellipse cx="16.2" cy="19" rx="2.2" ry="4" transform="rotate(-36 16.2 19)" fill="currentColor" />
-          <ellipse cx="15.5" cy="25.5" rx="2.2" ry="4" transform="rotate(-38 15.5 25.5)" fill="currentColor" />
-          <!-- 右側稻粒 -->
-          <ellipse cx="25.8" cy="14" rx="2.1" ry="3.8" transform="rotate(44 25.8 14)" fill="currentColor" />
-          <ellipse cx="24.8" cy="20.5" rx="2.2" ry="4" transform="rotate(42 24.8 20.5)" fill="currentColor" />
-          <ellipse cx="23.8" cy="27" rx="2.2" ry="4" transform="rotate(40 23.8 27)" fill="currentColor" />
-        </svg>
-        <span class="stamp-label">黃金之詩</span>
-      </a>
+        <!-- 3. 黃金之詩 -->
+        <a href="#kogane" class="nav-stamp stamp-gold" data-page-link="kogane">
+          <span class="jp-nav-dot dot-kogane" aria-hidden="true"></span>
+          <span class="stamp-label">黃金之詩</span>
+          <span class="jp-nav-en">KOGANE</span>
+        </a>
 
-      <!-- 4. 寺坂美術館 -->
-      <a href="#museum" class="nav-stamp stamp-museum" data-page-link="museum">
-        <svg class="stamp-icon" viewBox="0 0 40 40" aria-hidden="true">
-          <path d="M7 16.5L20 8.5l13 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" />
-          <path d="M11.5 17.5v11.5M20 17.5v11.5M28.5 17.5v11.5M7.5 30h25" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
-        </svg>
-        <span class="stamp-label stamp-label-sm">寺坂美術館</span>
-      </a>
+        <!-- 4. 寺坂美術館 -->
+        <a href="#museum" class="nav-stamp stamp-museum" data-page-link="museum">
+          <span class="jp-nav-dot dot-museum" aria-hidden="true"></span>
+          <span class="stamp-label">寺坂美術館</span>
+          <span class="jp-nav-en">MUSEUM</span>
+        </a>
+      </div>
     </div>
   </nav>
 
   <!-- =========================================================
-       頁面 0：首頁（寺坂美術館招牌主視覺 ＋ 前田事務處財報）
+       頁面 0：首頁（日系建築雜誌式 Split Hero ＋ 罫線部門目錄 ＋ 集團年報）
        ========================================================= -->
   <div id="page-home" class="page-view active">
-    <header class="museum-hero">
-      <div class="museum-backdrop">
-        <img src="images/maeda_office_tower.jpg" alt="前田事務處總部大樓實景" />
-        <div class="museum-scrim"></div>
-      </div>
-
-      <div class="museum-hero-inner">
-        <!-- 第一個方格：前田事務處主招牌與三大部門入口 -->
-        <div class="museum-signboard signboard-right">
-          <div class="museum-kicker-row">
-            <span class="museum-corp-tag" id="dateRangeBadge">財報區間：載入中…</span>
+    <header class="jp-home-hero">
+      <div class="jp-hero-grid">
+        <!-- 左欄：和紙留白・源樣明朝主標・局部直排點綴 -->
+        <div class="jp-hero-editorial">
+          <div class="jp-hero-meta-bar">
+            <span class="jp-kicker-label">SAKAMOTO · MAEDA OFFICE</span>
+            <span class="museum-corp-tag jp-date-chip" id="dateRangeBadge">財報區間：載入中…</span>
           </div>
 
-          <div class="signboard-brand-row">
-            <h1 class="museum-title">
-              <span class="museum-title-main">前田事務處</span>
-              <span class="museum-title-en">Maeda Office</span>
-            </h1>
-            <span class="brand-lockup-divider" aria-hidden="true"></span>
-            <img
-              src="images/maeda_logo.png?v=2"
-              alt="前田事務處官方標誌"
-              class="maeda-hero-logo"
-            />
-          </div>
+          <div class="jp-hero-title-wrap">
+            <div class="jp-hero-title-col">
+              <div class="signboard-brand-row jp-lockup">
+                <h1 class="museum-title jp-display-title">
+                  <span class="museum-title-main">前田事務處</span>
+                  <span class="museum-title-en">Maeda Office</span>
+                </h1>
+                <span class="brand-lockup-divider" aria-hidden="true"></span>
+                <img
+                  src="images/maeda_logo.png?v=2"
+                  alt="前田事務處官方標誌"
+                  class="maeda-hero-logo"
+                />
+              </div>
 
-          <p class="museum-lead">
-            前田事務處官方入口網站，統整旗下驛站、銷售部、Kogane、黃金之詩與寺坂美術館四大部門。下方呈現集團最新財務報告，點擊按鈕或右上角圓章即可進入各部門專屬頁面。
-          </p>
+              <p class="museum-lead jp-hero-lead">
+                坐落於坂本市核心的前田事務處官方網站，匯聚旗下驛站、銷售部、Kogane、黃金之詩與寺坂美術館四大部門。於靜謐秩序中串聯建築、日常器物、手作風味與藝術館藏。
+              </p>
 
-          <!-- 按順序：驛站、銷售部、黃金之詩、寺坂美術館 -->
-          <div class="museum-actions">
-            <a href="#station" class="btn-museum-delivery" data-page-link="station">驛站</a>
-            <a href="#sales" class="btn-museum-primary" data-page-link="sales">前田事務處 銷售部</a>
-            <a href="#kogane" class="btn-museum-outline" data-page-link="kogane">Kogane、黃金之詩</a>
-            <a href="#museum" class="btn-museum-ghost" data-page-link="museum">寺坂美術館</a>
+              <div class="jp-hero-cta-row">
+                <a href="#finance-report" class="jp-line-btn">
+                  <span>瀏覽集團財務報告</span>
+                  <span class="jp-arrow" aria-hidden="true">↓</span>
+                </a>
+                <a href="#museum" class="jp-text-link" data-page-link="museum">
+                  <span>參觀寺坂美術館</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- 日系局部直排（縦書き）點綴 -->
+            <p class="jp-vertical-epigraph" aria-hidden="true">
+              四つの拠点、ひとつの街を紡ぐ。
+            </p>
           </div>
         </div>
 
-        <!-- 四大部門入口卡片（驛站 → 銷售部 → 黃金之詩 → 寺坂美術館） -->
-        <div class="dept-strip" aria-label="前田事務處四大部門">
-          <a href="#station" class="dept-card dept-card-delivery" data-page-link="station">
-            <span class="dept-code">DEPT. 01</span>
-            <strong>驛站</strong>
-            <small>Prime Maeda Sakamoto・XZ (-3939, 3700)</small>
-            <span class="dept-enter">進入驛站頁面 →</span>
-          </a>
-          <a href="#sales" class="dept-card dept-card-green" data-page-link="sales">
-            <span class="dept-code">DEPT. 02</span>
-            <strong>前田事務處 銷售部</strong>
-            <small id="heroSalesMeta">Prime Maeda Sakamoto・格魯卡聖誕村</small>
-            <span class="dept-enter">進入部門頁面 →</span>
-          </a>
-          <a href="#kogane" class="dept-card dept-card-gold" data-page-link="kogane">
-            <span class="dept-code">DEPT. 03</span>
-            <strong>Kogane、黃金之詩</strong>
-            <small id="heroKoganeMeta">黃金町本舖・小舖・臨時舖</small>
-            <span class="dept-enter">進入部門頁面 →</span>
-          </a>
-          <a href="#museum" class="dept-card dept-card-white" data-page-link="museum">
-            <span class="dept-code">DEPT. 04</span>
-            <strong>寺坂美術館</strong>
-            <small>Terasaka Art Museum・XZ (-3781, 3631)</small>
-            <span class="dept-enter">進入美術館頁面 →</span>
-          </a>
+        <!-- 右欄：無框滿幅 0px 直角總部大樓實景攝影 -->
+        <div class="jp-hero-visual">
+          <div class="jp-hero-photo-frame">
+            <img src="images/maeda_office_tower.jpg" alt="前田事務處總部大樓實景" />
+          </div>
+          <div class="jp-photo-caption">
+            <span>FIG. 01</span>
+            <span>Prime Maeda Sakamoto — 總部大樓實景</span>
+          </div>
         </div>
       </div>
 
-      <!-- 首頁底部單排無限滾動公告列 -->
-      <div id="announcements" class="ticker-bar" aria-label="官方滾動公告">
-        <div class="ticker-label">公告</div>
-        <div class="ticker-viewport">
-          <div class="ticker-track" id="announcementTicker"></div>
+      <!-- 靜謐日系公告列（1px 上下罫線・緩慢滾動） -->
+      <div id="announcements" class="ticker-bar jp-news-bar" aria-label="官方滾動公告">
+        <div class="jp-news-inner">
+          <div class="ticker-label jp-news-label">NEWS</div>
+          <div class="ticker-viewport">
+            <div class="ticker-track" id="announcementTicker"></div>
+          </div>
         </div>
       </div>
     </header>
 
-    <!-- 過渡分隔線：首頁主視覺 -> 前田事務處財報 -->
-    <div class="wave-divider wave-to-analytics" aria-hidden="true">
-      <svg viewBox="0 0 1440 68" preserveAspectRatio="none">
-        <path d="M0,36 C260,0 520,74 780,32 C1040,-6 1260,72 1440,30 L1440,68 L0,68 Z" />
-      </svg>
-    </div>
-
-    <!-- 前田事務處 集團財報區塊 -->
-    <section id="finance-report" class="band band-analytics">
+    <!-- 01 / 四大部門策展目錄（POLA / 中川政七式 1px 罫線無框格） -->
+    <section class="jp-dept-directory jp-reveal" aria-label="前田事務處四大部門">
       <div class="band-inner">
-        <div class="section-heading light section-heading-row">
-          <div>
-            <span class="section-kicker analytics-kicker">MAEDA OFFICE · FINANCIAL REPORT</span>
-            <h2>前田事務處 財務報告</h2>
-            <p>集團兩大商業部門累計銷售額（VD）圓餅圖與各商品營收表現</p>
+        <div class="jp-section-index-head">
+          <div class="jp-index-left">
+            <span class="jp-index-num">01</span>
+            <div>
+              <span class="jp-kicker-label">DEPARTMENTS · FOUR DIVISIONS</span>
+              <h2 class="jp-section-title">前田事務處 四大部門</h2>
+            </div>
           </div>
-          <div class="analytics-total-badge">
+        </div>
+
+        <div class="dept-strip jp-dept-grid">
+          <a href="#station" class="dept-card dept-card-delivery" data-page-link="station">
+            <div class="jp-dept-top">
+              <span class="dept-code">01 / POST</span>
+              <span class="jp-dept-swatch swatch-station" aria-hidden="true"></span>
+            </div>
+            <strong>驛站</strong>
+            <p class="jp-dept-summary">跨縣市收送貨處與 Prime Maeda Sakamoto 1F–12F 建築樓層導覽。</p>
+            <span class="dept-enter"><span>進入驛站</span><span class="jp-arrow">→</span></span>
+          </a>
+
+          <a href="#sales" class="dept-card dept-card-green" data-page-link="sales">
+            <div class="jp-dept-top">
+              <span class="dept-code">02 / SALES</span>
+              <span class="jp-dept-swatch swatch-sales" aria-hidden="true"></span>
+            </div>
+            <strong>前田銷售部</strong>
+            <p class="jp-dept-summary">直營原創旗幟、建築資材與實木儲物器具之獨立門市供應。</p>
+            <span class="dept-enter"><span>進入銷售部</span><span class="jp-arrow">→</span></span>
+          </a>
+
+          <a href="#kogane" class="dept-card dept-card-gold" data-page-link="kogane">
+            <div class="jp-dept-top">
+              <span class="dept-code">03 / KOGANE</span>
+              <span class="jp-dept-swatch swatch-kogane" aria-hidden="true"></span>
+            </div>
+            <strong>Kogane、黃金之詩</strong>
+            <p class="jp-dept-summary">黃金町熟成麵包、附魔典藏、特調乃瀧顏料與向陽植栽選物。</p>
+            <span class="dept-enter"><span>進入黃金之詩</span><span class="jp-arrow">→</span></span>
+          </a>
+
+          <a href="#museum" class="dept-card dept-card-white" data-page-link="museum">
+            <div class="jp-dept-top">
+              <span class="dept-code">04 / ART MUSEUM</span>
+              <span class="jp-dept-swatch swatch-museum" aria-hidden="true"></span>
+            </div>
+            <strong>寺坂美術館</strong>
+            <p class="jp-dept-summary">光影與純白交織的螺旋展廳，典藏攝影、素描、黑板畫與館史。</p>
+            <span class="dept-enter"><span>進入美術館</span><span class="jp-arrow">→</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 / 前田事務處 集團財報區塊（去波浪線・松葉墨綠年報雜誌化） -->
+    <section id="finance-report" class="band band-analytics jp-reveal">
+      <div class="band-inner">
+        <div class="section-heading light section-heading-row jp-report-head">
+          <div class="jp-index-left">
+            <span class="jp-index-num jp-index-num-light">02</span>
+            <div>
+              <span class="section-kicker analytics-kicker">MAEDA OFFICE · FINANCIAL REPORT</span>
+              <h2>前田事務處 財務報告</h2>
+              <p>集團兩大商業部門累計銷售額（VD）結構與各商品營收紀錄</p>
+            </div>
+          </div>
+          <div class="analytics-total-badge jp-kpi-panel">
             <span>集團累計總銷售額</span>
             <strong id="kpiTotalRev">0.00 VD</strong>
             <small id="updatedAtBadge">更新：—</small>
@@ -185,7 +221,7 @@
           <div class="company-info-col">
             <h3 class="editorial-subhead">部門營收佔比結構</h3>
             <p class="editorial-copy">
-              呈現<strong>前田事務處 銷售部</strong>與<strong>Kogane、黃金之詩</strong>各自的累計銷售額（VD）與佔比。點擊下方部門卡片可直接進入該部門專屬商品頁。
+              呈現<strong>前田事務處 銷售部</strong>與<strong>Kogane、黃金之詩</strong>各自的累計銷售額（VD）與佔比。點選下方部門項目可直接進入該部門專屬商品頁。
             </p>
             <div class="store-breakdown" id="storeBreakdown"></div>
           </div>
@@ -217,21 +253,21 @@
   </div>
 
   <!-- =========================================================
-       頁面 1：前田事務處 銷售部（獨立頁面，森林綠／淡綠色系）
+       頁面 1：前田事務處 銷售部（白茶灰綠・職人選物畫冊感）
        ========================================================= -->
   <div id="page-sales" class="page-view" hidden>
     <section class="band band-sales subpage-band">
       <div class="band-inner">
         <div class="subpage-breadcrumb">
-          <a href="#home" class="breadcrumb-home" data-page-link="home">← 回到首頁（前田事務處財報）</a>
+          <a href="#home" class="breadcrumb-home" data-page-link="home">前田事務處</a>
           <span class="breadcrumb-sep">/</span>
-          <span>前田事務處 銷售部</span>
+          <span>銷售部</span>
         </div>
 
-        <div class="section-heading sales-head section-heading-row">
+        <div class="section-heading sales-head section-heading-row jp-subpage-header">
           <div>
-            <span class="section-kicker sales-kicker">DEPARTMENT 02 · MAEDA SALES DIVISION</span>
-            <h2>前田事務處 銷售部</h2>
+            <span class="section-kicker sales-kicker">DEPARTMENT 02 · MAEDA SALES</span>
+            <h2>前田銷售部</h2>
             <p>直營原創旗幟與實用儲物資材｜獨立門市據點與單品售價一覽</p>
           </div>
           <div class="dept-stat-pill pill-sales">
@@ -243,7 +279,7 @@
         <!-- 銷售部商品圖鑑 -->
         <div class="catalog-grid" id="salesCatalog"></div>
 
-        <!-- 銷售部獨立門市資訊（前田坂本 / 格魯卡聖誕村） -->
+        <!-- 銷售部獨立門市資訊 -->
         <div class="branch-section sales-branch-section">
           <div class="branch-section-head">
             <div>
@@ -256,7 +292,7 @@
         </div>
 
         <div class="subpage-bottom-nav">
-          <a href="#home" class="subpage-return-btn return-sales" data-page-link="home">← 回到前田事務處首頁</a>
+          <a href="#home" class="subpage-return-btn return-sales" data-page-link="home">← 返回前田事務處首頁</a>
           <a href="#kogane" class="subpage-next-btn" data-page-link="kogane">前往 Kogane、黃金之詩 →</a>
         </div>
       </div>
@@ -264,18 +300,18 @@
   </div>
 
   <!-- =========================================================
-       頁面 2：Kogane、黃金之詩（獨立頁面，經典黃棕色系＋主視覺招牌）
+       頁面 2：Kogane、黃金之詩（對標虎屋 TORAYA：生成色畫布＋無框攝影＋靜物畫廊）
        ========================================================= -->
   <div id="page-kogane" class="page-view" hidden>
-    <header class="kogane-hero">
+    <header class="kogane-hero jp-kogane-hero">
       <div class="kogane-hero-bg">
         <img src="images/kogane_hero.jpg" alt="Kogane、黃金之詩 黃金町麥田與木橋實景" />
         <div class="kogane-hero-scrim"></div>
       </div>
       <div class="kogane-hero-inner">
-        <div class="kogane-signboard">
+        <div class="kogane-signboard jp-kogane-overlay">
           <div class="subpage-breadcrumb kogane-hero-crumb">
-            <a href="#home" class="breadcrumb-home breadcrumb-kogane" data-page-link="home">← 回到首頁（前田事務處財報）</a>
+            <a href="#home" class="breadcrumb-home breadcrumb-kogane" data-page-link="home">前田事務處</a>
             <span class="breadcrumb-sep">/</span>
             <span>Kogane、黃金之詩</span>
           </div>
@@ -287,15 +323,21 @@
             <strong id="koganeCountBadge">5 項</strong>
           </div>
         </div>
+        <p class="jp-kogane-vertical" aria-hidden="true">黄金町・熟成の詩</p>
       </div>
     </header>
 
     <section class="band band-kogane kogane-body-band">
       <div class="band-inner">
+        <div class="jp-sub-divider-head">
+          <span class="section-kicker kogane-kicker">COLLECTION · LINEUP</span>
+          <h3>常設販售品項</h3>
+        </div>
+
         <!-- 黃金之詩商品圖鑑 -->
         <div class="catalog-grid" id="koganeCatalog"></div>
 
-        <!-- 黃金之詩販售據點（照舊保留三間店） -->
+        <!-- 黃金之詩販售據點 -->
         <div class="branch-section kogane-branch-section">
           <div class="branch-section-head">
             <div>
@@ -308,7 +350,7 @@
         </div>
 
         <div class="subpage-bottom-nav">
-          <a href="#home" class="subpage-return-btn return-kogane" data-page-link="home">← 回到前田事務處首頁</a>
+          <a href="#home" class="subpage-return-btn return-kogane" data-page-link="home">← 返回前田事務處首頁</a>
           <a href="#museum" class="subpage-next-btn next-kogane" data-page-link="museum">前往 寺坂美術館 →</a>
         </div>
       </div>
@@ -316,18 +358,18 @@
   </div>
 
   <!-- =========================================================
-       頁面 3：寺坂美術館（獨立頁面，純白・低飽和極簡美術館色系）
+       頁面 3：寺坂美術館（對標 POLA 美術館：純白霧灰・0px 直角原圖・1px 罫線）
        ========================================================= -->
   <div id="page-museum" class="page-view" hidden>
     <section class="band band-museum subpage-band">
       <div class="band-inner">
         <div class="subpage-breadcrumb">
-          <a href="#home" class="breadcrumb-home breadcrumb-museum" data-page-link="home">← 回到首頁（前田事務處財報）</a>
+          <a href="#home" class="breadcrumb-home breadcrumb-museum" data-page-link="home">前田事務處</a>
           <span class="breadcrumb-sep">/</span>
           <span>寺坂美術館</span>
         </div>
 
-        <div class="section-heading museum-page-head section-heading-row">
+        <div class="section-heading museum-page-head section-heading-row jp-subpage-header">
           <div>
             <span class="section-kicker museum-kicker">DEPARTMENT 04 · TERASAKA ART MUSEUM</span>
             <div class="museum-brand-row">
@@ -344,48 +386,55 @@
             </div>
           </div>
           <div class="museum-coords-badge">
-            <span class="museum-coords-label">館址座標</span>
+            <span class="museum-coords-label">館址座標 · LOCATION</span>
             <strong id="museumCoordsVal">XZ (-3781, 3631)</strong>
           </div>
         </div>
 
-        <!-- 美術館原始總覽畫面（建築介紹＋三層樓入口） -->
+        <!-- 美術館總覽畫面 -->
         <div id="museumOverview">
-          <div class="museum-showcase-card">
+          <div class="museum-showcase-card jp-museum-feature">
             <div class="museum-showcase-media" id="museumHeroZoom" title="點擊放大檢視美術館大廳">
               <img src="images/terasaka_museum.jpg" alt="寺坂美術館純白螺旋穹頂與常設畫廊大廳" />
-              <span class="museum-zoom-hint">點擊放大欣賞空間實景</span>
+              <span class="museum-zoom-hint">放大欣賞空間實景 ↗</span>
             </div>
             <div class="museum-showcase-body">
+              <span class="jp-kicker-label">ARCHITECTURE · ATRIUM</span>
               <h3>光影與純白交織的螺旋展廳</h3>
               <p>
-                寺坂美術館（Terasaka Art Museum）為前田事務處旗下之獨立藝文部門。展館以低飽和度純白與淺灰石材打造挑高螺旋穹頂，自然天光透過幾何天窗灑落各層迴廊，點擊下方樓層卡片即可進入各樓層展區欣賞館藏。
+                寺坂美術館（Terasaka Art Museum）為前田事務處旗下之獨立藝文部門。展館以低飽和度純白與淺灰石材打造挑高螺旋穹頂，自然天光透過幾何天窗灑落各層迴廊，點擊下方樓層即可步入展區欣賞館藏。
               </p>
+              <p class="jp-museum-vertical-note" aria-hidden="true">光と白の螺旋空間</p>
             </div>
+          </div>
+
+          <div class="jp-sub-divider-head jp-museum-list-head">
+            <span class="section-kicker museum-kicker">EXHIBITION FLOORS · MAEDA HALL</span>
+            <h3>前田廳 樓層導覽</h3>
           </div>
 
           <div class="museum-info-grid">
             <button type="button" class="museum-info-card museum-floor-trigger" data-museum-floor="1">
-              <span class="museum-card-label">MAEDA HALL · 1F · PHOTOGRAPHY &amp; CRAFT GALLERY</span>
+              <span class="museum-card-label">1F · PHOTOGRAPHY &amp; CRAFT</span>
               <h4>前田廳 一樓｜攝影展區・手工展區</h4>
-              <p>前田廳一樓常設主展廳，匯集精選攝影作品與手作工藝創作，在純白柔和光線下近距離欣賞細節質感。</p>
-              <span class="museum-floor-cta" id="floor1TriggerCta">點擊瀏覽一樓館藏（6 件） →</span>
+              <p>常設主展廳，匯集精選攝影作品與手作工藝創作，在純白柔和光線下近距離欣賞細節質感。</p>
+              <span class="museum-floor-cta" id="floor1TriggerCta">瀏覽一樓館藏（6 件） →</span>
             </button>
             <button type="button" class="museum-info-card museum-floor-trigger" data-museum-floor="2">
-              <span class="museum-card-label">MAEDA HALL · 2F · SKETCH, CHALKBOARD &amp; DESIGN</span>
+              <span class="museum-card-label">2F · SKETCH, CHALKBOARD &amp; DESIGN</span>
               <h4>前田廳 二樓｜素描・黑板畫・設計類</h4>
-              <p>沿著環形迴廊向上延伸的前田廳二樓展區，細分為素描、黑板畫與設計類三大展區，呈現多元手繪與視覺創作。</p>
-              <span class="museum-floor-cta" id="floor2TriggerCta">點擊瀏覽二樓館藏（8 件） →</span>
+              <p>沿環形迴廊延伸的二樓展區，細分為素描、黑板畫與設計類三大主題，呈現多元手繪與視覺創作。</p>
+              <span class="museum-floor-cta" id="floor2TriggerCta">瀏覽二樓館藏（8 件） →</span>
             </button>
             <button type="button" class="museum-info-card museum-floor-trigger" data-museum-floor="3">
-              <span class="museum-card-label">MAEDA HALL · 3F · PERMANENT EXHIBITION</span>
+              <span class="museum-card-label">3F · PERMANENT EXHIBITION</span>
               <h4>前田廳 三樓｜常設展：寺坂美術館館史</h4>
-              <p>常駐展出《寺坂美術館館史》，透過選址圖、結構試作、古根漢建築靈感與館徽紀實，完整回顧本館誕生歷程。</p>
-              <span class="museum-floor-cta" id="floor3TriggerCta">點擊前往下方館史常設展 ↓</span>
+              <p>常駐展出《寺坂美術館館史》，透過選址圖、結構試作、建築靈感與館徽紀實，完整回顧誕生歷程。</p>
+              <span class="museum-floor-cta" id="floor3TriggerCta">前往下方館史常設展 ↓</span>
             </button>
           </div>
 
-          <!-- 前田廳 三樓常設展：寺坂美術館館史（常駐展示於美術館頁面下方） -->
+          <!-- 前田廳 三樓常設展：寺坂美術館館史 -->
           <div id="museumHistorySection" class="museum-collection-section museum-history-section">
             <div class="museum-collection-head">
               <div>
@@ -398,7 +447,7 @@
           </div>
         </div>
 
-        <!-- 單一樓層展區詳情畫面（點擊一／二／三樓後展開） -->
+        <!-- 單一樓層展區詳情畫面 -->
         <div id="museumFloorDetail" class="museum-floor-detail" hidden>
           <div class="museum-floor-toolbar">
             <button type="button" class="museum-back-overview-btn" id="museumBackOverviewBtn">
@@ -416,7 +465,7 @@
               <span class="section-kicker museum-kicker" id="activeFloorKicker">MAEDA HALL 1F COLLECTION</span>
               <h3 class="museum-collection-title" id="activeFloorTitle">前田廳 一樓｜攝影展區・手工展區</h3>
             </div>
-            <span class="museum-collection-count" id="activeFloorCount">共 4 件館藏</span>
+            <span class="museum-collection-count" id="activeFloorCount">共 6 件館藏</span>
           </div>
 
           <div class="museum-zone-filters" id="activeFloorFilters" hidden></div>
@@ -430,7 +479,7 @@
         </div>
 
         <div class="subpage-bottom-nav">
-          <a href="#home" class="subpage-return-btn return-museum" data-page-link="home">← 回到前田事務處首頁</a>
+          <a href="#home" class="subpage-return-btn return-museum" data-page-link="home">← 返回前田事務處首頁</a>
           <a href="#station" class="subpage-next-btn next-museum" data-page-link="station">前往 驛站 →</a>
         </div>
       </div>
@@ -438,25 +487,25 @@
   </div>
 
   <!-- =========================================================
-       頁面 1：驛站（獨立頁面，極簡石板藍灰・Prime Maeda Sakamoto）
+       頁面 4：驛站（東京現代建築 Floor Guide 風格・極簡石板藍灰罫線表）
        ========================================================= -->
   <div id="page-station" class="page-view" hidden>
     <section class="band band-delivery subpage-band">
       <div class="band-inner">
         <div class="subpage-breadcrumb">
-          <a href="#home" class="breadcrumb-home breadcrumb-delivery" data-page-link="home">← 回到首頁（前田事務處財報）</a>
+          <a href="#home" class="breadcrumb-home breadcrumb-delivery" data-page-link="home">前田事務處</a>
           <span class="breadcrumb-sep">/</span>
           <span>驛站</span>
         </div>
 
-        <div class="section-heading delivery-page-head section-heading-row">
+        <div class="section-heading delivery-page-head section-heading-row jp-subpage-header">
           <div>
-            <span class="section-kicker delivery-kicker">DEPARTMENT 01 · MAEDA STATION &amp; LOGISTICS</span>
+            <span class="section-kicker delivery-kicker">DEPARTMENT 01 · MAEDA POST</span>
             <h2>驛站</h2>
-            <p>目前於 <strong>Prime Maeda Sakamoto</strong> 獨家駐點營運｜跨縣市收送貨處與 1F–12F 大樓樓層導覽</p>
+            <p>於 <strong>Prime Maeda Sakamoto</strong> 獨家駐點營運｜跨縣市收送貨處與 1F–12F 大樓樓層導覽</p>
           </div>
           <div class="delivery-hub-badge">
-            <span class="delivery-hub-badge-label">唯一服務據點</span>
+            <span class="delivery-hub-badge-label">唯一服務據點 · COORDINATES</span>
             <strong id="deliveryHubCoords">XZ (-3939, 3700)</strong>
           </div>
         </div>
@@ -468,7 +517,7 @@
               <div>
                 <span class="delivery-card-kicker">FLOOR DIRECTORY · 1F–12F</span>
                 <h3 id="deliveryHubTitle">Prime Maeda Sakamoto</h3>
-                <p class="floor-guide-tip">點擊 <strong>1F</strong> 或 <strong>2F</strong> 欄位即可於下方展開樓層平面圖</p>
+                <p class="floor-guide-tip">點選 <strong>1F</strong> 或 <strong>2F</strong> 列可展開樓層建築平面圖</p>
               </div>
               <div class="delivery-filter-group" role="tablist" aria-label="篩選樓層類型">
                 <button type="button" class="delivery-filter-btn active" data-floor-filter="ALL" role="tab" aria-selected="true">全部樓層</button>
@@ -480,7 +529,7 @@
             <div class="floor-list" id="deliveryFloorList"></div>
           </div>
 
-          <!-- 右側：據點資訊卡 ＋ 原版導覽圖放大預覽 -->
+          <!-- 右側：據點資訊與原版導覽圖 -->
           <aside class="delivery-side">
             <div class="delivery-card delivery-info-card">
               <span class="delivery-card-kicker">SERVICE HUB</span>
@@ -510,7 +559,7 @@
             <div class="delivery-card delivery-poster-card">
               <div class="delivery-poster-head">
                 <span class="delivery-card-kicker">OFFICIAL FLOOR GUIDE</span>
-                <span class="delivery-poster-hint">點擊放大原圖</span>
+                <span class="delivery-poster-hint">點擊放大原圖 ↗</span>
               </div>
               <div class="delivery-poster-frame" id="deliveryPosterZoom" title="點擊放大檢視 Prime Maeda Sakamoto 樓層導覽圖">
                 <img src="images/prime_maeda_directory.jpg" alt="Prime Maeda Sakamoto 1F 至 12F 樓層導覽圖" loading="lazy" />
@@ -520,15 +569,15 @@
         </div>
 
         <div class="subpage-bottom-nav">
-          <a href="#home" class="subpage-return-btn return-delivery" data-page-link="home">← 回到前田事務處首頁</a>
+          <a href="#home" class="subpage-return-btn return-delivery" data-page-link="home">← 返回前田事務處首頁</a>
           <a href="#sales" class="subpage-next-btn next-delivery" data-page-link="sales">前往 前田事務處 銷售部 →</a>
         </div>
       </div>
     </section>
   </div>
 
-  <!-- 正式集團共用頁尾 -->
-  <footer id="footer" class="site-footer">
+  <!-- 正式集團共用頁尾（極簡日系排版） -->
+  <footer id="footer" class="site-footer jp-footer">
     <div class="band-inner">
       <div class="footer-bar">
         <div class="footer-brand">
@@ -570,8 +619,38 @@
 
   <div class="tooltip" id="chartTooltip" role="tooltip" hidden></div>
 
-  <script src="sales_data.js?v=20261228222749"></script>
-  <script src="announcements.js?v=20261228222749"></script>
-  <script src="app.js?v=20261228222749"></script>
+  <script src="sales_data.js?v=20261229162955"></script>
+  <script src="announcements.js?v=20261229162955"></script>
+  <script src="app.js?v=20261229162955"></script>
+  <script>
+    // 日系沉靜進場與頁首捲動細線動態
+    (function () {
+      const header = document.querySelector(".jp-header");
+      const onScroll = () => {
+        if (!header) return;
+        header.classList.toggle("is-scrolled", window.scrollY > 12);
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      const reveals = document.querySelectorAll(".jp-reveal");
+      if ("IntersectionObserver" in window && reveals.length) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((e) => {
+              if (e.isIntersecting) {
+                e.target.classList.add("is-visible");
+                io.unobserve(e.target);
+              }
+            });
+          },
+          { threshold: 0.08 }
+        );
+        reveals.forEach((el) => io.observe(el));
+      } else {
+        reveals.forEach((el) => el.classList.add("is-visible"));
+      }
+    })();
+  </script>
 </body>
 </html>
