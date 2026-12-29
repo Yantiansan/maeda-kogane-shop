@@ -481,7 +481,7 @@ body.jp-editorial {
 
 .jp-photo-caption {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: center;
   font-size: 11px;
   letter-spacing: 0.14em;
