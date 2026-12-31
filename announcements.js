@@ -249,6 +249,14 @@ window.MUSEUM_COLLECTION = {
       src: "images/museum/f2_plague_doctor.jpg"
     },
     {
+      title: "下一站天堂樂園",
+      zone: "素描",
+      artist: "Hank",
+      createdDate: "",
+      collectionDate: "2026.12.31 館藏",
+      src: "images/museum/f2_next_stop_paradise.jpg"
+    },
+    {
       title: "牢大我想你了",
       zone: "黑板畫",
       artist: "officer_allen",
